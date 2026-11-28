@@ -8,6 +8,7 @@ interface Props {
   code: string;
   language?: string;
   lessonTitle: string;
+  files?: { filename: string; language: string; code: string }[];
 }
 
 function detectLanguage(code: string, declared?: string): string {
@@ -31,7 +32,7 @@ function detectLanguage(code: string, declared?: string): string {
   return aliases[value] || "plaintext";
 }
 
-export function PracticeInPlaygroundButton({ code, language, lessonTitle }: Props) {
+export function PracticeInPlaygroundButton({ code, language, lessonTitle, files = [] }: Props) {
   const [error, setError] = useState("");
   const { resolved } = useTheme();
 
@@ -40,6 +41,7 @@ export function PracticeInPlaygroundButton({ code, language, lessonTitle }: Prop
       const resolvedLanguage = detectLanguage(code, language);
       localStorage.setItem("ibrant_PLAYGROUND_HANDOFF_V1", JSON.stringify({
         code,
+        files,
         language: resolvedLanguage,
         title: lessonTitle,
         mode: ["html", "css", "javascript"].includes(resolvedLanguage) ? "web" : "language",

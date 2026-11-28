@@ -12,6 +12,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { fetchWithAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { encodeExercise, parseExercise } from "@/components/courses/ExerciseBlock";
+import { defaultFilename, parseLessonCodeExample, serializeLessonCodeExample, type LessonCodeFile } from "@/components/courses/lessonCodeExample";
 
 interface LessonData {
   id: string;
@@ -70,6 +71,8 @@ export default function LessonEditorPage() {
   const [content, setContent] = useState("");
   const [codeExample, setCodeExample] = useState("");
   const [codeLanguage, setCodeLanguage] = useState("html");
+  const [mainCodeFilename, setMainCodeFilename] = useState("index.html");
+  const [supportingCodeFiles, setSupportingCodeFiles] = useState<LessonCodeFile[]>([]);
   const [exercise, setExercise] = useState("");
   const [examples, setExamples] = useState<NonNullable<LessonData["practical_examples"]>>([]);
   const [questions, setQuestions] = useState<NonNullable<LessonData["practice_questions"]>>([]);
@@ -129,8 +132,11 @@ export default function LessonEditorPage() {
       const inlineExercise = (fullLesson.content_markdown || "").match(markerPattern)?.[0]?.trim();
       const cleanContent = (fullLesson.content_markdown || "").replace(markerPattern, "").replace(/\n{3,}/g, "\n\n").trim();
       setContent(cleanContent);
-      setCodeExample(fullLesson.code_example || "");
+      const parsedCodeExample = parseLessonCodeExample(fullLesson.code_example, fullLesson.code_language || "html");
+      setCodeExample(parsedCodeExample.mainCode);
       setCodeLanguage(fullLesson.code_language || "html");
+      setMainCodeFilename(parsedCodeExample.mainFilename);
+      setSupportingCodeFiles(parsedCodeExample.files);
       setExercise(fullLesson.exercise || inlineExercise || "");
       setExamples(fullLesson.practical_examples || []);
       setQuestions(fullLesson.practice_questions || []);
@@ -186,7 +192,7 @@ export default function LessonEditorPage() {
           video_provider: videoProvider,
           video_url: videoProvider !== "none" ? videoUrl.trim() || null : null,
           content_markdown: content.replace(/^\s*IBRANT_EXERCISE_V1:.*(?:\n|$)/m, "").replace(/\n{3,}/g, "\n\n").trim(),
-          code_example: codeExample.trim() || null,
+          code_example: serializeLessonCodeExample(codeExample, mainCodeFilename, supportingCodeFiles),
           code_language: codeLanguage,
           exercise: exercise.trim() || null,
           practical_examples: examples,
@@ -499,6 +505,15 @@ export default function LessonEditorPage() {
               <option key={language.value} value={language.value}>{language.label}</option>
             ))}
           </select>
+          <div className="mb-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#9299AE]">Main filename</label>
+              <input value={mainCodeFilename} onChange={(e) => setMainCodeFilename(e.target.value)} placeholder={defaultFilename(codeLanguage)} className="w-full rounded-lg border border-white/10 bg-[#0B0F1D] px-4 py-3 text-sm font-mono text-white focus:border-[#7559E8] focus:outline-none" />
+            </div>
+            <div className="flex items-end">
+              <button type="button" onClick={() => setSupportingCodeFiles((current) => [...current, { filename: current.length === 0 ? "styles.css" : current.length === 1 ? "script.js" : `file-${current.length + 1}.txt`, language: current.length === 0 ? "css" : current.length === 1 ? "javascript" : "text", code: "" }])} className="w-full rounded-lg border border-[#7559E8]/50 px-4 py-3 text-sm font-semibold text-[#C4B5FD] hover:bg-[#7559E8]/10 sm:w-auto">+ Add supporting file</button>
+            </div>
+          </div>
           <textarea
             value={codeExample}
             onChange={(e) => setCodeExample(e.target.value)}
@@ -506,6 +521,21 @@ export default function LessonEditorPage() {
             placeholder={`# hello.py\nprint("Hello, ibrant!")`}
             className="w-full bg-[#0B0F1D] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-[#7A8199] focus:outline-none focus:border-[#7559E8] font-mono text-sm resize-y"
           />
+          {supportingCodeFiles.length > 0 && (
+            <div className="mt-5 space-y-4">
+              <div><h3 className="text-sm font-semibold text-white">Supporting files</h3><p className="mt-1 text-xs text-[#9299AE]">Add CSS, JavaScript, or any other files referenced by your main example. Students can switch between these files in the lesson.</p></div>
+              {supportingCodeFiles.map((file, index) => (
+                <div key={index} className="rounded-xl border border-white/10 bg-[#0B0F1D] p-4">
+                  <div className="mb-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,180px)_auto]">
+                    <div><label className="mb-1 block text-xs text-[#9299AE]">Filename</label><input value={file.filename} onChange={(e) => setSupportingCodeFiles((current) => current.map((item, i) => i === index ? { ...item, filename: e.target.value } : item))} placeholder="styles.css" className="w-full rounded-lg border border-white/10 bg-[#111827] px-3 py-2 text-sm font-mono text-white focus:border-[#7559E8] focus:outline-none" /></div>
+                    <div><label className="mb-1 block text-xs text-[#9299AE]">Language</label><select value={file.language} onChange={(e) => setSupportingCodeFiles((current) => current.map((item, i) => i === index ? { ...item, language: e.target.value } : item))} className="w-full rounded-lg border border-white/10 bg-[#111827] px-3 py-2 text-sm text-white focus:border-[#7559E8] focus:outline-none">{LESSON_CODE_LANGUAGES.map((language) => <option key={language.value} value={language.value}>{language.label}</option>)}</select></div>
+                    <div className="flex items-end"><button type="button" onClick={() => setSupportingCodeFiles((current) => current.filter((_, i) => i !== index))} className="w-full rounded-lg border border-red-400/30 px-3 py-2 text-sm text-red-300 hover:bg-red-400/10 sm:w-auto">Remove</button></div>
+                  </div>
+                  <textarea value={file.code} onChange={(e) => setSupportingCodeFiles((current) => current.map((item, i) => i === index ? { ...item, code: e.target.value } : item))} rows={7} placeholder={`/* ${file.filename} */`} className="w-full resize-y rounded-lg border border-white/10 bg-[#111827] px-4 py-3 font-mono text-sm leading-relaxed text-white focus:border-[#7559E8] focus:outline-none" />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Structured student exercise builder */}

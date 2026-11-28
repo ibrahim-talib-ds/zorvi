@@ -828,7 +828,7 @@ export default function PlaygroundPage() {
     const raw = localStorage.getItem("ibrant_PLAYGROUND_HANDOFF_V1");
     if (!raw) return;
     try {
-      const handoff = JSON.parse(raw) as { code?: string; language?: string; title?: string; mode?: string; autoRun?: boolean };
+      const handoff = JSON.parse(raw) as { code?: string; files?: { filename?: string; language?: string; code?: string }[]; language?: string; title?: string; mode?: string; autoRun?: boolean };
       if (typeof handoff.code !== "string") throw new Error("Lesson code is missing.");
       localStorage.removeItem("ibrant_PLAYGROUND_HANDOFF_V1");
       const declared = (handoff.language || "").trim().toLowerCase();
@@ -844,10 +844,13 @@ export default function PlaygroundPage() {
       setCloudProjectDirty(false);
 
       if (["html", "css", "javascript"].includes(language)) {
+        const supportingFiles = Array.isArray(handoff.files) ? handoff.files.filter((file) => file && typeof file.code === "string") : [];
+        const cssFile = supportingFiles.find((file) => file.language === "css" || /\.css$/i.test(file.filename || ""));
+        const jsFile = supportingFiles.find((file) => ["javascript", "js"].includes((file.language || "").toLowerCase()) || /\.m?js$/i.test(file.filename || ""));
         const nextCode: Code = {
           html: language === "html" ? handoff.code : "",
-          css: language === "css" ? handoff.code : "",
-          js: language === "javascript" ? handoff.code : "",
+          css: language === "css" ? handoff.code : cssFile?.code || "",
+          js: language === "javascript" ? handoff.code : jsFile?.code || "",
         };
         setCode(nextCode);
         setSrcDoc(build(nextCode));

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, CheckCircle2, Circle, PlayCircle, AlertCircle, ChevronDown } from "lucide-react";
 import { cookies } from "next/headers";
 import { MarkCompleteButton, ProgressBar } from "./LessonViewer";
-import { CodeBlock } from "@/components/courses/CodeBlock";
+import { LessonCodeExample } from "@/components/courses/LessonCodeExample";
+import { parseLessonCodeExample } from "@/components/courses/lessonCodeExample";
 import { LessonMarkdown } from "@/components/courses/LessonMarkdown";
 import { PracticeInPlaygroundButton } from "@/components/courses/PracticeInPlaygroundButton";
 import { ExerciseBlock } from "@/components/courses/ExerciseBlock";
@@ -172,6 +173,7 @@ export default async function LessonPage({ params }: PageProps) {
   const youtubeId = lesson.video_provider === "youtube" && lesson.video_url
     ? extractYouTubeId(lesson.video_url)
     : null;
+  const parsedCodeExample = parseLessonCodeExample(lesson.code_example, lesson.code_language || "text");
 
   return (
     <div className="relative min-h-screen bg-[#0B0F1D] flex">
@@ -345,9 +347,9 @@ export default async function LessonPage({ params }: PageProps) {
                 <h2 className="font-display text-xl font-bold text-white flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#7559E8]" /> Code Example
                 </h2>
-                <PracticeInPlaygroundButton code={lesson.code_example} language={lesson.code_language || undefined} lessonTitle={lesson.title} />
+                <PracticeInPlaygroundButton code={parsedCodeExample.mainCode} language={lesson.code_language || undefined} lessonTitle={lesson.title} files={parsedCodeExample.files} />
               </div>
-              <CodeBlock code={lesson.code_example} language={lesson.code_language || undefined} />
+              <LessonCodeExample code={lesson.code_example} language={lesson.code_language || "text"} />
             </div>
           )}
 
