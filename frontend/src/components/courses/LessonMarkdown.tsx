@@ -3,6 +3,36 @@
 import { CodeBlock } from "@/components/courses/CodeBlock";
 import { ExerciseBlock } from "@/components/courses/ExerciseBlock";
 
+function splitTableRow(row: string): string[] {
+  let value = row.trim();
+  if (value.startsWith("|")) value = value.slice(1);
+  if (value.endsWith("|")) value = value.slice(0, -1);
+  const cells: string[] = [];
+  let cell = "";
+  let escaped = false;
+  for (const char of value) {
+    if (char === "|" && !escaped) {
+      cells.push(cell.trim());
+      cell = "";
+      continue;
+    }
+    if (char === "\\" && !escaped) {
+      escaped = true;
+      cell += char;
+      continue;
+    }
+    escaped = false;
+    cell += char;
+  }
+  cells.push(cell.trim());
+  return cells;
+}
+
+function isTableDelimiter(row: string): boolean {
+  const cells = splitTableRow(row);
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
 export function LessonMarkdown({ content, lessonId, courseSlug }: { content: string; lessonId?: string; courseSlug?: string }) {
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   const nodes: React.ReactNode[] = [];
@@ -33,6 +63,40 @@ export function LessonMarkdown({ content, lessonId, courseSlug }: { content: str
       while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) code.push(lines[i++]);
       if (i < lines.length) i++;
       nodes.push(<CodeBlock key={key++} code={code.join("\n")} language={language} />);
+      continue;
+    }
+    // GitHub-Flavored Markdown tables: a header row followed by a pipe delimiter row.
+    if (line.includes("|") && i + 1 < lines.length && isTableDelimiter(lines[i + 1])) {
+      const headers = splitTableRow(line);
+      const alignments = splitTableRow(lines[i + 1]).map((cell) =>
+        cell.startsWith(":") && cell.endsWith(":") ? "center" : cell.endsWith(":") ? "right" : "left"
+      );
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+        rows.push(splitTableRow(lines[i]));
+        i++;
+      }
+      nodes.push(
+        <div key={key++} className="my-8 w-full overflow-x-auto rounded-xl border border-white/10">
+          <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+            <thead className="bg-[#7559E8]/15 text-white">
+              <tr>{headers.map((cell, index) => (
+                <th key={index} scope="col" style={{ textAlign: alignments[index] || "left" }} className="border-b border-white/10 px-4 py-3 font-semibold">{inline(cell)}</th>
+              ))}</tr>
+            </thead>
+            <tbody className="divide-y divide-white/[.07] text-[#C5CCDA]">
+              {rows.map((row, rowIndex) => (
+                <tr key={rowIndex} className="odd:bg-white/[.025] hover:bg-white/[.05]">
+                  {headers.map((_, cellIndex) => (
+                    <td key={cellIndex} style={{ textAlign: alignments[cellIndex] || "left" }} className="px-4 py-3 align-top leading-7">{inline(row[cellIndex] || "")}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
       continue;
     }
     const heading = line.match(/^(#{1,3})\s+(.+)$/);
