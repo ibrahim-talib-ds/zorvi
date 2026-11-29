@@ -155,6 +155,12 @@ export default function AdminCoursesPage() {
           </p>
         </div>
         <Link
+          href="/admin/course-ai"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#7559E8]/40 bg-[#7559E8]/10 px-5 py-2.5 text-sm font-semibold text-[#C4B5FD] hover:bg-[#7559E8]/20 transition"
+        >
+          AI Course Preparation
+        </Link>
+        <Link
           href="/admin/courses/new"
           className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110 transition"
         >

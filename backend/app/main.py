@@ -22,6 +22,7 @@ from app.api.v1 import (
     exercise_submissions,
 )
 from app.api.v1.admin import (
+    course_ai as admin_course_ai,
     categories as admin_categories,
     courses as admin_courses,
     marketplace as admin_marketplace,
@@ -101,6 +102,7 @@ app.include_router(exercise_submissions.router, prefix="/api/v1", tags=["exercis
 # Admin Routes
 app.include_router(admin_categories.router, prefix="/api/v1", tags=["admin:categories"])
 app.include_router(admin_courses.router, prefix="/api/v1", tags=["admin:courses"])
+app.include_router(admin_course_ai.router, prefix="/api/v1", tags=["admin:course-ai"])
 app.include_router(admin_marketplace.router, prefix="/api/v1", tags=["admin:marketplace"])
 app.include_router(admin_orders.router, prefix="/api/v1", tags=["admin:orders"])
 app.include_router(admin_settings.router, prefix="/api/v1", tags=["admin:settings"])
