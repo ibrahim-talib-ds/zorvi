@@ -54,11 +54,13 @@ async def test_lesson_generation_uses_separate_output_budgets_and_preserves_full
 
     result = await course_ai.generate_admin_curriculum(payload, _user=None)
 
-    assert len(calls) == 7  # outline + four content batches + materials + questions
-    assert [call[2] for call in calls] == [6000, 12000, 12000, 12000, 12000, 12000, 12000]
+    assert len(calls) == 13  # outline + ten independently generated sections + materials + questions
+    assert all(call[2] == 12000 for call in calls)
     assert all("JavaScript" in call[0] for call in calls)
     assert all(call[1]["additional_instruction"] == instruction.strip() for call in calls)
     assert len(result.content_markdown) > 50000
+    assert result.content_markdown.count("## Detailed JavaScript section") == 10
+    assert "12-16 substantial numbered teaching sections" in calls[0][0]
     assert result.code_language == "javascript"
     assert len(result.practical_examples) == 10
     assert len(result.practice_questions) == 18
@@ -82,3 +84,55 @@ async def test_module_generation_does_not_drop_requested_lesson_outlines(monkeyp
 
     assert len(result.lessons) == 12
     assert len(result.lessons[0].description) > 500
+
+
+@pytest.mark.asyncio
+async def test_short_teaching_section_is_retried_for_full_detail(monkeypatch):
+    calls = []
+    section_attempts = 0
+
+    async def fake_ask_model(system_prompt, user_payload, max_tokens, response_model):
+        nonlocal section_attempts
+        calls.append((system_prompt, user_payload, max_tokens, response_model))
+        if response_model is course_ai.AdminAiLessonOutline:
+            value = {
+                "title": "JavaScript Functions",
+                "description": "Learn JavaScript functions.",
+                "duration_minutes": 45,
+                "sections": [{"heading": "Understanding Functions", "subtopics": ["Declaration", "Calling"]}],
+            }
+        elif response_model is course_ai.AdminAiLessonContentChunk:
+            section_attempts += 1
+            value = {"content_markdown": "Too short." if section_attempts == 1 else "## Understanding Functions\\n\\n" + ("Detailed JavaScript explanation and example. " * 100)}
+        elif response_model is course_ai.AdminAiLessonMaterials:
+            value = {
+                "code_language": "javascript",
+                "practical_examples": [
+                    {"title": f"Example {index}", "explanation": "Example explanation", "language": "javascript", "code": "console.log(1);", "expected_output": "1"}
+                    for index in range(3)
+                ],
+            }
+        else:
+            value = {
+                "practice_questions": [
+                    {"type": "short_answer", "prompt": f"Question {index}", "answer": "Answer", "explanation": "Explanation", "hint": "Hint"}
+                    for index in range(9)
+                ]
+            }
+        return response_model.model_validate(value)
+
+    monkeypatch.setattr(course_ai, "_ask_model", fake_ask_model)
+    result = await course_ai.generate_admin_curriculum(
+        course_ai.AdminAiGenerateRequest(
+            kind="lesson",
+            instruction="Write a detailed JavaScript lesson about functions.",
+            context={"course": {"title": "JavaScript Fundamentals", "technologies": ["JavaScript"]}},
+        ),
+        _user=None,
+    )
+
+    assert section_attempts == 2
+    assert any("QUALITY CHECK" in call[0] for call in calls)
+    assert len(result.content_markdown) > 900
+    assert len(result.practical_examples) == 3
+    assert len(result.practice_questions) == 9

@@ -488,36 +488,48 @@ async def generate_admin_curriculum(
     }
 
     if payload.kind == "lesson":
-        lesson_prompt = system_prompt + "\n\nLESSON REQUIREMENT: Respect the user's requested language exactly. Write substantial, complete teaching material with clear explanations, progressive examples, expected outputs, common mistakes, practical applications, and a useful summary. Include all subtopics the user asks for. Do not place the code editor sample, exercise object, practical examples, or quiz objects inside content_markdown."
-        # First build the full teaching outline, then write it in ordered batches.
-        # Total lesson length is not capped by one model response's output budget.
+        lesson_prompt = system_prompt + "\n\nLESSON REQUIREMENT: Respect the user's requested language exactly. The user's instructions and supplied lesson example define the required depth and structure; do not replace a detailed requested lesson with a short summary. When no exact teaching-section count is requested, aim for a complete chapter with approximately 12-16 substantial numbered teaching sections, plus a lesson summary. For each concept, explain what it is, why it matters, syntax, a runnable example, expected output, and a line-by-line explanation where useful. Include practical real-world applications and common mistakes. When no counts are specified, provide at least 3 separate practical examples and at least 9 separate knowledge-check questions with answers, explanations, and hints. Explicit user counts always override these defaults. Keep the lesson teaching material, code editor example, student exercise, practical examples, and knowledge checks in their separate editor fields. Never put the dedicated code/exercise/quiz JSON inside content_markdown."
+        # Generate the outline first, then write every teaching section in its own
+        # model response. This prevents a long lesson from being squeezed into a
+        # single completion or losing its later sections to output truncation.
         outline = AdminAiLessonOutline.model_validate(await _ask_model(
             lesson_prompt + "\n\nCreate a complete, logically ordered teaching outline for the entire lesson. Include every section and subtopic required by the user's instructions. Do not write the teaching prose yet. Do not impose a fixed section count; the outline must be as detailed as the topic and user request require.",
             user_payload,
-            max_tokens=6000,
+            max_tokens=12000,
             response_model=AdminAiLessonOutline,
         ))
         if not outline.sections:
             raise HTTPException(status_code=502, detail="The AI did not produce a lesson outline. Please retry generation.")
 
         content_parts: list[str] = []
-        section_batch_size = 3
-        for batch_start in range(0, len(outline.sections), section_batch_size):
-            section_batch = outline.sections[batch_start:batch_start + section_batch_size]
+        for section_index, section in enumerate(outline.sections, start=1):
             section_payload = {
                 **user_payload,
                 "approved_lesson_outline": outline.model_dump(exclude={"warnings"}),
-                "sections_to_write": [section.model_dump() for section in section_batch],
-                "section_batch": f"{batch_start + 1}-{batch_start + len(section_batch)} of {len(outline.sections)}",
+                "section_to_write": section.model_dump(),
+                "section_position": f"{section_index} of {len(outline.sections)}",
+                "previous_section_heading": outline.sections[section_index - 2].heading if section_index > 1 else None,
+                "next_section_heading": outline.sections[section_index].heading if section_index < len(outline.sections) else None,
             }
+            section_writing_prompt = lesson_prompt + "\n\nWrite ONE complete, detailed Markdown teaching section for section_to_write only. This is a full textbook-style lesson, not a brief outline. Explain every listed subtopic thoroughly, use clear beginner-accessible language, and include relevant examples in the exact programming language requested by the user and curriculum, with expected outputs and explanations where the topic is practical. Add important distinctions, real-world applications, and common mistakes where relevant. Preserve the exact section order and heading. Do not write other sections, do not summarize this section, and do not omit any listed subtopic. Previous/next headings are context only. The full lesson will be assembled from separate section responses, so give this section the space it needs."
             content_chunk = AdminAiLessonContentChunk.model_validate(await _ask_model(
-                lesson_prompt + "\n\nWrite complete, detailed Markdown teaching material ONLY for the supplied sections_to_write, in their exact order. Include the heading for each section, explain every listed subtopic, use progressive explanations and relevant examples with expected outputs, discuss common mistakes and practical applications where appropriate. Do not summarize, skip, or merge sections. The entire approved outline is context; write only this batch so the complete lesson can be assembled from multiple responses.",
+                section_writing_prompt,
                 section_payload,
                 max_tokens=12000,
                 response_model=AdminAiLessonContentChunk,
             ))
-            if not content_chunk.content_markdown.strip():
-                raise HTTPException(status_code=502, detail=f"The AI returned empty teaching content for lesson sections {section_payload['section_batch']}. Retry generation.")
+            minimum_section_chars = 900 + (450 * len(section.subtopics))
+            if len(content_chunk.content_markdown.strip()) < minimum_section_chars:
+                # Retry underdeveloped sections rather than silently accepting
+                # a short paragraph where the user requested a full lesson.
+                content_chunk = AdminAiLessonContentChunk.model_validate(await _ask_model(
+                    section_writing_prompt + f"\n\nQUALITY CHECK: Your previous draft was too short ({len(content_chunk.content_markdown.strip())} characters). Expand this one section substantially. It must be at least {minimum_section_chars} characters, explain every subtopic in depth, and include examples and explanations where appropriate. Do not add filler or repeat sentences. Return the complete expanded section.",
+                    section_payload,
+                    max_tokens=12000,
+                    response_model=AdminAiLessonContentChunk,
+                ))
+            if len(content_chunk.content_markdown.strip()) < minimum_section_chars:
+                raise HTTPException(status_code=502, detail=f"The AI could not generate enough detail for lesson section {section_index}: {section.heading}. Retry generation; no lesson fields have been changed.")
             content_parts.append(content_chunk.content_markdown.strip())
 
         lesson_payload = {
