@@ -54,10 +54,17 @@ async def test_lesson_generation_uses_separate_output_budgets_and_preserves_full
 
     result = await course_ai.generate_admin_curriculum(payload, _user=None)
 
-    assert len(calls) == 13  # outline + ten independently generated sections + materials + questions
+    assert len(calls) == 15  # three source-segment outlines + ten sections + materials + questions
     assert all(call[2] == 12000 for call in calls)
     assert all("JavaScript" in call[0] for call in calls)
-    assert all(call[1]["additional_instruction"] == instruction.strip() for call in calls)
+    outline_calls = [call for call in calls if call[3] is course_ai.AdminAiLessonOutline]
+    assert len(outline_calls) == 3
+    assert "".join(call[1]["additional_instruction"] for call in outline_calls) == instruction.strip()
+    assert all(
+        call[1]["additional_instruction"] == instruction.strip()
+        for call in calls if call[3] is not course_ai.AdminAiLessonOutline
+    )
+    assert all("source_reference_text_for_this_section" in call[1] for call in calls if call[3] is course_ai.AdminAiLessonContentChunk)
     assert len(result.content_markdown) > 50000
     assert result.content_markdown.count("## Detailed JavaScript section") == 10
     assert "12-16 substantial numbered teaching sections" in calls[0][0]
@@ -136,3 +143,13 @@ async def test_short_teaching_section_is_retried_for_full_detail(monkeypatch):
     assert len(result.content_markdown) > 900
     assert len(result.practical_examples) == 3
     assert len(result.practice_questions) == 9
+
+
+
+def test_instruction_splitter_preserves_every_character_in_order():
+    source = ("A" * 7000) + "\n" + ("B" * 7000) + "\nTAIL-OF-INPUT"
+    chunks = course_ai._split_instruction_text(source, target_chars=6000)
+
+    assert len(chunks) >= 3
+    assert "".join(chunks) == source
+    assert all(chunks)

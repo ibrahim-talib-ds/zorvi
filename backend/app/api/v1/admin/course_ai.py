@@ -94,6 +94,23 @@ def _split_source(source: str, target_chars: int = 18000) -> list[str]:
     return [chunk for chunk in chunks if chunk]
 
 
+def _split_instruction_text(source: str, target_chars: int = 6000) -> list[str]:
+    """Split long lesson references without dropping or duplicating any characters."""
+    if len(source) <= target_chars:
+        return [source] if source else []
+    chunks: list[str] = []
+    start = 0
+    while start < len(source):
+        end = min(start + target_chars, len(source))
+        if end < len(source):
+            boundary = source.rfind("\n", start, end)
+            if boundary >= start + target_chars // 2:
+                end = boundary + 1
+        chunks.append(source[start:end])
+        start = end
+    return chunks
+
+
 def _merge_parsed_parts(parts: list[ParsedCourseImport]) -> ParsedCourseImport:
     merged = ParsedCourseImport()
     module_index: dict[str, int] = {}
@@ -489,29 +506,82 @@ async def generate_admin_curriculum(
 
     if payload.kind == "lesson":
         lesson_prompt = system_prompt + "\n\nLESSON REQUIREMENT: Respect the user's requested language exactly. The user's instructions and supplied lesson example define the required depth and structure; do not replace a detailed requested lesson with a short summary. When no exact teaching-section count is requested, aim for a complete chapter with approximately 12-16 substantial numbered teaching sections, plus a lesson summary. For each concept, explain what it is, why it matters, syntax, a runnable example, expected output, and a line-by-line explanation where useful. Include practical real-world applications and common mistakes. When no counts are specified, provide at least 3 separate practical examples and at least 9 separate knowledge-check questions with answers, explanations, and hints. Explicit user counts always override these defaults. Keep the lesson teaching material, code editor example, student exercise, practical examples, and knowledge checks in their separate editor fields. Never put the dedicated code/exercise/quiz JSON inside content_markdown."
-        # Generate the outline first, then write every teaching section in its own
-        # model response. This prevents a long lesson from being squeezed into a
-        # single completion or losing its later sections to output truncation.
-        outline = AdminAiLessonOutline.model_validate(await _ask_model(
-            lesson_prompt + "\n\nCreate a complete, logically ordered teaching outline for the entire lesson. Include every section and subtopic required by the user's instructions. Do not write the teaching prose yet. Do not impose a fixed section count; the outline must be as detailed as the topic and user request require.",
-            user_payload,
-            max_tokens=12000,
-            response_model=AdminAiLessonOutline,
-        ))
-        if not outline.sections:
-            raise HTTPException(status_code=502, detail="The AI did not produce a lesson outline. Please retry generation.")
+        # Process long reference lessons in ordered source segments. This keeps
+        # later headings/examples from being overlooked when a provider gives
+        # disproportionate attention to the beginning of a long prompt.
+        source_text = payload.instruction.strip()
+        source_chunks = _split_instruction_text(source_text, target_chars=6000) or [""]
+        outline_parts: list[AdminAiLessonOutline] = []
+        section_sources: dict[str, str] = {}
+        for chunk_index, source_chunk in enumerate(source_chunks, start=1):
+            chunk_payload = {
+                **user_payload,
+                "additional_instruction": source_chunk,
+                "source_segment_number": chunk_index,
+                "source_segment_total": len(source_chunks),
+                "complete_instruction_characters": len(source_text),
+                "previous_segment_last_heading": (
+                    outline_parts[-1].sections[-1].heading
+                    if outline_parts and outline_parts[-1].sections else None
+                ),
+            }
+            part = AdminAiLessonOutline.model_validate(await _ask_model(
+                lesson_prompt
+                + "\n\nCreate the teaching outline for this source segment only. Read the ENTIRE source segment from its first character to its last character. Capture every distinct heading, concept, code example, expected output, exercise requirement, and requested assessment requirement found in this segment. If this segment continues a section from the previous segment, reuse that section heading. Do not silently skip the end of the segment. Do not write teaching prose yet.",
+                chunk_payload,
+                max_tokens=12000,
+                response_model=AdminAiLessonOutline,
+            ))
+            outline_parts.append(part)
+            for section in part.sections:
+                key = " ".join(section.heading.casefold().split())
+                if key:
+                    section_sources[key] = "\n\n".join(
+                        filter(None, [section_sources.get(key, ""), source_chunk])
+                    )
+
+        if not any(part.sections for part in outline_parts):
+            raise HTTPException(status_code=502, detail="The AI did not produce a lesson outline from the supplied text. Please retry generation.")
+
+        # Merge section headings in source order. Repeated headings across a
+        # segment boundary are one section, with all their subtopics retained.
+        merged_sections: list[AdminAiLessonSection] = []
+        section_positions: dict[str, int] = {}
+        for part in outline_parts:
+            for section in part.sections:
+                key = " ".join(section.heading.casefold().split())
+                if key and key in section_positions:
+                    existing = merged_sections[section_positions[key]]
+                    existing.subtopics = list(dict.fromkeys([*existing.subtopics, *section.subtopics]))
+                    if section.learning_objective and section.learning_objective not in existing.learning_objective:
+                        existing.learning_objective = " ".join(filter(None, [existing.learning_objective, section.learning_objective]))
+                else:
+                    if key:
+                        section_positions[key] = len(merged_sections)
+                    merged_sections.append(section)
+        first_outline = next((part for part in outline_parts if part.title or part.description), outline_parts[0])
+        outline = AdminAiLessonOutline(
+            title=first_outline.title,
+            description=first_outline.description,
+            duration_minutes=first_outline.duration_minutes,
+            is_free_preview=first_outline.is_free_preview,
+            sections=merged_sections,
+            warnings=list(dict.fromkeys(warning for part in outline_parts for warning in part.warnings)),
+        )
 
         content_parts: list[str] = []
         for section_index, section in enumerate(outline.sections, start=1):
+            section_key = " ".join(section.heading.casefold().split())
             section_payload = {
                 **user_payload,
+                "source_reference_text_for_this_section": section_sources.get(section_key, source_text),
                 "approved_lesson_outline": outline.model_dump(exclude={"warnings"}),
                 "section_to_write": section.model_dump(),
                 "section_position": f"{section_index} of {len(outline.sections)}",
                 "previous_section_heading": outline.sections[section_index - 2].heading if section_index > 1 else None,
                 "next_section_heading": outline.sections[section_index].heading if section_index < len(outline.sections) else None,
             }
-            section_writing_prompt = lesson_prompt + "\n\nWrite ONE complete, detailed Markdown teaching section for section_to_write only. This is a full textbook-style lesson, not a brief outline. Explain every listed subtopic thoroughly, use clear beginner-accessible language, and include relevant examples in the exact programming language requested by the user and curriculum, with expected outputs and explanations where the topic is practical. Add important distinctions, real-world applications, and common mistakes where relevant. Preserve the exact section order and heading. Do not write other sections, do not summarize this section, and do not omit any listed subtopic. Previous/next headings are context only. The full lesson will be assembled from separate section responses, so give this section the space it needs."
+            section_writing_prompt = lesson_prompt + "\n\nWrite ONE complete, detailed Markdown teaching section for section_to_write only. This is a full textbook-style lesson, not a brief outline. The source_reference_text_for_this_section is mandatory source material: cover every relevant concept, code example, expected output, and explanation in it, including material near its end. Explain every listed subtopic thoroughly, use clear beginner-accessible language, and include relevant examples in the exact programming language requested by the user and curriculum. Add important distinctions, real-world applications, and common mistakes where relevant. Preserve the exact section order and heading. Do not write other sections, do not summarize this section, and do not omit any listed subtopic or source detail. Previous/next headings are context only. The full lesson will be assembled from separate section responses, so give this section the space it needs."
             content_chunk = AdminAiLessonContentChunk.model_validate(await _ask_model(
                 section_writing_prompt,
                 section_payload,
