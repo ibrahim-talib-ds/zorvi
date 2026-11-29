@@ -9,6 +9,7 @@ import {
 import { useAuth, fetchWithAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { COURSE_LEVEL_OPTIONS } from "@/lib/courses/course-level";
+import AdminAiFillButton from "@/components/admin/AdminAiFillButton";
 
 interface CategoryOption { id: string; name: string }
 interface CourseOption { id: string; title: string }
@@ -220,13 +221,52 @@ export default function NewCoursePage() {
         <ArrowLeft size={14} /> Back to Courses
       </Link>
 
-      <div className="mb-8">
-        <h1 className="font-display text-3xl font-extrabold text-white mb-1">
-          Create a New Course
-        </h1>
-        <p className="text-sm text-[#B7BDD0]">
-          Fill in the details to create a course. You can add modules and lessons after.
-        </p>
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="font-display text-3xl font-extrabold text-white mb-1">
+            Create a New Course
+          </h1>
+          <p className="text-sm text-[#B7BDD0]">
+            Fill in the details to create a course. You can add modules and lessons after.
+          </p>
+        </div>
+        <AdminAiFillButton
+          kind="course"
+          label="Fill Course with AI"
+          context={{
+            current: { title, short_description: shortDesc, long_description: longDesc, difficulty, duration_weeks: durationWeeks, estimated_hours: estimatedHours, learning_path: learningPath, technologies },
+            categories: categories.map((item) => item.name),
+            existing_courses: availableCourses.map((item) => item.title),
+          }}
+          onApply={(data) => {
+            if (typeof data.title === "string") {
+              setTitle(data.title);
+              if (!slugTouched) setSlug(typeof data.slug === "string" && data.slug ? data.slug : slugFromTitle(data.title));
+            }
+            if (typeof data.short_description === "string") setShortDesc(data.short_description);
+            if (typeof data.long_description === "string") setLongDesc(data.long_description);
+            const generatedDifficulty = typeof data.difficulty === "string" ? data.difficulty : "";
+            if (COURSE_LEVEL_OPTIONS.some((item) => item.value === generatedDifficulty)) setDifficulty(generatedDifficulty);
+            if (Number.isFinite(Number(data.duration_weeks))) setDurationWeeks(String(Math.max(0, Math.min(260, Number(data.duration_weeks)))));
+            if (Number.isFinite(Number(data.estimated_hours))) setEstimatedHours(String(Math.max(0, Math.min(1000, Number(data.estimated_hours)))));
+            if (typeof data.learning_path === "string") setLearningPath(data.learning_path);
+            if (Array.isArray(data.technologies)) setTechnologies(data.technologies.filter((item: unknown): item is string => typeof item === "string"));
+            const generatedCategoryName = typeof data.category_name === "string" ? data.category_name : "";
+            if (generatedCategoryName) {
+              const match = categories.find((item) => item.name.toLowerCase() === generatedCategoryName.toLowerCase());
+              if (match) setCategoryId(match.id);
+            }
+            if (Array.isArray(data.prerequisite_course_titles)) {
+              setPrerequisites(data.prerequisite_course_titles.flatMap((name: unknown) => {
+                if (typeof name !== "string") return [];
+                const match = availableCourses.find((item) => item.title.toLowerCase() === name.toLowerCase());
+                return match ? [match.id] : [];
+              }));
+            }
+            if (typeof data.cover_image_url === "string") setCoverImage(data.cover_image_url);
+            if (typeof data.is_featured === "boolean") setIsFeatured(data.is_featured);
+          }}
+        />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">

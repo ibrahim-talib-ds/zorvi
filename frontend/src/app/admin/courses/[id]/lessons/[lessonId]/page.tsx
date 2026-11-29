@@ -12,6 +12,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { fetchWithAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { encodeExercise, parseExercise } from "@/components/courses/ExerciseBlock";
+import AdminAiFillButton from "@/components/admin/AdminAiFillButton";
 import { defaultFilename, parseLessonCodeExample, serializeLessonCodeExample, type LessonCodeFile } from "@/components/courses/lessonCodeExample";
 
 interface LessonData {
@@ -29,6 +30,14 @@ interface LessonData {
   is_free_preview: boolean;
   practical_examples?: { title?: string; explanation?: string; code?: string; language?: string; expected_output?: string }[];
   practice_questions?: { type?: string; prompt?: string; options?: string[]; answer?: string; explanation?: string; hint?: string; points?: number }[];
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function textValue(value: unknown, fallback = ""): string {
+  return typeof value === "string" ? value : fallback;
 }
 
 const LESSON_CODE_LANGUAGES = [
@@ -60,6 +69,7 @@ export default function LessonEditorPage() {
   const { token, isLoading: authLoading, isAuthenticated } = useAuth();
 
   const [lesson, setLesson] = useState<LessonData | null>(null);
+  const [courseContext, setCourseContext] = useState<Record<string, unknown>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -96,6 +106,17 @@ export default function LessonEditorPage() {
       });
       if (!res.ok) throw new Error(await res.text());
       const course = await res.json();
+      const courseModules: { title: string; lessons: { title: string }[] }[] = Array.isArray(course.modules) ? course.modules : [];
+      setCourseContext({
+        title: course.title,
+        short_description: course.short_description,
+        difficulty: course.difficulty,
+        technologies: course.technologies || [],
+        modules: courseModules.map((item) => ({
+          title: item.title,
+          lessons: item.lessons.map((entry) => entry.title),
+        })),
+      });
 
       let foundLesson: LessonData | null = null;
       for (const mod of course.modules) {
@@ -257,6 +278,86 @@ export default function LessonEditorPage() {
           <p className="text-sm text-[#7A8199]">Write content, add video, set exercises.</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <AdminAiFillButton
+            kind="lesson"
+            label="Fill Lesson with AI"
+            context={{
+              course: courseContext,
+              current_lesson: {
+                title,
+                description,
+                duration_minutes: duration,
+                content_markdown: content.slice(0, 10000),
+                code_language: codeLanguage,
+                code_example: codeExample.slice(0, 3000),
+              },
+              existing_lesson_fields: { video_provider: videoProvider, is_free_preview: isFreePreview },
+            }}
+            onApply={(data) => {
+              if (typeof data.title === "string") setTitle(data.title);
+              if (typeof data.description === "string") setDescription(data.description);
+              if (Number.isFinite(Number(data.duration_minutes))) setDuration(String(Math.max(0, Number(data.duration_minutes))));
+              if (typeof data.is_free_preview === "boolean") setIsFreePreview(data.is_free_preview);
+              // AI does not generate video URLs. Preserve any verified video
+              // source already configured on this lesson instead of clearing it.
+              if (typeof data.content_markdown === "string") setContent(data.content_markdown);
+              const generatedCode = isRecord(data.code_example) ? data.code_example : null;
+              const generatedLanguage = textValue(data.code_language, "text");
+              if (generatedCode) {
+                const language = textValue(generatedCode.language, generatedLanguage);
+                setCodeLanguage(language);
+                setMainCodeFilename(textValue(generatedCode.filename, defaultFilename(language)));
+                setCodeExample(textValue(generatedCode.code));
+                setSupportingCodeFiles(Array.isArray(generatedCode.supporting_files) ? generatedCode.supporting_files.filter(isRecord).map((file) => ({
+                  filename: textValue(file.filename),
+                  language: textValue(file.language, "text"),
+                  code: textValue(file.code),
+                })).filter((file) => file.filename.length > 0) : []);
+              } else {
+                setCodeExample("");
+                setCodeLanguage(generatedLanguage);
+                setMainCodeFilename(defaultFilename(generatedLanguage));
+                setSupportingCodeFiles([]);
+              }
+              const exerciseData = isRecord(data.exercise) ? data.exercise : null;
+              if (exerciseData) {
+                const exerciseTypes = ["written", "code", "multiple_choice", "true_false", "short_answer"] as const;
+                const requestedType = textValue(exerciseData.type);
+                const safeType = exerciseTypes.includes(requestedType as typeof exerciseTypes[number]) ? requestedType as typeof exerciseTypes[number] : "written";
+                setExercise(encodeExercise({
+                  version: 1,
+                  type: safeType,
+                  title: textValue(exerciseData.title, "Practice exercise"),
+                  instructions: textValue(exerciseData.instructions),
+                  min_words: Number(exerciseData.min_words) || 150,
+                  max_words: Number(exerciseData.max_words) || 200,
+                  language: textValue(exerciseData.language) || undefined,
+                  starter_code: textValue(exerciseData.starter_code) || undefined,
+                  options: Array.isArray(exerciseData.options) ? exerciseData.options.filter((option): option is string => typeof option === "string") : undefined,
+                  expected_answer: textValue(exerciseData.expected_answer) || undefined,
+                  hint: textValue(exerciseData.hint) || undefined,
+                } as Parameters<typeof encodeExercise>[0]));
+              } else {
+                setExercise("");
+              }
+              setExamples(Array.isArray(data.practical_examples) ? data.practical_examples.filter(isRecord).map((item) => ({
+                title: textValue(item.title),
+                explanation: textValue(item.explanation),
+                language: textValue(item.language, generatedLanguage),
+                code: textValue(item.code),
+                expected_output: textValue(item.expected_output),
+              })) : []);
+              setQuestions(Array.isArray(data.practice_questions) ? data.practice_questions.filter(isRecord).map((item) => ({
+                type: textValue(item.type, "short_answer"),
+                prompt: textValue(item.prompt),
+                options: Array.isArray(item.options) ? item.options.filter((option): option is string => typeof option === "string") : [],
+                answer: textValue(item.answer),
+                explanation: textValue(item.explanation),
+                hint: textValue(item.hint),
+                points: Number(item.points) || 1,
+              })) : []);
+            }}
+          />
           <Link href={`/admin/courses/${courseId}/submissions`} className="inline-flex items-center gap-2 rounded-lg border border-[#F5A623]/25 bg-[#F5A623]/10 px-4 py-2 text-sm font-semibold text-[#F5C56D] hover:bg-[#F5A623]/15">Exercise submissions</Link>
           <Link
             href={`/admin/courses/${courseId}/lessons/${lessonId}/preview`}

@@ -13,6 +13,7 @@ import { fetchWithAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { COURSE_LEVEL_OPTIONS } from "@/lib/courses/course-level";
 import CourseAbout from "@/components/courses/CourseAbout";
+import AdminAiFillButton from "@/components/admin/AdminAiFillButton";
 
 interface Lesson {
   id: string;
@@ -100,6 +101,7 @@ export default function AdminCourseEditPage() {
   const [showModuleForm, setShowModuleForm] = useState(false);
   const [newModuleTitle, setNewModuleTitle] = useState("");
   const [newModuleDesc, setNewModuleDesc] = useState("");
+  const [newModuleLessons, setNewModuleLessons] = useState<{ title: string; description: string; duration_minutes: number; is_free_preview: boolean }[]>([]);
   const [addingModule, setAddingModule] = useState(false);
 
   // Per-module "add lesson" form state
@@ -294,8 +296,29 @@ export default function AdminCourseEditPage() {
         }),
       });
       if (!res.ok) throw new Error(await res.text());
+      const createdModule = await res.json();
+      // AI-generated lesson outlines are created as empty draft lessons in the
+      // new module. Full lesson content is generated later in the lesson editor.
+      for (let index = 0; index < newModuleLessons.length; index += 1) {
+        const outline = newModuleLessons[index];
+        const lessonRes = await fetchWithAuth(`${API_BASE}/admin/modules/${createdModule.id}/lessons`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: outline.title,
+            description: outline.description || "",
+            video_provider: "none",
+            content_markdown: "",
+            duration_minutes: Math.max(0, Number(outline.duration_minutes) || 0),
+            sort_order: index,
+            is_free_preview: Boolean(outline.is_free_preview),
+          }),
+        });
+        if (!lessonRes.ok) throw new Error(`Module created, but lesson ${index + 1} could not be added: ${await lessonRes.text()}`);
+      }
       setNewModuleTitle("");
       setNewModuleDesc("");
+      setNewModuleLessons([]);
       setShowModuleForm(false);
       await loadCourse();
     } catch (e) {
@@ -759,6 +782,34 @@ export default function AdminCourseEditPage() {
                   <div className="space-y-3">
                     <input value={newModuleTitle} onChange={(e) => setNewModuleTitle(e.target.value)} placeholder="Module title" className={inputClass} />
                     <input value={newModuleDesc} onChange={(e) => setNewModuleDesc(e.target.value)} placeholder="Module description (optional)" className={inputClass} />
+                    <AdminAiFillButton
+                      kind="module"
+                      label="Fill Module with AI"
+                      disabled={addingModule}
+                      context={{
+                        course: { title: course.title, description: course.short_description, difficulty: course.difficulty, technologies: course.technologies },
+                        existing_modules: course.modules.map((item) => ({ title: item.title, lessons: item.lessons.map((lesson) => lesson.title) })),
+                        current_module: { title: newModuleTitle, description: newModuleDesc },
+                      }}
+                      onApply={(data) => {
+                        if (typeof data.title === "string") setNewModuleTitle(data.title);
+                        if (typeof data.description === "string") setNewModuleDesc(data.description);
+                        setNewModuleLessons(Array.isArray(data.lessons) ? data.lessons.filter((item): item is Record<string, unknown> => typeof item === "object" && item !== null && !Array.isArray(item) && typeof (item as Record<string, unknown>).title === "string").map((item) => ({
+                          title: String(item.title),
+                          description: typeof item.description === "string" ? item.description : "",
+                          duration_minutes: Number(item.duration_minutes) || 0,
+                          is_free_preview: Boolean(item.is_free_preview),
+                        })) : []);
+                      }}
+                    />
+                    {newModuleLessons.length > 0 && (
+                      <div className="rounded-xl border border-[#7559E8]/20 bg-[#7559E8]/[0.06] p-3">
+                        <p className="mb-2 text-xs font-semibold text-[#C4B5FD]">AI lesson outline · {newModuleLessons.length} lessons will be created with this module</p>
+                        <ol className="list-decimal space-y-1 pl-5 text-xs text-[#B7BDD0]">
+                          {newModuleLessons.map((item, index) => <li key={`${item.title}-${index}`}>{item.title} <span className="text-[#7A8199]">· {item.duration_minutes} min</span></li>)}
+                        </ol>
+                      </div>
+                    )}
                     <button onClick={addModule} disabled={addingModule || !newModuleTitle.trim()} className="inline-flex items-center gap-2 rounded-xl bg-[#7559E8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#8B70FF] disabled:opacity-50">
                       {addingModule ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
                       {addingModule ? "Creating..." : "Create module"}
