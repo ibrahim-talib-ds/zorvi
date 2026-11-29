@@ -6,6 +6,11 @@ ENV PYTHONUNBUFFERED=1
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1
 ENV PIP_ROOT_USER_ACTION=ignore
 
+# Poppler provides pdftotext for extracting text from uploaded PDF course documents.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends poppler-utils \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN addgroup --system app \
     && adduser --system --ingroup app app
 

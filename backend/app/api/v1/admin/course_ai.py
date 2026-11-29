@@ -1,8 +1,12 @@
 """Admin-only AI course parser and reviewed draft importer."""
 import json
+import subprocess
+import zipfile
+import io
+import xml.etree.ElementTree as ET
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -69,30 +73,155 @@ def _stored_exercise(value: dict | None) -> str | None:
     return json.dumps(clean, ensure_ascii=False)
 
 
+def _split_source(source: str, target_chars: int = 18000) -> list[str]:
+    """Split large documents at paragraph boundaries; never discard source text."""
+    paragraphs = source.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    chunks: list[str] = []
+    current: list[str] = []
+    current_size = 0
+    for paragraph in paragraphs:
+        piece = paragraph + "\n"
+        if current and current_size + len(piece) > target_chars:
+            chunks.append("".join(current).strip())
+            current, current_size = [], 0
+        # A single long paragraph/code block is kept intact rather than clipped.
+        current.append(piece)
+        current_size += len(piece)
+    if current:
+        chunks.append("".join(current).strip())
+    return [chunk for chunk in chunks if chunk]
+
+
+def _merge_parsed_parts(parts: list[ParsedCourseImport]) -> ParsedCourseImport:
+    merged = ParsedCourseImport()
+    module_index: dict[str, int] = {}
+    for part in parts:
+        if part.course_title and not merged.course_title:
+            merged.course_title = part.course_title
+        if part.course_short_description and not merged.course_short_description:
+            merged.course_short_description = part.course_short_description
+        if part.course_long_description and not merged.course_long_description:
+            merged.course_long_description = part.course_long_description
+        merged.warnings.extend(part.warnings)
+        for module in part.modules:
+            key = " ".join(module.title.casefold().split())
+            if key not in module_index:
+                module_index[key] = len(merged.modules)
+                merged.modules.append(module)
+                continue
+            target = merged.modules[module_index[key]]
+            if module.description and not target.description:
+                target.description = module.description
+            for lesson in module.lessons:
+                lesson_key = " ".join(lesson.title.casefold().split())
+                existing = next((item for item in target.lessons if " ".join(item.title.casefold().split()) == lesson_key), None)
+                if existing is None:
+                    target.lessons.append(lesson)
+                    continue
+                if lesson.content_markdown:
+                    existing.content_markdown = "\n\n".join(filter(None, [existing.content_markdown, lesson.content_markdown]))
+                if lesson.description and not existing.description:
+                    existing.description = lesson.description
+                if lesson.code_example:
+                    if existing.code_example and existing.code_example.code and lesson.code_example.code:
+                        existing.code_example.code += "\n" + lesson.code_example.code
+                        existing.code_example.supporting_files.extend(lesson.code_example.supporting_files)
+                    elif not existing.code_example:
+                        existing.code_example = lesson.code_example
+                if lesson.exercise and not existing.exercise:
+                    existing.exercise = lesson.exercise
+                existing.practical_examples.extend(lesson.practical_examples)
+                existing.practice_questions.extend(lesson.practice_questions)
+    # De-duplicate repeated warnings while preserving their original order.
+    merged.warnings = list(dict.fromkeys(merged.warnings))
+    return merged
+
+
+async def _parse_source_text(source_text: str) -> ParsedCourseImport:
+    chunks = _split_source(source_text)
+    parts: list[ParsedCourseImport] = []
+    previous_context = ""
+    for index, chunk in enumerate(chunks, start=1):
+        prompt_payload = {
+            "source_document_section": chunk,
+            "section_number": index,
+            "total_sections": len(chunks),
+            "continuation_context": previous_context,
+            "output_contract": "Return a single JSON object matching ParsedCourseImport exactly. Preserve order. If a lesson continues from the previous section, continue that lesson rather than creating a new one.",
+        }
+        raw = await _ask_model(SYSTEM_PROMPT, prompt_payload, max_tokens=14000)
+        try:
+            parsed = ParsedCourseImport.model_validate(raw)
+        except Exception as exc:
+            raise HTTPException(status_code=502, detail=f"AI could not structure document section {index} of {len(chunks)}. No content has been imported; retry or split the source around a section heading.") from exc
+        parts.append(parsed)
+        if parsed.modules:
+            last_module = parsed.modules[-1]
+            last_lesson = last_module.lessons[-1] if last_module.lessons else None
+            previous_context = f"Current module: {last_module.title}. Current lesson: {last_lesson.title if last_lesson else 'not identified'}. Continue this structure if the next section belongs to it."
+    result = _merge_parsed_parts(parts)
+    if not result.modules or not any(module.lessons for module in result.modules):
+        raise HTTPException(status_code=422, detail="No complete module with lessons was detected. Add clearer module and lesson headings.")
+    return result
+
+
+def _extract_docx(data: bytes) -> str:
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            xml_data = archive.read("word/document.xml")
+    except (zipfile.BadZipFile, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="This DOCX file is invalid or cannot be read.") from exc
+    root = ET.fromstring(xml_data)
+    ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    output: list[str] = []
+    for paragraph in root.findall(".//w:p", ns):
+        text = "".join(node.text or "" for node in paragraph.findall(".//w:t", ns))
+        if text.strip():
+            output.append(text)
+    return "\n\n".join(output)
+
+
+def _extract_uploaded_text(filename: str, data: bytes) -> str:
+    extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if extension in {"txt", "md", "markdown", "csv"}:
+        return data.decode("utf-8-sig", errors="replace")
+    if extension == "docx":
+        return _extract_docx(data)
+    if extension == "pdf":
+        try:
+            result = subprocess.run(["pdftotext", "-layout", "-", "-"], input=data, capture_output=True, check=False, timeout=120)
+        except (FileNotFoundError, subprocess.TimeoutExpired) as exc:
+            raise HTTPException(status_code=503, detail="PDF text extraction is unavailable on this server. Please upload DOCX or TXT instead.") from exc
+        if result.returncode != 0:
+            raise HTTPException(status_code=422, detail="Could not extract text from this PDF. Check that the file is a valid, unencrypted PDF.")
+        text = result.stdout.decode("utf-8", errors="replace")
+        if not text.strip():
+            raise HTTPException(status_code=422, detail="This PDF appears to contain scanned images rather than selectable text. OCR is not enabled yet; please convert it to a text-based PDF or DOCX.")
+        return text
+    raise HTTPException(status_code=415, detail="Supported files: PDF, DOCX, TXT, MD and CSV.")
+
+
 @router.post("/parse", response_model=ParsedCourseImport)
 async def parse_course_document(
     payload: CourseImportParseRequest,
     _user: Annotated[User, Depends(require_role("admin", "super_admin"))],
 ) -> ParsedCourseImport:
-    prompt_payload = {
-        "source_document": payload.source_text,
-        "output_contract": "Return a single JSON object matching ParsedCourseImport exactly.",
-    }
-    raw = await _ask_model(
-        SYSTEM_PROMPT,
-        prompt_payload,
-        max_tokens=14000,
-    )
-    try:
-        parsed = ParsedCourseImport.model_validate(raw)
-    except Exception as exc:
-        raise HTTPException(
-            status_code=502,
-            detail="The AI response did not match ZORVI's course-import structure. Please shorten or clarify the source and retry.",
-        ) from exc
-    if not parsed.modules or not any(module.lessons for module in parsed.modules):
-        raise HTTPException(status_code=422, detail="No complete module with lessons was detected. Add clearer module and lesson headings.")
-    return parsed
+    return await _parse_source_text(payload.source_text)
+
+
+@router.post("/parse-file", response_model=ParsedCourseImport)
+async def parse_course_file(
+    _user: Annotated[User, Depends(require_role("admin", "super_admin"))],
+    file: UploadFile = File(...),
+) -> ParsedCourseImport:
+    filename = file.filename or "uploaded-document"
+    data = await file.read()
+    if not data:
+        raise HTTPException(status_code=422, detail="The uploaded document is empty.")
+    source_text = _extract_uploaded_text(filename, data)
+    if len(source_text.strip()) < 30:
+        raise HTTPException(status_code=422, detail="The document contains too little extractable text to prepare a course.")
+    return await _parse_source_text(source_text)
 
 
 @router.post("/import")
@@ -107,9 +236,6 @@ async def import_course_drafts(
     course = course_result.scalar_one_or_none()
     if course is None:
         raise HTTPException(status_code=404, detail="Target course not found.")
-
-    if sum(len(module.lessons) for module in payload.modules) > 100:
-        raise HTTPException(status_code=422, detail="Import is limited to 100 lessons at a time.")
 
     module_result = await db.execute(
         select(CourseModule).where(CourseModule.course_id == course.id)

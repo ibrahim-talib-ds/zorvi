@@ -33,21 +33,21 @@ class ImportLesson(BaseModel):
 class ImportModule(BaseModel):
     title: str = Field(min_length=2, max_length=200)
     description: str = ""
-    lessons: list[ImportLesson] = Field(default_factory=list, max_length=40)
+    lessons: list[ImportLesson] = Field(default_factory=list)
 
 
 class ParsedCourseImport(BaseModel):
     course_title: str = ""
     course_short_description: str = ""
     course_long_description: str = ""
-    modules: list[ImportModule] = Field(default_factory=list, max_length=12)
+    modules: list[ImportModule] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
 
 
 class CourseImportParseRequest(BaseModel):
-    source_text: str = Field(min_length=30, max_length=60000)
+    source_text: str = Field(min_length=30)
 
 
 class CourseImportCommitRequest(BaseModel):
     course_id: UUID
-    modules: list[ImportModule] = Field(min_length=1, max_length=12)
+    modules: list[ImportModule] = Field(min_length=1)
