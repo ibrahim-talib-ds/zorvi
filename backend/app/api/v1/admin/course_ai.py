@@ -137,28 +137,69 @@ def _merge_parsed_parts(parts: list[ParsedCourseImport]) -> ParsedCourseImport:
     return merged
 
 
+async def _parse_chunk(chunk: str, index: int, total: int, context: str = "", depth: int = 0) -> list[ParsedCourseImport]:
+    """Parse one section, retry schema failures, then subdivide stubborn sections."""
+    schema = json.dumps(ParsedCourseImport.model_json_schema(), ensure_ascii=False)
+    repair_note = ""
+    last_error = "The model response did not match the import schema."
+    for attempt in range(2):
+        prompt = SYSTEM_PROMPT + "\n\nREQUIRED JSON SCHEMA (follow exactly):\n" + schema
+        if repair_note:
+            prompt += "\n\nCORRECTION REQUIRED: The previous response failed validation: " + repair_note + "\nReturn a corrected complete JSON object. Do not omit required fields; use empty strings, empty arrays, or null for optional information."
+        payload = {
+            "source_document_section": chunk,
+            "section_number": index,
+            "total_sections": total,
+            "continuation_context": context,
+            "output_contract": "Return only one JSON object matching the supplied schema. Preserve every lesson and its original order. Continue a lesson from the previous section when indicated. Do not wrap JSON in markdown fences.",
+        }
+        try:
+            raw = await _ask_model(prompt, payload, max_tokens=14000, response_model=ParsedCourseImport)
+            return [ParsedCourseImport.model_validate(raw)]
+        except HTTPException as exc:
+            last_error = str(exc.detail)[:500]
+            repair_note = last_error
+        except Exception as exc:
+            # Pydantic errors can safely be sent back as field paths/messages;
+            # never include source content or API credentials in the error text.
+            errors = exc.errors(include_input=False) if hasattr(exc, "errors") else []
+            repair_note = json.dumps(errors[:20], ensure_ascii=False)[:3000] or type(exc).__name__
+            last_error = "The AI response failed schema validation."
+
+    # If a large section repeatedly fails (often due to output truncation), split
+    # at paragraph boundaries and parse each half independently. No text is dropped.
+    paragraphs = chunk.split("\n")
+    if depth < 4 and len(paragraphs) >= 4:
+        midpoint = len(paragraphs) // 2
+        left = "\n".join(paragraphs[:midpoint]).strip()
+        right = "\n".join(paragraphs[midpoint:]).strip()
+        if left and right:
+            left_parts = await _parse_chunk(left, index, total, context, depth + 1)
+            tail_context = context
+            if left_parts and left_parts[-1].modules:
+                module = left_parts[-1].modules[-1]
+                lesson = module.lessons[-1] if module.lessons else None
+                tail_context = f"Continue from module: {module.title}; lesson: {lesson.title if lesson else 'not identified'}. Do not duplicate completed content."
+            right_parts = await _parse_chunk(right, index, total, tail_context, depth + 1)
+            return left_parts + right_parts
+    raise HTTPException(
+        status_code=502,
+        detail=f"AI could not structure section {index} of {total}, even after a schema-repair retry and smaller-section recovery. Last issue: {last_error}. No content has been imported. Try uploading a DOCX or plain-text file, or split this section at a lesson heading.",
+    )
+
+
 async def _parse_source_text(source_text: str) -> ParsedCourseImport:
-    chunks = _split_source(source_text)
+    chunks = _split_source(source_text, target_chars=9000)
     parts: list[ParsedCourseImport] = []
     previous_context = ""
     for index, chunk in enumerate(chunks, start=1):
-        prompt_payload = {
-            "source_document_section": chunk,
-            "section_number": index,
-            "total_sections": len(chunks),
-            "continuation_context": previous_context,
-            "output_contract": "Return a single JSON object matching ParsedCourseImport exactly. Preserve order. If a lesson continues from the previous section, continue that lesson rather than creating a new one.",
-        }
-        raw = await _ask_model(SYSTEM_PROMPT, prompt_payload, max_tokens=14000)
-        try:
-            parsed = ParsedCourseImport.model_validate(raw)
-        except Exception as exc:
-            raise HTTPException(status_code=502, detail=f"AI could not structure document section {index} of {len(chunks)}. No content has been imported; retry or split the source around a section heading.") from exc
-        parts.append(parsed)
-        if parsed.modules:
-            last_module = parsed.modules[-1]
-            last_lesson = last_module.lessons[-1] if last_module.lessons else None
-            previous_context = f"Current module: {last_module.title}. Current lesson: {last_lesson.title if last_lesson else 'not identified'}. Continue this structure if the next section belongs to it."
+        chunk_parts = await _parse_chunk(chunk, index, len(chunks), previous_context)
+        parts.extend(chunk_parts)
+        for parsed in chunk_parts:
+            if parsed.modules:
+                last_module = parsed.modules[-1]
+                last_lesson = last_module.lessons[-1] if last_module.lessons else None
+                previous_context = f"Current module: {last_module.title}. Current lesson: {last_lesson.title if last_lesson else 'not identified'}. Continue this structure if the next section belongs to it."
     result = _merge_parsed_parts(parts)
     if not result.modules or not any(module.lessons for module in result.modules):
         raise HTTPException(status_code=422, detail="No complete module with lessons was detected. Add clearer module and lesson headings.")
