@@ -43,6 +43,13 @@ export default function AdminAiFillButton({ kind, context, onApply, disabled = f
 
   const generate = async () => {
     if (!token || loading) return;
+    const current = context.current && typeof context.current === "object"
+      ? context.current as Record<string, unknown>
+      : {};
+    if (kind === "course" && !instruction.trim() && !(typeof current.title === "string" && current.title.trim())) {
+      setError("Enter the course topic in Additional instructions before generating.");
+      return;
+    }
     setLoading(true);
     setError("");
     setGenerated(null);
