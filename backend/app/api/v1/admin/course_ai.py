@@ -461,6 +461,34 @@ async def generate_admin_curriculum(
         raise HTTPException(status_code=502, detail="The AI returned curriculum data that did not match the editor fields. Please generate again.") from exc
 
     data = result.model_dump(exclude_none=True)
+    if payload.kind == "course":
+        # Never let generated metadata attach invented references to real records.
+        category_names = {
+            str(name).strip().casefold()
+            for name in payload.context.get("categories", [])
+            if isinstance(name, str) and name.strip()
+        }
+        category_name = str(data.get("category_name") or "").strip()
+        if category_name.casefold() not in category_names:
+            data["category_name"] = ""
+        available_titles = {
+            str(title).strip().casefold()
+            for title in payload.context.get("existing_courses", [])
+            if isinstance(title, str) and title.strip()
+        }
+        data["prerequisite_course_titles"] = [
+            title for title in data.get("prerequisite_course_titles", [])
+            if isinstance(title, str) and title.strip().casefold() in available_titles
+        ]
+        # The create form has no verified image source; never accept a model-made URL.
+        data["cover_image_url"] = None
+        allowed_difficulties = {"beginner", "beginner_to_intermediate", "intermediate", "advanced", "expert"}
+        if data.get("difficulty") not in allowed_difficulties:
+            data["difficulty"] = "beginner"
+        if data.get("duration_weeks") is not None:
+            data["duration_weeks"] = max(0, min(260, int(data["duration_weeks"])))
+        if data.get("estimated_hours") is not None:
+            data["estimated_hours"] = max(0, min(1000, int(data["estimated_hours"])))
     if payload.kind == "module":
         clean_lessons = []
         for item in data.get("lessons", [])[:8]:
