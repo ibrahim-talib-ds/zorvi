@@ -96,8 +96,18 @@ export default function AdminAiFillButton({ kind, context, onApply, disabled = f
           <button type="button" onClick={() => setOpen(false)} aria-label="Close AI generator" className="rounded-lg p-2 text-[#9299AE] hover:bg-white/5 hover:text-white"><X size={18}/></button>
         </div>
         <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#9299AE]">{kind === "lesson" ? "Full lesson instructions / reference lesson (optional)" : "Additional instructions (optional)"}</label>
-        <textarea value={instruction} onChange={e => setInstruction(e.target.value)} rows={5} placeholder={kind === "lesson" ? "Describe the exact topic, programming language, depth, examples, and number of exercises/questions you require." : kind === "module" ? "Specify the module topic, lesson count, sequence, and depth you require." : "Specify the course subject, target audience, scope, and level of detail you require."} className="w-full rounded-xl border border-white/10 bg-[#0B0F1D] px-4 py-3 text-sm text-white placeholder:text-[#687087] outline-none focus:border-[#8B70FF]" />
-        <p className="mt-2 text-xs leading-5 text-[#7F879D]">{kind === "lesson" ? "You can paste the complete lesson structure or a detailed reference lesson. The AI uses it to guide the teaching content, code, exercise, examples, and questions." : "Include the topic, required structure, programming language, and any specific details you want the AI to follow."}</p>
+        <textarea
+          value={instruction}
+          onChange={e => setInstruction(e.target.value)}
+          rows={kind === "lesson" ? 18 : 8}
+          spellCheck={false}
+          placeholder={kind === "lesson" ? "Paste your complete lesson, reference material, or detailed instructions here. The full text will be sent to the AI." : kind === "module" ? "Specify the module topic, lesson count, sequence, and depth you require." : "Specify the course subject, target audience, scope, and level of detail you require."}
+          className="min-h-[220px] w-full resize-y rounded-xl border border-white/10 bg-[#0B0F1D] px-4 py-3 text-sm leading-6 text-white placeholder:text-[#687087] outline-none focus:border-[#8B70FF] md:min-h-[360px]"
+        />
+        <div className="mt-2 flex flex-wrap items-start justify-between gap-2 text-xs leading-5 text-[#7F879D]">
+          <p className="max-w-2xl">{kind === "lesson" ? "Paste the entire lesson or reference document. This field has no character limit and the complete text is included in the generation request. Extremely large instructions can still be subject to the AI provider's context limits." : "Include the topic, required structure, programming language, and any specific details you want the AI to follow."}</p>
+          <span className="shrink-0 tabular-nums">{instruction.length.toLocaleString()} characters</span>
+        </div>
         {error && <div className="mt-3 flex gap-2 rounded-lg border border-red-400/20 bg-red-400/10 p-3 text-sm text-red-200"><AlertCircle size={16} className="mt-0.5 shrink-0"/><span>{error}</span></div>}
         {generated && <div className="mt-4 rounded-xl border border-[#22C58B]/20 bg-[#22C58B]/[0.05] p-3">
           <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#86E3BB]"><Check size={16}/> Generated result ready to apply</div>
