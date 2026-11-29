@@ -287,9 +287,9 @@ export default function LessonEditorPage() {
                 title,
                 description,
                 duration_minutes: duration,
-                content_markdown: content.slice(0, 10000),
+                content_markdown: content,
                 code_language: codeLanguage,
-                code_example: codeExample.slice(0, 3000),
+                code_example: codeExample,
               },
               existing_lesson_fields: { video_provider: videoProvider, is_free_preview: isFreePreview },
             }}
