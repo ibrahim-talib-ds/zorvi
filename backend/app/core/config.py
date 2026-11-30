@@ -46,6 +46,7 @@ class Settings(BaseSettings):
     # Server-side AI provider configuration. Never expose AI_API_KEY to the frontend.
     AI_PROVIDER: str = "groq"
     AI_API_KEY: str | None = None
+    SANDBASE_API_KEY: str | None = None
     AI_MODEL: str | None = None
     AI_BASE_URL: str | None = None
     AI_FREE_MODELS_ONLY: bool = False

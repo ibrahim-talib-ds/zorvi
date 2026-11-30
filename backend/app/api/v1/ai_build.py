@@ -66,10 +66,20 @@ def _provider_config() -> tuple[str, str, str, bool]:
     if active:
         return active["base_url"], active["api_key"], active["model"], True
     settings = get_settings()
-    provider = (settings.AI_PROVIDER or "gemini").strip().lower()
+    sandbase_key = (getattr(settings, "SANDBASE_API_KEY", None) or "").strip()
+    provider = "sandbase" if sandbase_key else (settings.AI_PROVIDER or "gemini").strip().lower()
     api_key = (settings.AI_API_KEY or "").strip()
 
-    if provider == "gemini":
+    if provider == "sandbase":
+        # SandBase is a dedicated provider route; do not inherit a stale base URL
+        # from a previously configured Z.AI/Gemini provider.
+        base_url = "https://api.sandbase.ai/v1"
+        # Pin the zero-priced catalog model; ignore any stale paid model setting.
+        model = "deepseek/deepseek-v4.1-flash:free"
+        api_key = sandbase_key
+        requires_key = True
+        bearer = True
+    elif provider == "gemini":
         base_url = settings.AI_BASE_URL or "https://generativelanguage.googleapis.com/v1beta/openai"
         model = settings.AI_MODEL or "gemini-3.8-flash"
         requires_key = True
@@ -95,7 +105,7 @@ def _provider_config() -> tuple[str, str, str, bool]:
         requires_key = True
         bearer = True
     else:
-        raise HTTPException(status_code=503, detail="Unsupported AI provider. Choose gemini, groq, ollama, openai, or openai-compatible.")
+        raise HTTPException(status_code=503, detail="Unsupported AI provider. Choose sandbase, gemini, groq, ollama, openai, or openai-compatible.")
 
     if requires_key and not api_key:
         raise HTTPException(status_code=503, detail="AI is not configured yet. Add the provider's API key to the backend environment. The key must never be placed in frontend code.")
@@ -148,6 +158,8 @@ def _is_verified_free_endpoint(base_url: str, model: str) -> bool:
     host = (urlparse((base_url or "").rstrip("/")).hostname or "").lower()
     if host == "api.z.ai":
         return model in ZAI_FREE_MODELS
+    if host == "api.sandbase.ai":
+        return model == "deepseek/deepseek-v4.1-flash:free"
     if host == "generativelanguage.googleapis.com":
         return model in {"gemini-3.8-flash", "gemini-2.5-flash-lite", "gemma-4-31b-it", "gemma-4-26b-it"}
     if host == "openrouter.ai":
@@ -177,15 +189,22 @@ def _free_provider_pool() -> list[dict]:
     settings = get_settings()
     candidates: list[dict] = []
     configured_provider = (settings.AI_PROVIDER or "").strip().lower()
+    if (getattr(settings, "SANDBASE_API_KEY", None) or "").strip():
+        configured_provider = "sandbase"
     primary_url = (settings.AI_BASE_URL or "").rstrip("/")
     primary_model = settings.AI_MODEL or ""
     if configured_provider == "gemini":
         primary_url = primary_url or "https://generativelanguage.googleapis.com/v1beta/openai"
         primary_model = primary_model or "gemini-3.8-flash"
-    primary_key = (settings.AI_API_KEY or "").strip()
+    elif configured_provider == "sandbase":
+        # Ignore a stale AI_BASE_URL left by another provider.
+        primary_url = "https://api.sandbase.ai/v1"
+        primary_model = "deepseek/deepseek-v4.1-flash:free"
+    primary_key = ((getattr(settings, "SANDBASE_API_KEY", None) or "").strip()
+                   if configured_provider == "sandbase" else (settings.AI_API_KEY or "").strip())
     if primary_key and _is_verified_free_endpoint(primary_url, primary_model):
         primary_host = (urlparse(primary_url).hostname or "").lower()
-        provider_id = "zai" if primary_host == "api.z.ai" else "openrouter-free" if primary_host == "openrouter.ai" else "google-gemini"
+        provider_id = ("zai" if primary_host == "api.z.ai" else "sandbase-free" if primary_host == "api.sandbase.ai" else "openrouter-free" if primary_host == "openrouter.ai" else "google-gemini")
         candidates.append({"id": provider_id, "kind": "openai-compatible", "base_url": primary_url, "model": primary_model, "api_key": primary_key, "max_output_tokens": 16384})
         if primary_host == "api.z.ai":
             alternate = "glm-4.5-flash" if primary_model == "glm-4.7-flash" else "glm-4.7-flash"
@@ -244,8 +263,9 @@ def _openrouter_fallback_models(base_url: str, primary_model: str) -> list[str]:
 
 def _provider_status() -> dict:
     settings = get_settings()
-    provider = (settings.AI_PROVIDER or "gemini").strip().lower()
+    provider = "sandbase" if (getattr(settings, "SANDBASE_API_KEY", None) or "").strip() else (settings.AI_PROVIDER or "gemini").strip().lower()
     defaults = {
+        "sandbase": ("deepseek/deepseek-v4.1-flash:free", "https://api.sandbase.ai/v1"),
         "gemini": ("gemini-3.8-flash", "https://generativelanguage.googleapis.com/v1beta/openai"),
         "groq": ("openai/gpt-oss-120b", "https://api.groq.com/openai/v1"),
         "openai": ("gpt-6.2-sol", "https://api.openai.com/v1"),
@@ -257,6 +277,8 @@ def _provider_status() -> dict:
     if provider == "openai-compatible":
         model = _effective_openrouter_model(base_url, model)
         configured = bool(model and base_url and (settings.AI_API_KEY or "").strip())
+    elif provider == "sandbase":
+        configured = bool(model and base_url and (getattr(settings, "SANDBASE_API_KEY", None) or "").strip())
     else:
         configured = bool(model and base_url and (provider == "ollama" or (settings.AI_API_KEY or "").strip()))
     # Public product-health response only; provider routing remains server-side.
@@ -592,7 +614,7 @@ async def _ask_model_single_provider(
             "enable_thinking": False,
             "force_nonempty_content": True,
         }
-    elif provider in {"gemini", "ollama"} or hostname in {"openrouter.ai", "generativelanguage.googleapis.com", "api.apinex.bond"}:
+    elif provider in {"gemini", "ollama", "sandbase"} or hostname in {"openrouter.ai", "generativelanguage.googleapis.com", "api.apinex.bond", "api.sandbase.ai"}:
         request_body["max_tokens"] = max_tokens
     else:
         request_body["max_completion_tokens"] = max_tokens
