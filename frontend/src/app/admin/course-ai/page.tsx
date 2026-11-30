@@ -5,12 +5,15 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft, BrainCircuit, CheckCircle2, Loader2, WandSparkles,
-  FileText, FileUp, X, BookOpen, Layers3,
+  FileText, FileUp, X, BookOpen, Layers3, Code2, Eye, Pencil, ClipboardList,
 } from "lucide-react";
 import { fetchWithAuth, useAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
 import { COURSE_LEVEL_OPTIONS } from "@/lib/courses/course-level";
+import { LessonMarkdown } from "@/components/courses/LessonMarkdown";
+import { CodeBlock } from "@/components/courses/CodeBlock";
+import { PracticalExamples } from "@/components/courses/StructuredLessonActivities";
 
 type Category = { id: string; name: string };
 type Lesson = {
@@ -41,6 +44,7 @@ export default function AdminCourseAIImporterPage() {
   const [parsed, setParsed] = useState<Parsed | null>(null);
   const [json, setJson] = useState("");
   const [advanced, setAdvanced] = useState(false);
+  const [editingMarkdown, setEditingMarkdown] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -69,6 +73,19 @@ export default function AdminCourseAIImporterPage() {
   function updateParsed<K extends keyof Parsed>(key: K, value: Parsed[K]) {
     if (!parsed) return;
     const next = { ...parsed, [key]: value };
+    setParsed(next);
+    setJson(JSON.stringify(next, null, 2));
+  }
+
+  function updateLesson(moduleIndex: number, lessonIndex: number, patch: Partial<Lesson>) {
+    if (!parsed) return;
+    const next: Parsed = {
+      ...parsed,
+      modules: parsed.modules.map((module, mi) => mi !== moduleIndex ? module : {
+        ...module,
+        lessons: module.lessons.map((lesson, li) => li !== lessonIndex ? lesson : { ...lesson, ...patch }),
+      }),
+    };
     setParsed(next);
     setJson(JSON.stringify(next, null, 2));
   }
@@ -244,18 +261,51 @@ export default function AdminCourseAIImporterPage() {
             <label className="block"><span className="mb-1 block text-xs font-semibold uppercase text-[#9299AE]">Full course description</span><textarea rows={5} value={parsed.course_long_description} onChange={(e) => updateParsed("course_long_description", e.target.value)} className="w-full rounded-lg border border-white/10 bg-[#0B0F1D] px-3 py-3 text-sm leading-6 text-white focus:border-violet-400 focus:outline-none" /></label>
           </div>
           {!!parsed.warnings?.length && <div className="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/[.07] p-4"><p className="mb-2 text-sm font-semibold text-amber-200">Review these notes</p><ul className="list-disc space-y-1 pl-5 text-sm text-amber-100/80">{parsed.warnings.map((warning, i) => <li key={i}>{warning}</li>)}</ul></div>}
-          <div className="mt-5 space-y-3">
+          <div className="mt-6 space-y-6">
             {parsed.modules.map((module, i) => (
-              <article key={i} className="rounded-xl border border-white/10 bg-[#0B0F1D] p-4">
-                <div className="flex items-center justify-between gap-2"><h3 className="font-semibold text-white">Module {i + 1}: {module.title}</h3><span className="text-xs text-[#9299AE]">{module.lessons.length} lessons</span></div>
-                {module.description && <p className="mt-1 text-sm text-[#9299AE]">{module.description}</p>}
-                <ol className="mt-3 space-y-3 border-l border-white/10 pl-4">
-                  {module.lessons.map((lesson, j) => <li key={j}>
-                    <p className="text-sm font-medium text-violet-200">{lesson.title}</p>
-                    {lesson.description && <p className="mt-0.5 text-xs text-[#9299AE]">{lesson.description}</p>}
-                    <p className="mt-1 text-xs text-[#7A8199]">{lesson.duration_minutes} min · {lesson.content_markdown.length.toLocaleString()} Markdown characters · {lesson.code_example ? "Code example" : "No code"} · {lesson.practical_examples.length} worked examples · {lesson.practice_questions.length} questions · {lesson.exercise ? "Exercise" : "No exercise"}</p>
-                  </li>)}
-                </ol>
+              <article key={i} className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F1D]">
+                <header className="border-b border-white/10 bg-white/[.025] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-bold uppercase tracking-widest text-violet-300">Module {i + 1}</p><span className="rounded-full border border-white/10 px-3 py-1 text-xs text-[#B7BDD0]">{module.lessons.length} lessons</span></div>
+                  <h3 className="mt-2 text-xl font-bold text-white">{module.title}</h3>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#AEB9CA]">{module.description || "No module description provided."}</p>
+                </header>
+                <div className="space-y-5 p-4 sm:p-5">
+                  {module.lessons.map((lesson, j) => {
+                    const lessonKey = `${i}-${j}`;
+                    const code = lesson.code_example && typeof lesson.code_example === "object" ? lesson.code_example as { language?: string; filename?: string; code?: string; supporting_files?: { filename?: string; language?: string; code?: string }[] } : null;
+                    const exercise = lesson.exercise && typeof lesson.exercise === "object" ? lesson.exercise as Record<string, unknown> : null;
+                    return <section key={j} className="overflow-hidden rounded-xl border border-white/10 bg-[#111827]">
+                      <div className="border-b border-white/10 p-4 sm:p-5">
+                        <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-bold uppercase tracking-wider text-violet-300">Lesson {j + 1}.{j + 1}</p><span className="text-xs text-[#9299AE]">{lesson.duration_minutes} min · {lesson.content_markdown.length.toLocaleString()} characters</span></div>
+                        <h4 className="mt-2 text-lg font-bold text-white">{lesson.title}</h4>
+                        <p className="mt-2 text-sm leading-6 text-[#AEB9CA]">{lesson.description || "No lesson description provided."}</p>
+                        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                          <span className="rounded-md bg-white/[.06] px-2.5 py-1 text-[#C5CCDA]">{code?.code ? "Code example included" : "No standalone code example"}</span>
+                          <span className="rounded-md bg-white/[.06] px-2.5 py-1 text-[#C5CCDA]">{lesson.practical_examples.length} worked examples</span>
+                          <span className="rounded-md bg-white/[.06] px-2.5 py-1 text-[#C5CCDA]">{lesson.practice_questions.length} questions</span>
+                          <span className="rounded-md bg-white/[.06] px-2.5 py-1 text-[#C5CCDA]">{exercise ? "Exercise included" : "No exercise"}</span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-5 p-4 sm:p-5">
+                        <section>
+                          <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div className="flex items-center gap-2"><BookOpen size={16} className="text-violet-300"/><h5 className="font-semibold text-white">Full lesson content</h5></div><button type="button" onClick={() => setEditingMarkdown(old => ({ ...old, [lessonKey]: !old[lessonKey] }))} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-violet-200 hover:bg-white/[.04]">{editingMarkdown[lessonKey] ? <Eye size={14}/> : <Pencil size={14}/>} {editingMarkdown[lessonKey] ? "Preview Markdown" : "Edit Markdown"}</button></div>
+                          {editingMarkdown[lessonKey] ? <textarea value={lesson.content_markdown} onChange={e => updateLesson(i, j, { content_markdown: e.target.value })} rows={24} spellCheck={false} className="w-full rounded-xl border border-violet-400/30 bg-[#080C16] p-4 font-mono text-xs leading-6 text-[#E5E7EB] outline-none focus:border-violet-400" placeholder="# Lesson title
+
+Write the complete lesson in Markdown..."/> : lesson.content_markdown ? <article className="prose prose-invert max-w-none overflow-hidden rounded-xl border border-white/[.06] bg-[#0B0F1D] p-4 sm:p-6"><LessonMarkdown content={lesson.content_markdown}/></article> : <p className="rounded-lg border border-amber-400/20 bg-amber-400/[.06] p-4 text-sm text-amber-200">No Markdown lesson content was generated.</p>}
+                        </section>
+
+                        {code?.code && <section><div className="mb-3 flex items-center gap-2"><Code2 size={16} className="text-emerald-300"/><h5 className="font-semibold text-white">Standalone code example</h5></div><p className="mb-2 text-xs text-[#9299AE]">{code.filename || "main.txt"} · {code.language || "text"}</p><CodeBlock code={code.code} language={code.language || "text"}/>{Array.isArray(code.supporting_files) && code.supporting_files.map((file, fi) => <div key={fi} className="mt-3"><p className="mb-2 text-xs text-[#9299AE]">Supporting file: {file.filename || `file-${fi + 1}`}</p><CodeBlock code={file.code || ""} language={file.language || code.language || "text"}/></div>)}</section>}
+
+                        {exercise && <section className="rounded-xl border border-amber-400/20 bg-amber-400/[.04] p-4"><div className="mb-3 flex items-center gap-2"><ClipboardList size={16} className="text-amber-300"/><h5 className="font-semibold text-white">Hands-on exercise</h5></div><h6 className="font-semibold text-amber-100">{String(exercise.title || "Practical exercise")}</h6><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#C5CCDA]">{String(exercise.instructions || exercise.description || "")}</p>{typeof exercise.starter_code === "string" && exercise.starter_code && <div className="mt-3"><CodeBlock code={exercise.starter_code} language={String(exercise.language || code?.language || "text")}/></div>}{typeof exercise.expected_answer === "string" && exercise.expected_answer && <details className="mt-3 rounded-lg border border-white/10 p-3"><summary className="cursor-pointer text-xs font-semibold text-amber-200">Reveal instructor solution</summary><pre className="mt-3 overflow-x-auto whitespace-pre-wrap text-xs text-[#C5CCDA]">{exercise.expected_answer}</pre></details>}</section>}
+
+                        <section><div className="mb-3 flex items-center gap-2"><Layers3 size={16} className="text-violet-300"/><h5 className="font-semibold text-white">Worked practical examples ({lesson.practical_examples.length})</h5></div><PracticalExamples examples={lesson.practical_examples as { title?: string; explanation?: string; code?: string; language?: string; expected_output?: string }[]}/>{!lesson.practical_examples.length && <p className="text-sm text-amber-200">No worked examples generated.</p>}</section>
+
+                        <section className="space-y-3"><div className="flex items-center gap-2"><ClipboardList size={16} className="text-amber-300"/><h5 className="font-semibold text-white">Assessment questions ({lesson.practice_questions.length})</h5></div>{lesson.practice_questions.length ? lesson.practice_questions.map((rawQuestion, qi) => { const q = rawQuestion && typeof rawQuestion === "object" ? rawQuestion as Record<string, unknown> : {}; return <article key={qi} className="rounded-xl border border-white/10 bg-[#0B0F1D] p-4"><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-bold uppercase tracking-wider text-amber-200">Question {qi + 1} · {String(q.type || "short answer").replace(/_/g, " ")}</span><span className="text-xs text-[#9299AE]">{Number(q.points || 1)} point(s)</span></div><p className="mt-2 whitespace-pre-wrap text-sm font-medium leading-6 text-white">{String(q.prompt || "Question prompt missing")}</p>{Array.isArray(q.options) && <ol className="mt-3 list-[upper-alpha] space-y-1 pl-6 text-sm text-[#B7BDD0]">{q.options.map((option, oi) => <li key={oi}>{String(option)}</li>)}</ol>}{Boolean(q.answer || q.correct_answer || q.expected_answer || q.correct_option) && <div className="mt-3 rounded-lg border border-emerald-400/20 bg-emerald-400/[.05] p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Correct / suggested answer</p><p className="mt-1 whitespace-pre-wrap text-sm text-[#D6DEEA]">{String(q.answer || q.correct_answer || q.expected_answer || q.correct_option)}</p></div>}{Boolean(q.explanation) && <p className="mt-3 text-sm leading-6 text-[#AEB9CA]"><strong className="text-violet-200">Explanation: </strong>{String(q.explanation)}</p>}{Boolean(q.hint) && <p className="mt-2 text-sm text-amber-200"><strong>Hint: </strong>{String(q.hint)}</p>}</article>; }) : <p className="text-sm text-amber-200">No assessment questions generated.</p>}</section>
+                      </div>
+                    </section>;
+                  })}
+                </div>
               </article>
             ))}
           </div>
