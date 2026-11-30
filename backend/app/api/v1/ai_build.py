@@ -807,27 +807,54 @@ async def _ask_model_single_provider(
 
 
 async def _load_free_provider_pool() -> list[dict]:
-    """Load configured admin-managed OpenRouter models plus server env fallbacks."""
+    """Load environment free routes and each separately configured OpenRouter key."""
     pool = _free_provider_pool()
     try:
         from app.api.v1.admin.ai_providers import _decrypt, _read_config
         async with AsyncSessionLocal() as db:
             config = await _read_config(db)
-        encrypted = config.get("api_key_encrypted") or ""
-        if encrypted:
+        per_key_candidates: list[list[dict]] = []
+        for entry in config.get("keys") or []:
+            encrypted = entry.get("api_key_encrypted") or ""
+            if not encrypted:
+                continue
             api_key = _decrypt(encrypted)
-            priority = config.get("priority") or config.get("enabled_models") or []
-            enabled = set(config.get("enabled_models") or [])
-            model_limits = config.get("model_limits") or {}
-            for model in priority:
-                if model not in enabled or not str(model).endswith(":free"):
+            key_id = str(entry.get("id") or "unknown-key")
+            candidates: list[dict] = []
+            for model_data in entry.get("models") or []:
+                if not isinstance(model_data, dict):
                     continue
-                candidate_id = "openrouter:" + model
-                if any(item.get("id") == candidate_id for item in pool):
+                model = str(model_data.get("id") or "").strip()
+                if (
+                    not model.endswith(":free")
+                    or str(model_data.get("prompt_price", "0")) != "0"
+                    or str(model_data.get("completion_price", "0")) != "0"
+                ):
                     continue
-                pool.append({"id": candidate_id, "kind": "openai-compatible", "base_url": "https://openrouter.ai/api/v1", "model": model, "api_key": api_key, "max_output_tokens": max(1024, min(16384, int(model_limits.get(model, 16384))))})
+                candidate_id = f"openrouter:{key_id}:{model}"
+                candidates.append({
+                    "id": candidate_id,
+                    "key_id": key_id,
+                    "kind": "openai-compatible",
+                    "base_url": "https://openrouter.ai/api/v1",
+                    "model": model,
+                    "api_key": api_key,
+                    "max_output_tokens": max(
+                        1,
+                        min(16384, int(model_data.get("max_completion_tokens") or 16384)),
+                    ),
+                })
+            if candidates:
+                per_key_candidates.append(candidates)
+        # Give every configured key first-pass coverage before model alternates.
+        for model_index in range(max((len(items) for items in per_key_candidates), default=0)):
+            for candidates in per_key_candidates:
+                if model_index < len(candidates):
+                    candidate = candidates[model_index]
+                    if not any(item.get("id") == candidate["id"] for item in pool):
+                        pool.append(candidate)
     except Exception as exc:
-        logger.exception("Could not load admin-managed AI provider pool: %s", type(exc).__name__)
+        logger.error("Could not load admin-managed AI provider pool (%s)", type(exc).__name__)
     return pool
 
 
@@ -838,52 +865,133 @@ async def _ask_model(
     response_model=None,
     model_override: str | None = None,
 ) -> dict:
-    """Route one logical generation call across free providers without losing job state."""
+    """Route one generation call across independent, verified free provider routes."""
     if model_override:
-        # Recovery overrides are accepted only by _ask_model_single_provider's explicit free-model allowlist.
-        return await _ask_model_single_provider(system_prompt, user_payload, max_tokens, response_model, model_override)
+        return await _ask_model_single_provider(
+            system_prompt, user_payload, max_tokens, response_model, model_override
+        )
 
-    # Free-only routing is unconditional: even a misconfigured environment flag
-    # cannot send a request to a paid/default provider.
     pool = await _load_free_provider_pool()
     if not pool:
-        raise HTTPException(status_code=503, detail="No verified free AI provider is configured. Open Admin → AI Provider Pool and add your OpenRouter API key; paid models are disabled.")
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "No verified free AI route is configured. Add one or more OpenRouter "
+                "API keys in Admin → AI Provider Pool. Paid models are disabled."
+            ),
+        )
 
+    # Ten keys get first-pass coverage, with a bounded second pass for alternates.
+    max_candidates = 20
     failures: list[str] = []
+    failure_counts: dict[str, int] = {}
     last_error: HTTPException | None = None
+    skipped_keys: set[str] = set()
     now = datetime.now(timezone.utc)
-    ordered = sorted(pool, key=lambda item: AI_PROVIDER_COOLDOWNS.get(item["id"], now) > now)
+    ordered = sorted(
+        pool,
+        key=lambda item: AI_PROVIDER_COOLDOWNS.get(item["id"], now) > now,
+    )
+    attempted = 0
+
     for candidate in ordered:
-        cooldown_until = AI_PROVIDER_COOLDOWNS.get(candidate["id"])
-        if cooldown_until and cooldown_until > now:
-            failures.append(candidate["id"] + " (cooldown)")
+        if attempted >= max_candidates:
+            break
+        candidate_id = str(candidate["id"])
+        key_id = str(candidate.get("key_id") or "")
+        if key_id and key_id in skipped_keys:
             continue
+        key_cooldown_until = (
+            AI_PROVIDER_COOLDOWNS.get(f"openrouter-key:{key_id}") if key_id else None
+        )
+        if key_cooldown_until and key_cooldown_until > now:
+            failures.append("key_cooldown")
+            failure_counts["key_cooldown"] = failure_counts.get("key_cooldown", 0) + 1
+            continue
+        cooldown_until = AI_PROVIDER_COOLDOWNS.get(candidate_id)
+        if cooldown_until and cooldown_until > now:
+            failures.append("cooldown")
+            failure_counts["cooldown"] = failure_counts.get("cooldown", 0) + 1
+            continue
+
+        attempted += 1
         token = ACTIVE_AI_PROVIDER.set(candidate)
         try:
-            capped_tokens = min(max_tokens, int(candidate.get("max_output_tokens", 16384)))
-            result = await _ask_model_single_provider(system_prompt, user_payload, capped_tokens, response_model, None)
+            capped_tokens = min(
+                max_tokens,
+                max(1, min(16384, int(candidate.get("max_output_tokens", 16384)))),
+            )
+            result = await _ask_model_single_provider(
+                system_prompt, user_payload, capped_tokens, response_model, None
+            )
             if failures:
-                logger.info("AI provider pool failover succeeded using %s", candidate["id"])
-            AI_PROVIDER_COOLDOWNS.pop(candidate["id"], None)
+                logger.info(
+                    "Free AI provider failover succeeded after %s unavailable route(s)",
+                    len(failures),
+                )
+            AI_PROVIDER_COOLDOWNS.pop(candidate_id, None)
+            if key_id:
+                AI_PROVIDER_COOLDOWNS.pop(f"openrouter-key:{key_id}", None)
             return result
         except HTTPException as exc:
             last_error = exc
-            detail = str(exc.detail).lower()
-            if exc.status_code in {400, 401, 403} or "rejected its api key" in detail or "invalid model" in detail:
+            status_code = int(exc.status_code)
+            if status_code in {401, 403}:
+                if key_id:
+                    skipped_keys.add(key_id)
+                    AI_PROVIDER_COOLDOWNS[f"openrouter-key:{key_id}"] = (
+                        datetime.now(timezone.utc) + timedelta(minutes=5)
+                    )
+                category = "key_rejected"
+            elif status_code == 429:
+                category = "rate_limited"
+                AI_PROVIDER_COOLDOWNS[candidate_id] = (
+                    datetime.now(timezone.utc) + timedelta(seconds=60)
+                )
+            elif status_code in {400, 404, 409, 422, 500, 502, 503, 504}:
+                category = "route_unavailable"
+                AI_PROVIDER_COOLDOWNS[candidate_id] = (
+                    datetime.now(timezone.utc) + timedelta(seconds=20)
+                )
+            else:
                 raise
-            if exc.status_code not in {429, 502, 503, 504}:
-                raise
-            cooldown_seconds = 60 if exc.status_code == 429 else 20
-            AI_PROVIDER_COOLDOWNS[candidate["id"]] = datetime.now(timezone.utc) + timedelta(seconds=cooldown_seconds)
-            failures.append(candidate["id"] + f" (HTTP {exc.status_code})")
-            logger.warning("Free AI provider %s unavailable (HTTP %s); trying next verified free provider", candidate["id"], exc.status_code)
+            failure_counts[category] = failure_counts.get(category, 0) + 1
+            failures.append(category)
+            logger.warning(
+                "Free AI route %s failed (HTTP %s, category=%s); continuing free-only failover",
+                candidate_id,
+                status_code,
+                category,
+            )
         finally:
             ACTIVE_AI_PROVIDER.reset(token)
 
-    if last_error is not None:
-        logger.warning("All configured free AI providers unavailable: %s", ", ".join(failures))
-        raise HTTPException(status_code=last_error.status_code, detail="All configured verified free AI providers are currently unavailable or rate-limited. No paid model was used. Your course job and completed lessons remain saved; retry when a free provider is available.") from last_error
-    raise HTTPException(status_code=503, detail="All configured free AI providers are in cooldown. No paid model was used. Your saved job can be resumed later.")
+    if last_error is not None or failures:
+        summary = ", ".join(
+            f"{count} {name.replace('_', ' ')}"
+            for name, count in sorted(failure_counts.items())
+        ) or "no route reported capacity"
+        logger.warning(
+            "Free AI pool exhausted after %s attempted route(s): %s",
+            attempted,
+            summary,
+        )
+        exhausted_status = (
+            429 if failure_counts and set(failure_counts) == {"rate_limited"} else 503
+        )
+        raise HTTPException(
+            status_code=exhausted_status,
+            detail=(
+                f"No free AI route completed this request after {attempted} attempt(s) "
+                f"({summary}). No paid model was used. Your course job and completed "
+                "lessons remain saved; retry when a free route is available."
+            ),
+        ) from last_error
+
+    raise HTTPException(
+        status_code=503,
+        detail="All verified free AI routes are cooling down. No paid model was used; your saved job can be resumed later.",
+    )
 
 
 def _provider_retry_delay(response: httpx.Response, attempt: int) -> float | None:
