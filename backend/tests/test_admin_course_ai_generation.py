@@ -1,4 +1,5 @@
 """Tests for instruction-led, multi-pass admin curriculum generation."""
+import asyncio
 import pytest
 
 from app.api.v1.admin import course_ai
@@ -153,3 +154,150 @@ def test_instruction_splitter_preserves_every_character_in_order():
     assert len(chunks) >= 3
     assert "".join(chunks) == source
     assert all(chunks)
+
+
+def test_question_field_aliases_are_normalized_for_student_renderer():
+    raw = {
+        "title": "Git staging",
+        "content": "## Objectives\n" + ("Detailed lesson content. " * 180),
+        "questions": [
+            {
+                "type": "multiple choice",
+                "question": "What does git add do?",
+                "options": "A) Commit\nB) Stage\nC) Delete",
+                "correct_answer": "B) Stage",
+                "rationale": "It places selected changes into the index for the next commit.",
+                "clue": "Think about the staging area.",
+            }
+        ],
+        "worked_examples": [{"name": "Stage a file", "description": "Place one file in the index using Git's staging command.", "command": "git add README.md", "output": "No output; the file is staged."}],
+    }
+
+    normalized = course_ai._normalize_lesson_payload(raw)
+
+    assert normalized["content_markdown"].startswith("## Objectives")
+    assert normalized["practice_questions"][0]["prompt"] == "What does git add do?"
+    assert normalized["practice_questions"][0]["answer"] == "B) Stage"
+    assert normalized["practice_questions"][0]["type"] == "multiple_choice"
+    assert normalized["practice_questions"][0]["options"] == ["A) Commit", "B) Stage", "C) Delete"]
+    assert normalized["practical_examples"][0]["title"] == "Stage a file"
+    assert normalized["practical_examples"][0]["code"] == "git add README.md"
+
+
+def _valid_generated_lesson_payload():
+    markdown = "# A complete lesson\n\n## Learning objectives\n- Explain the concept\n- Perform the workflow\n- Verify the result\n\n"
+    for index in range(1, 6):
+        markdown += f"## Section {index}: Detailed instruction\n\n" + ("This section explains the topic with context, reasoning, commands, expected outcomes, and troubleshooting. " * 12) + "\n\n"
+    markdown += "## Key takeaways\n- Verify each step\n- Keep commits focused\n"
+    return {
+        "title": "Stage and commit changes",
+        "description": "Learn how to inspect, stage and commit focused changes in a Git repository.",
+        "duration_minutes": 55,
+        "content_markdown": markdown,
+        "code_example": {"language": "bash", "filename": "workflow.sh", "code": "git status\ngit add README.md\ngit commit -m 'Update README'"},
+        "exercise": {"type": "code", "title": "Commit a focused change", "instructions": "Create a repository, add a README, inspect status, stage only the README, commit it with a clear message, and verify the new commit in the history. Explain each command and provide the final git status output.", "language": "bash", "starter_code": "git status"},
+        "practical_examples": [
+            {"title": f"Practical workflow {index}", "explanation": "This worked example demonstrates a distinct Git operation and explains when to use it and how to verify its effect.", "language": "bash", "code": f"git status # operation {index}", "expected_output": "Git reports the current repository state."}
+            for index in range(1, 6)
+        ],
+        "practice_questions": [
+            {"type": "multiple_choice", "prompt": f"Question {index}: Which command inspects the repository state before staging?", "options": ["git status", "git init", "git clone"], "answer": "git status", "explanation": "git status reports the state of the working tree and staging area so you can decide what to stage.", "hint": "It is the command used to inspect current changes.", "points": 1}
+            for index in range(1, 11)
+        ],
+    }
+
+
+@pytest.mark.asyncio
+async def test_lesson_generator_repairs_missing_question_prompts(monkeypatch):
+    calls = []
+    valid = _valid_generated_lesson_payload()
+    invalid = {**valid, "practice_questions": [{**question, "prompt": ""} for question in valid["practice_questions"]]}
+
+    async def fake_ask_model(system_prompt, user_payload, max_tokens, response_model):
+        calls.append((system_prompt, user_payload, max_tokens, response_model))
+        return invalid if len(calls) == 1 else valid
+
+    monkeypatch.setattr(course_ai, "_ask_model", fake_ask_model)
+    module = course_ai.CourseBlueprintModule(
+        title="Git repository workflow",
+        description="Learn to manage working tree changes and create reliable commits.",
+        lessons=[course_ai.CourseBlueprintLesson(
+            title="Stage and commit changes",
+            description="Learn how to inspect, stage and commit focused changes in a Git repository.",
+            learning_objectives=["Inspect repository state", "Stage selected changes", "Create and verify a commit"],
+            source_topics=["staging area", "git status", "git add", "git commit"],
+            content_origin="source",
+            requires_code=True,
+        )] * 4,
+    )
+
+    result = await course_ai._generate_complete_lesson(
+        "Git fundamentals", module,
+        module.lessons[0],
+        "Git staging area git add git status git commit working tree.",
+        asyncio.Semaphore(1),
+    )
+
+    assert len(calls) == 2
+    assert "QUALITY REPAIR REQUIRED" in calls[1][0]
+    assert all(question["prompt"] for question in result.practice_questions)
+    assert len(result.practical_examples) == 5
+    assert len(result.practice_questions) == 10
+
+
+def test_course_blueprint_rejects_incomplete_curriculum():
+    one_module = {
+        "course_title": "Git and GitHub",
+        "course_short_description": "Learn Git and GitHub through practical workflows and projects.",
+        "course_long_description": "A complete technical curriculum that teaches version control and online collaboration.",
+        "learning_outcomes": [f"Outcome {index}" for index in range(5)],
+        "modules": [{
+            "title": "Introduction to Git",
+            "description": "Learn the essential concepts and tools used in version control.",
+            "lessons": [{
+                "title": "What is Git?",
+                "description": "Understand what Git tracks and why version control matters.",
+                "learning_objectives": ["Define Git", "Explain version control", "Compare Git and GitHub"],
+                "source_topics": ["Git", "version control"],
+            }] * 2,
+        }],
+    }
+    with pytest.raises(Exception):
+        course_ai.CourseBlueprint.model_validate(one_module)
+
+
+def test_final_course_quality_report_requires_full_teachable_course():
+    from app.schemas.course_import import ParsedCourseImport
+
+    modules = []
+    for module_index in range(4):
+        lessons = []
+        for lesson_index in range(4):
+            payload = _valid_generated_lesson_payload()
+            payload["title"] = f"Module {module_index + 1} lesson {lesson_index + 1}"
+            payload["description"] = "A complete, specific description for this practical Git lesson."
+            payload["practice_questions"] = [
+                {**question, "prompt": f"Module {module_index + 1}, lesson {lesson_index + 1}: {question['prompt']}"}
+                for question in payload["practice_questions"]
+            ]
+            lessons.append(course_ai.ImportLesson.model_validate(payload))
+        modules.append({"title": f"Module {module_index + 1}", "description": "A coherent module that builds practical version-control skills.", "lessons": lessons})
+    course = ParsedCourseImport(
+        course_title="Professional Git and GitHub",
+        course_short_description="A practical course in version control and GitHub collaboration.",
+        course_long_description="A complete course teaching source control, repository workflows, collaboration, and project delivery." * 2,
+        modules=modules,
+    )
+
+    report = course_ai._course_quality_report(course)
+    assert report["passed"] is True
+    assert report["modules"] == 4
+    assert report["lessons"] == 16
+    assert report["worked_examples"] == 80
+    assert report["assessment_questions"] == 160
+    assert report["question_prompts_complete"] is True
+
+    course.modules[0].lessons[0].practice_questions[0]["prompt"] = ""
+    failed_report = course_ai._course_quality_report(course)
+    assert failed_report["passed"] is False
+    assert any("failed the final instructional quality checks" in issue for issue in failed_report["issues"])

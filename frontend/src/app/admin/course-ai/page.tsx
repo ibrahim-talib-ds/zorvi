@@ -47,6 +47,8 @@ export default function AdminCourseAIImporterPage() {
   const [editingMarkdown, setEditingMarkdown] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [jobProgress, setJobProgress] = useState("");
+  const [qualityReport, setQualityReport] = useState<{ passed: boolean; modules: number; lessons: number; worked_examples: number; assessment_questions: number; minimum_markdown_characters: number; question_prompts_complete: boolean } | null>(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -98,29 +100,55 @@ export default function AdminCourseAIImporterPage() {
     );
   }
 
+  async function waitForCourseJob(jobId: string) {
+    for (let attempt = 0; attempt < 1800; attempt += 1) {
+      const response = await fetchWithAuth(`${API_BASE}/admin/course-ai/jobs/${jobId}`);
+      if (!response.ok) throw new Error(await errorText(response));
+      const job = await response.json();
+      if (job.status === "completed" && job.result) {
+        const data = job.result as Parsed;
+        setParsed(data);
+        setJson(JSON.stringify(data, null, 2));
+        setQualityReport(job.quality_report || null);
+        window.localStorage.removeItem("zorvi-admin-course-ai-job");
+        const courseText = `${data.course_title} ${data.course_short_description} ${data.course_long_description}`.toLowerCase();
+        if (courseText.includes("git") && courseText.includes("github")) setTechnologies(["Git", "GitHub"]);
+        setJobProgress("");
+        return;
+      }
+      if (job.status === "failed") throw new Error(job.error || "Course generation failed quality checks.");
+      const progress = job.total_steps > 0 ? ` · ${job.progress}/${job.total_steps} lessons` : "";
+      setJobProgress(`${job.stage || "Preparing course"}${progress}`);
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+    throw new Error("Course generation is taking longer than expected. Your job remains saved; refresh and retry viewing its status.");
+  }
+
   async function parseDocument() {
     setError("");
     setSuccess("");
     setParsed(null);
+    setQualityReport(null);
     if (source.trim().length < 30) {
       setError("Paste at least 30 characters of course material.");
       return;
     }
     setBusy(true);
+    setJobProgress("Submitting source material...");
     try {
-      const response = await fetchWithAuth(`${API_BASE}/admin/course-ai/parse`, {
+      const response = await fetchWithAuth(`${API_BASE}/admin/course-ai/prepare`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ source_text: source }),
       });
       if (!response.ok) throw new Error(await errorText(response));
-      const data = await response.json();
-      setParsed(data);
-      setJson(JSON.stringify(data, null, 2));
-      const courseText = `${data.course_title} ${data.course_short_description} ${data.course_long_description}`.toLowerCase();
-      if (courseText.includes("git") && courseText.includes("github")) setTechnologies(["Git", "GitHub"]);
+      const job = await response.json();
+      window.localStorage.setItem("zorvi-admin-course-ai-job", job.job_id);
+      await waitForCourseJob(job.job_id);
     } catch (e) {
+      window.localStorage.removeItem("zorvi-admin-course-ai-job");
       setError(e instanceof Error ? e.message : "AI parsing failed.");
+      setJobProgress("");
     } finally {
       setBusy(false);
     }
@@ -130,30 +158,47 @@ export default function AdminCourseAIImporterPage() {
     setError("");
     setSuccess("");
     setParsed(null);
+    setQualityReport(null);
     if (!selectedFile) {
       setError("Choose a document to upload first.");
       return;
     }
     setBusy(true);
+    setJobProgress("Uploading and extracting document text...");
     try {
       const form = new FormData();
       form.append("file", selectedFile);
-      const response = await fetchWithAuth(`${API_BASE}/admin/course-ai/parse-file`, {
+      const response = await fetchWithAuth(`${API_BASE}/admin/course-ai/prepare-file`, {
         method: "POST",
         body: form,
       });
       if (!response.ok) throw new Error(await errorText(response));
-      const data = await response.json();
-      setParsed(data);
-      setJson(JSON.stringify(data, null, 2));
-      const courseText = `${data.course_title} ${data.course_short_description} ${data.course_long_description}`.toLowerCase();
-      if (courseText.includes("git") && courseText.includes("github")) setTechnologies(["Git", "GitHub"]);
+      const job = await response.json();
+      window.localStorage.setItem("zorvi-admin-course-ai-job", job.job_id);
+      await waitForCourseJob(job.job_id);
     } catch (e) {
+      window.localStorage.removeItem("zorvi-admin-course-ai-job");
       setError(e instanceof Error ? e.message : "Document parsing failed.");
+      setJobProgress("");
     } finally {
       setBusy(false);
     }
   }
+
+  useEffect(() => {
+    if (!token) return;
+    const pendingJobId = window.localStorage.getItem("zorvi-admin-course-ai-job");
+    if (!pendingJobId) return;
+    setBusy(true);
+    setJobProgress("Resuming your saved course-generation job...");
+    waitForCourseJob(pendingJobId)
+      .catch((reason) => {
+        window.localStorage.removeItem("zorvi-admin-course-ai-job");
+        setError(reason instanceof Error ? reason.message : "Unable to resume course generation.");
+        setJobProgress("");
+      })
+      .finally(() => setBusy(false));
+  }, [token]);
 
   async function createCourse() {
     setError("");
@@ -245,8 +290,9 @@ export default function AdminCourseAIImporterPage() {
           <><textarea value={source} onChange={(e) => setSource(e.target.value)} rows={16} placeholder="Paste your textbook or learning material here..." className="w-full resize-y rounded-xl border border-white/10 bg-[#0B0F1D] p-4 font-mono text-sm leading-6 text-white placeholder:text-[#687087] focus:border-violet-400 focus:outline-none" /><p className="mt-2 text-xs text-[#7A8199]">{source.length.toLocaleString()} characters · long documents are processed in sections</p></>
         )}
         <button onClick={inputMode === "file" ? parseFile : parseDocument} disabled={busy || (inputMode === "file" ? !selectedFile : source.trim().length < 30)} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-5 py-3 text-sm font-bold text-white disabled:opacity-50">
-          {busy ? <Loader2 size={16} className="animate-spin" /> : <WandSparkles size={16} />}{busy ? "Reading and structuring your material..." : "Generate course with AI"}
+          {busy ? <Loader2 size={16} className="animate-spin" /> : <WandSparkles size={16} />}{busy ? "Building and quality-checking the full course..." : "Generate complete course with AI"}
         </button>
+        {busy && <div role="status" aria-live="polite" className="mt-4 rounded-xl border border-violet-400/20 bg-violet-400/[.06] p-4"><div className="flex items-center gap-3"><Loader2 size={17} className="animate-spin text-violet-300"/><p className="text-sm font-medium text-violet-100">{jobProgress || "Preparing your course..."}</p></div><p className="mt-2 text-xs text-[#9299AE]">ZORVI designs the full course blueprint, writes every lesson, repairs incomplete assessments and checks the curriculum before showing it for review. You can leave this page open while the saved generation job runs.</p></div>}
       </section>
 
       {parsed && <section className="mt-6 space-y-5">
@@ -260,6 +306,7 @@ export default function AdminCourseAIImporterPage() {
             <label className="block"><span className="mb-1 block text-xs font-semibold uppercase text-[#9299AE]">Short course description</span><textarea rows={2} value={parsed.course_short_description} onChange={(e) => updateParsed("course_short_description", e.target.value)} className="w-full rounded-lg border border-white/10 bg-[#0B0F1D] px-3 py-3 text-sm text-white focus:border-violet-400 focus:outline-none" /></label>
             <label className="block"><span className="mb-1 block text-xs font-semibold uppercase text-[#9299AE]">Full course description</span><textarea rows={5} value={parsed.course_long_description} onChange={(e) => updateParsed("course_long_description", e.target.value)} className="w-full rounded-lg border border-white/10 bg-[#0B0F1D] px-3 py-3 text-sm leading-6 text-white focus:border-violet-400 focus:outline-none" /></label>
           </div>
+          {qualityReport && <div className="mt-5 rounded-xl border border-emerald-400/25 bg-emerald-400/[.05] p-4"><div className="flex items-center gap-2 text-emerald-200"><CheckCircle2 size={17}/><p className="font-semibold">Automated curriculum quality checks passed</p></div><div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4"><div><p className="text-xl font-bold text-white">{qualityReport.modules}</p><p className="text-xs text-[#9299AE]">Modules</p></div><div><p className="text-xl font-bold text-white">{qualityReport.lessons}</p><p className="text-xs text-[#9299AE]">Lessons</p></div><div><p className="text-xl font-bold text-white">{qualityReport.worked_examples}</p><p className="text-xs text-[#9299AE]">Worked examples</p></div><div><p className="text-xl font-bold text-white">{qualityReport.assessment_questions}</p><p className="text-xs text-[#9299AE]">Questions</p></div></div><p className="mt-3 text-xs text-[#9299AE]">Question prompts verified: {qualityReport.question_prompts_complete ? "Yes" : "No"} · Shortest lesson: {qualityReport.minimum_markdown_characters.toLocaleString()} characters</p></div>}
           {!!parsed.warnings?.length && <div className="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/[.07] p-4"><p className="mb-2 text-sm font-semibold text-amber-200">Review these notes</p><ul className="list-disc space-y-1 pl-5 text-sm text-amber-100/80">{parsed.warnings.map((warning, i) => <li key={i}>{warning}</li>)}</ul></div>}
           <div className="mt-6 space-y-6">
             {parsed.modules.map((module, i) => (

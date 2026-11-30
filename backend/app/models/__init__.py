@@ -31,6 +31,7 @@ from app.models.role import Role, UserRole
 from app.models.user import User
 from app.models.user_project import UserProject
 from app.models.build_task import BuildTask
+from app.models.course_ai_job import CourseAIJob
 
 __all__ = [
     "Base", "SoftDeleteMixin", "TimestampMixin", "UUIDPrimaryKeyMixin",
@@ -42,7 +43,7 @@ __all__ = [
     "CourseModule", "Lesson", "VideoProvider",
     "Enrollment", "LessonProgress", "ExerciseSubmission", "ExerciseSubmissionStatus", "Certificate", "PlatformSetting",
     "Order", "OrderItem", "OrderStatus", "PaymentMethod",
-    "DownloadToken", "NotificationReceipt", "UserProject", "BuildTask",
+    "DownloadToken", "NotificationReceipt", "UserProject", "BuildTask", "CourseAIJob",
 ]
 from app.models.instructor_application import InstructorApplication
 from app.models.product_image import ProductImage
