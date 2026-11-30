@@ -165,6 +165,7 @@ export default function AdminAIProvidersPage() {
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[#AEB9CA]">
             Add up to 10 separate OpenRouter API keys. Each key is stored and validated independently, discovers its own free models, and has its own per-key status. Keys belonging to the same OpenRouter account may still share account-level limits.
           </p>
+          <Link href="/admin/ai-providers/apinex" className="mt-3 inline-flex items-center gap-2 rounded-lg border border-violet-400/30 px-3 py-2 text-sm font-semibold text-violet-200 hover:bg-violet-400/10">Configure APInex provider →</Link>
         </div>
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-xs font-semibold text-emerald-200"><ShieldCheck size={15} /> Strictly free models</span>
       </header>

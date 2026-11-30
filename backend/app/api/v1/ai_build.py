@@ -592,7 +592,7 @@ async def _ask_model_single_provider(
             "enable_thinking": False,
             "force_nonempty_content": True,
         }
-    elif provider in {"gemini", "ollama"} or hostname in {"openrouter.ai", "generativelanguage.googleapis.com"}:
+    elif provider in {"gemini", "ollama"} or hostname in {"openrouter.ai", "generativelanguage.googleapis.com", "api.apinex.bond"}:
         request_body["max_tokens"] = max_tokens
     else:
         request_body["max_completion_tokens"] = max_tokens
@@ -846,7 +846,32 @@ async def _load_free_provider_pool() -> list[dict]:
                 })
             if candidates:
                 per_key_candidates.append(candidates)
-        # Give every configured key first-pass coverage before model alternates.
+        # APInex candidates are restricted to the authenticated, allowFree=true,
+        # zero-priced catalogue stored by the admin APInex adapter.
+        try:
+            from app.api.v1.admin.apinex import _decrypt as _apinex_decrypt, _read as _apinex_read
+            async with AsyncSessionLocal() as db:
+                apinex_config = await _apinex_read(db)
+            encrypted_apinex_key = apinex_config.get("api_key_encrypted")
+            if encrypted_apinex_key and apinex_config.get("status") == "ready":
+                apinex_key = _apinex_decrypt(encrypted_apinex_key)
+                for model_data in apinex_config.get("models") or []:
+                    if not isinstance(model_data, dict):
+                        continue
+                    model = str(model_data.get("id") or "").strip()
+                    if (not model.startswith("free/") or model_data.get("allow_free") is not True
+                        or str(model_data.get("prompt_price")) != "0"
+                        or str(model_data.get("completion_price")) != "0"):
+                        continue
+                    pool.append({
+                        "id": f"apinex:{model}", "key_id": "apinex-main", "provider_id": "apinex",
+                        "kind": "openai-compatible", "base_url": "https://api.apinex.bond/v1",
+                        "model": model, "api_key": apinex_key,
+                        "max_output_tokens": max(1, min(16384, int(model_data.get("max_completion_tokens") or 8192))),
+                    })
+        except Exception as exc:
+            logger.error("Could not load APInex free provider (%s)", type(exc).__name__)
+        # Give every configured OpenRouter key first-pass coverage before model alternates.
         for model_index in range(max((len(items) for items in per_key_candidates), default=0)):
             for candidates in per_key_candidates:
                 if model_index < len(candidates):
@@ -902,8 +927,9 @@ async def _ask_model(
         key_id = str(candidate.get("key_id") or "")
         if key_id and key_id in skipped_keys:
             continue
+        key_cooldown_name = "apinex-key" if candidate.get("provider_id") == "apinex" else "openrouter-key"
         key_cooldown_until = (
-            AI_PROVIDER_COOLDOWNS.get(f"openrouter-key:{key_id}") if key_id else None
+            AI_PROVIDER_COOLDOWNS.get(f"{key_cooldown_name}:{key_id}") if key_id else None
         )
         if key_cooldown_until and key_cooldown_until > now:
             failures.append("key_cooldown")
@@ -932,7 +958,7 @@ async def _ask_model(
                 )
             AI_PROVIDER_COOLDOWNS.pop(candidate_id, None)
             if key_id:
-                AI_PROVIDER_COOLDOWNS.pop(f"openrouter-key:{key_id}", None)
+                AI_PROVIDER_COOLDOWNS.pop(f"{key_cooldown_name}:{key_id}", None)
             return result
         except HTTPException as exc:
             last_error = exc
@@ -941,7 +967,7 @@ async def _ask_model(
             if status_code in {401, 403}:
                 if key_id:
                     skipped_keys.add(key_id)
-                    AI_PROVIDER_COOLDOWNS[f"openrouter-key:{key_id}"] = (
+                    AI_PROVIDER_COOLDOWNS[f"{key_cooldown_name}:{key_id}"] = (
                         datetime.now(timezone.utc) + timedelta(minutes=5)
                     )
                 category = "key_rejected"
