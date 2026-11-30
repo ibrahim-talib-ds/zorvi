@@ -85,6 +85,17 @@ class CourseBlueprint(BaseModel):
     modules: list[CourseBlueprintModule] = Field(min_length=4, max_length=6)
 
 
+class CourseAILessonBundle(BaseModel):
+    """Structured lesson assets and assessment returned in one bounded pass."""
+    model_config = ConfigDict(extra="ignore")
+    code_language: str = "text"
+    code_example: dict | None = None
+    exercise: dict | None = None
+    practical_examples: list[dict] = Field(default_factory=list)
+    practice_questions: list[dict] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
 ACTIVE_COURSE_AI_JOBS: set[str] = set()
 COURSE_AI_GENERATION_CONCURRENCY = 3
 COURSE_AI_MAX_SOURCE_CHARS = 500_000
@@ -703,7 +714,7 @@ Return only the schema-valid blueprint. Do not write lesson bodies in this pass.
 
 
 async def _generate_complete_lesson(course_title: str, module: CourseBlueprintModule, blueprint_lesson: CourseBlueprintLesson, source_text: str, semaphore: asyncio.Semaphore) -> ImportLesson:
-    """Generate lesson components independently so one large response cannot drop required fields."""
+    """Generate a lesson in two bounded provider calls, with targeted repair retries."""
     excerpt = _relevant_source_excerpt(source_text, blueprint_lesson, module)
     base_payload = {
         "course_context": {
@@ -717,104 +728,86 @@ async def _generate_complete_lesson(course_title: str, module: CourseBlueprintMo
         "content_origin": blueprint_lesson.content_origin,
     }
 
-    content_groups = [
-        [
-            ("Concepts and terminology", "Define the key ideas and vocabulary, explain why the topic matters, and distinguish closely related concepts."),
-            ("Prerequisites and preparation", "Explain required tools, assumptions, setup, and checks. Adapt this section to the lesson topic; do not add irrelevant installation steps."),
-            ("Core workflow", "Teach the central procedure in an ordered sequence. Explain each step, its purpose, expected state, and how to verify it."),
-        ],
-        [
-            ("Worked walkthrough and verification", "Walk through a realistic end-to-end scenario. Show concrete commands or actions, interpret their results, and verify success."),
-            ("Common errors and troubleshooting", "Explain realistic failure modes, their symptoms, diagnostic steps, safe corrections, and prevention."),
-            ("Practical application and best practices", "Explain when to use the skill, trade-offs, professional conventions, and how it connects to the next stage of the course."),
-        ],
-    ]
-
     async with semaphore:
-        # Teaching content is split into two bounded responses. Each must be
-        # substantial and include all three requested section headings.
-        content_parts: list[str] = []
-        content_prompt = """You are ZORVI Academy's senior technical instructor. Write detailed student-facing teaching material for ONE lesson section group.
+        content_prompt = """You are ZORVI Academy's senior technical instructor. Write the complete teaching material for ONE student-ready lesson.
 
 SOURCE FIDELITY:
-- Use the approved lesson blueprint and source evidence. Preserve supported facts, terminology, and commands.
+- Use the approved lesson blueprint and source evidence. Preserve supported facts, terminology, commands, and caveats.
 - If the source excerpt is empty or the lesson is marked supplementary, use careful standard knowledge and do not claim it came from the source.
-- Never invent product behavior, credentials, URLs, or results.
+- Never invent product behavior, credentials, URLs, citations, or results.
 
-WRITING STANDARD:
-- Write textbook-quality instruction, not an outline or summary.
-- Cover all three supplied section headings, in the exact order, using a separate ## heading for each.
-- Explain concepts from first principles. Include realistic, technically correct examples, step-by-step procedures, expected results, verification, and useful context.
-- Target at least 2,300 Markdown characters for this group. Give each of its three sections meaningful depth; do not pad or repeat.
-- Use the course's stated technology and lesson level. Keep all commands accurate and explain potentially destructive actions.
-- Return only one JSON object with a non-empty content_markdown string. Do not include examples, quiz, code-example, or exercise JSON in this response."""
+REQUIRED STRUCTURE:
+- Write all six substantive sections, each with its own ## heading and in this order:
+  1. Concepts and terminology
+  2. Prerequisites and preparation
+  3. Core workflow
+  4. Worked walkthrough and verification
+  5. Common errors and troubleshooting
+  6. Practical application and best practices
+- The backend adds explicit learning objectives and key takeaways automatically, so do not omit substantive teaching sections to save space.
+- Target at least 5,000 Markdown characters. Each section must contain meaningful explanation rather than a short paragraph or outline.
+- Teach from first principles. Explain what the concept means, why it matters, when to use it, how to perform it, expected results, verification, realistic examples, and failure recovery.
+- Match the course technology and lesson level. Keep commands technically accurate and explain potentially destructive actions.
+- Return exactly one JSON object with a non-empty content_markdown string. Do not include code-example, exercise, worked-example, or assessment JSON."""
 
-        for group_index, section_group in enumerate(content_groups, start=1):
-            group_payload = {
-                **base_payload,
-                "teaching_section_group": group_index,
-                "teaching_sections": [
-                    {"heading": heading, "coverage_requirements": requirements}
-                    for heading, requirements in section_group
-                ],
-                "content_length_target": {"minimum_characters": 2300},
-            }
-            raw_chunk = await _ask_model(
-                content_prompt,
-                group_payload,
-                max_tokens=7000,
-                response_model=AdminAiLessonContentChunk,
-            )
-            normalized_chunk = _normalize_lesson_payload(
-                raw_chunk if isinstance(raw_chunk, dict) else raw_chunk.model_dump()
-            )
-            chunk = AdminAiLessonContentChunk.model_validate(normalized_chunk)
-            chunk_text = chunk.content_markdown.strip()
-            chunk_issues = []
-            if len(chunk_text) < 2300:
-                chunk_issues.append(f"Only {len(chunk_text)} Markdown characters were returned; at least 2,300 are required.")
+        content_payload = {
+            **base_payload,
+            "content_length_target": {"minimum_characters": 5000},
+            "required_sections": [
+                "Concepts and terminology",
+                "Prerequisites and preparation",
+                "Core workflow",
+                "Worked walkthrough and verification",
+                "Common errors and troubleshooting",
+                "Practical application and best practices",
+            ],
+        }
+
+        def content_issues(value: str) -> list[str]:
+            issues: list[str] = []
+            if len(value.strip()) < 5000:
+                issues.append(f"Teaching Markdown has {len(value.strip())} characters; at least 5,000 are required.")
             heading_lines = [
                 line.strip().casefold()
-                for line in chunk_text.splitlines()
+                for line in value.splitlines()
                 if line.strip().startswith(("## ", "### "))
             ]
-            for heading, _ in section_group:
+            for heading in content_payload["required_sections"]:
                 if not any(heading.casefold() in line for line in heading_lines):
-                    chunk_issues.append(f"Missing the required Markdown section: {heading}.")
-            if chunk_issues:
-                repaired_raw = await _ask_model(
-                    content_prompt
-                    + "\n\nQUALITY REPAIR REQUIRED:\n- "
-                    + "\n- ".join(chunk_issues)
-                    + "\nRewrite the complete section group, not a summary. Include all three exact headings and at least 2,300 substantive Markdown characters.",
-                    {**group_payload, "previous_candidate": chunk_text, "validation_failures": chunk_issues},
-                    max_tokens=7000,
-                    response_model=AdminAiLessonContentChunk,
-                )
-                repaired_normalized = _normalize_lesson_payload(
-                    repaired_raw if isinstance(repaired_raw, dict) else repaired_raw.model_dump()
-                )
-                chunk = AdminAiLessonContentChunk.model_validate(repaired_normalized)
-                chunk_text = chunk.content_markdown.strip()
-                heading_lines = [
-                    line.strip().casefold()
-                    for line in chunk_text.splitlines()
-                    if line.strip().startswith(("## ", "### "))
-                ]
-                remaining_chunk_issues = []
-                if len(chunk_text) < 2300:
-                    remaining_chunk_issues.append(f"Markdown remains too short ({len(chunk_text)} characters; minimum 2,300).")
-                remaining_chunk_issues.extend(
-                    f"Required section heading remains missing: {heading}."
-                    for heading, _ in section_group
-                    if not any(heading.casefold() in line for line in heading_lines)
-                )
-                if remaining_chunk_issues:
-                    raise ValueError(
-                        f"Lesson '{blueprint_lesson.title}' teaching-content generation failed: "
-                        + "; ".join(remaining_chunk_issues)
-                    )
-            content_parts.append(chunk_text)
+                    issues.append(f"Missing required section: {heading}.")
+            return issues
+
+        raw_content = await _ask_model(
+            content_prompt,
+            content_payload,
+            max_tokens=10000,
+            response_model=AdminAiLessonContentChunk,
+        )
+        normalized_content = _normalize_lesson_payload(
+            raw_content if isinstance(raw_content, dict) else raw_content.model_dump()
+        )
+        markdown_body = str(normalized_content.get("content_markdown") or "").strip()
+        current_content_issues = content_issues(markdown_body)
+        if current_content_issues:
+            repaired_content = await _ask_model(
+                content_prompt
+                + "\n\nQUALITY REPAIR REQUIRED:\n- "
+                + "\n- ".join(current_content_issues)
+                + "\nRewrite the entire lesson teaching content. Do not return empty content or a plan. Include every required section and at least 5,000 substantive Markdown characters.",
+                {**content_payload, "previous_candidate": markdown_body, "validation_failures": current_content_issues},
+                max_tokens=10000,
+                response_model=AdminAiLessonContentChunk,
+            )
+            normalized_repaired_content = _normalize_lesson_payload(
+                repaired_content if isinstance(repaired_content, dict) else repaired_content.model_dump()
+            )
+            markdown_body = str(normalized_repaired_content.get("content_markdown") or "").strip()
+            current_content_issues = content_issues(markdown_body)
+        if current_content_issues:
+            raise ValueError(
+                f"Lesson '{blueprint_lesson.title}' teaching-content generation failed: "
+                + "; ".join(current_content_issues[:8])
+            )
 
         objectives_block = "## Learning objectives\n" + "\n".join(
             f"- {objective}" for objective in blueprint_lesson.learning_objectives
@@ -823,171 +816,154 @@ WRITING STANDARD:
             f"# {blueprint_lesson.title}\n\n"
             + objectives_block
             + "\n\n"
-            + "\n\n".join(content_parts)
+            + markdown_body
             + "\n\n## Key takeaways\n"
             + "\n".join(f"- {objective}" for objective in blueprint_lesson.learning_objectives)
         )
 
-        materials_prompt = """You are ZORVI Academy's technical lesson materials designer.
+        bundle_prompt = """You are ZORVI Academy's senior technical lesson-materials and assessment designer.
 
-Return only the structured lesson materials: code_language, code_example, exercise, practical_examples, and warnings.
-REQUIREMENTS:
-- Return exactly FIVE distinct worked practical examples. Every example must have a descriptive title, a substantial explanation, a concrete procedure or code, and an expected output/result. Code examples must include an observable expected result.
-- Return ONE complete hands-on exercise. Include a realistic scenario, prerequisites, actionable numbered tasks, acceptance criteria, and a verifiable result. The instructions field must contain at least 80 characters.
-- If the blueprint requires code, include a complete standalone code_example with a language, filename, and meaningful code or commands.
-- Match the lesson's technologies and terminology. Do not repeat the same example with superficial variations.
-- Keep this response limited to the requested JSON fields. Do not write lesson Markdown or assessment questions."""
-        materials_payload = {
+Return ONE complete structured JSON object containing code_language, code_example, exercise, practical_examples, practice_questions, and warnings. Do not write the lesson Markdown.
+
+WORKED EXAMPLES:
+- Return exactly FIVE distinct, useful worked examples.
+- Each requires a descriptive title, substantial explanation, concrete code/commands/procedure, and an expected output or observable result.
+- Code examples must include an expected result. Do not repeat the same operation with superficial variations.
+
+HANDS-ON EXERCISE:
+- Return exactly one exercise with a realistic scenario, prerequisites, actionable numbered tasks, acceptance criteria, and a verifiable result.
+- The instructions field must contain at least 80 characters.
+- Match the lesson topic. Include starter code when appropriate.
+
+ASSESSMENT:
+- Return 10–12 distinct questions covering the approved learning objectives and teaching material.
+- Every question requires a complete prompt, valid type, correct answer, explanation of at least 20 characters, useful hint of at least 5 characters, and points.
+- Include a balanced mix of multiple-choice, true/false, short-answer, and practical/code questions where appropriate.
+- Multiple-choice questions require at least three plausible options and an answer key that matches one option. True/false answers must be True or False.
+- Do not repeat question prompts or ask unrelated trivia.
+
+TECHNICAL ACCURACY:
+- If the blueprint requires code, include a complete standalone code_example with language, filename, and meaningful code or commands.
+- Match the course's technologies and terminology. Never invent credentials or tokens.
+- Return every required field. Use empty code_example only when the lesson genuinely does not require code."""
+
+        bundle_payload = {
             **base_payload,
-            "materials_requirements": {
+            "approved_teaching_material": markdown,
+            "asset_requirements": {
                 "worked_examples": 5,
                 "hands_on_exercises": 1,
                 "exercise_minimum_instruction_characters": 80,
+                "assessment_questions_minimum": 10,
+                "assessment_questions_maximum": 12,
                 "requires_code_example": blueprint_lesson.requires_code,
             },
         }
 
-        def normalize_materials(raw_value) -> AdminAiLessonMaterials:
+        def normalize_bundle(raw_value) -> CourseAILessonBundle:
             normalized = _normalize_lesson_payload(
                 raw_value if isinstance(raw_value, dict) else raw_value.model_dump()
             )
-            return AdminAiLessonMaterials.model_validate({
+            return CourseAILessonBundle.model_validate({
                 "code_language": normalized.get("code_language") or "text",
                 "code_example": normalized.get("code_example"),
                 "exercise": normalized.get("exercise"),
                 "practical_examples": normalized.get("practical_examples") or [],
-                "warnings": normalized.get("warnings") or [],
-            })
-
-        def materials_issues(value: AdminAiLessonMaterials) -> list[str]:
-            issues: list[str] = []
-            if len(value.practical_examples) != 5:
-                issues.append(f"Expected exactly 5 worked examples; found {len(value.practical_examples)}.")
-            for index, example in enumerate(value.practical_examples, start=1):
-                if len(example.title.strip()) < 4:
-                    issues.append(f"Worked example {index} needs a descriptive title.")
-                if len(example.explanation.strip()) < 35:
-                    issues.append(f"Worked example {index} needs a substantial explanation.")
-                if not (example.code.strip() or example.expected_output.strip()):
-                    issues.append(f"Worked example {index} needs a concrete procedure or expected result.")
-                if example.code.strip() and len(example.expected_output.strip()) < 3:
-                    issues.append(f"Worked example {index} needs an expected output or observable result.")
-            if not value.exercise or len(value.exercise.instructions.strip()) < 80:
-                issues.append("The hands-on exercise is missing or has fewer than 80 actionable instruction characters.")
-            if blueprint_lesson.requires_code and (
-                not value.code_example or len(value.code_example.code.strip()) < 20
-            ):
-                issues.append("The lesson requires a complete standalone code or command example.")
-            return issues
-
-        materials_raw = await _ask_model(
-            materials_prompt,
-            materials_payload,
-            max_tokens=7000,
-            response_model=AdminAiLessonMaterials,
-        )
-        materials = normalize_materials(materials_raw)
-        current_materials_issues = materials_issues(materials)
-        if current_materials_issues:
-            repaired_materials_raw = await _ask_model(
-                materials_prompt
-                + "\n\nQUALITY REPAIR REQUIRED:\n- "
-                + "\n- ".join(current_materials_issues)
-                + "\nReturn the complete corrected materials object. Do not omit any required field.",
-                {**materials_payload, "previous_candidate": materials.model_dump(), "validation_failures": current_materials_issues},
-                max_tokens=7000,
-                response_model=AdminAiLessonMaterials,
-            )
-            materials = normalize_materials(repaired_materials_raw)
-            current_materials_issues = materials_issues(materials)
-        if current_materials_issues:
-            raise ValueError(
-                f"Lesson '{blueprint_lesson.title}' practical-materials generation failed: "
-                + "; ".join(current_materials_issues[:8])
-            )
-
-        questions_prompt = """You are ZORVI Academy's assessment designer.
-
-Return only practice_questions and warnings for this lesson.
-REQUIREMENTS:
-- Return 10–12 distinct assessment questions.
-- Every question must have a complete prompt (at least 12 characters), valid type, correct answer, explanatory rationale (at least 20 characters), useful hint (at least 5 characters), and points.
-- Include a balanced mix of multiple-choice, true/false, short-answer, and practical/code questions where appropriate to the lesson.
-- Multiple-choice questions need at least three plausible options and exactly one correct answer. The answer key must match one of the options.
-- True/false questions must use True or False as the answer.
-- Assess the approved learning objectives and this lesson's actual teaching material. Do not add unrelated trivia or repeat prompts.
-- Return only the requested JSON fields. Do not include Markdown, examples, or the hands-on exercise."""
-        questions_payload = {
-            **base_payload,
-            "approved_teaching_material": markdown,
-            "assessment_requirements": {"minimum_questions": 10, "maximum_questions": 12},
-        }
-
-        def normalize_questions(raw_value) -> AdminAiLessonQuestions:
-            normalized = _normalize_lesson_payload(
-                raw_value if isinstance(raw_value, dict) else raw_value.model_dump()
-            )
-            return AdminAiLessonQuestions.model_validate({
                 "practice_questions": normalized.get("practice_questions") or [],
                 "warnings": normalized.get("warnings") or [],
             })
 
-        def question_issues(value: AdminAiLessonQuestions) -> list[str]:
+        def bundle_issues(value: CourseAILessonBundle) -> list[str]:
             issues: list[str] = []
+            examples = value.practical_examples
             questions = value.practice_questions
+            if len(examples) != 5:
+                issues.append(f"Expected exactly 5 worked examples; found {len(examples)}.")
+            example_titles = [
+                str(item.get("title") or "").strip().casefold()
+                for item in examples
+            ]
+            if len(set(example_titles)) != len(example_titles):
+                issues.append("Worked example titles must be distinct.")
+            for index, example in enumerate(examples, start=1):
+                if len(str(example.get("title") or "").strip()) < 4:
+                    issues.append(f"Worked example {index} needs a descriptive title.")
+                if len(str(example.get("explanation") or "").strip()) < 35:
+                    issues.append(f"Worked example {index} needs a substantial explanation.")
+                code = str(example.get("code") or "").strip()
+                expected = str(example.get("expected_output") or "").strip()
+                if not (code or expected):
+                    issues.append(f"Worked example {index} needs a concrete procedure or expected result.")
+                if code and len(expected) < 3:
+                    issues.append(f"Worked example {index} needs an expected output or observable result.")
             if not 10 <= len(questions) <= 12:
                 issues.append(f"Expected 10–12 assessment questions; found {len(questions)}.")
-            prompts = [item.prompt.strip().casefold() for item in questions if item.prompt.strip()]
+            prompts = [
+                str(item.get("prompt") or "").strip().casefold()
+                for item in questions
+                if str(item.get("prompt") or "").strip()
+            ]
             if len(prompts) != len(set(prompts)):
                 issues.append("Assessment question prompts must be distinct.")
             for index, question in enumerate(questions, start=1):
-                if len(question.prompt.strip()) < 12:
+                prompt = str(question.get("prompt") or "").strip()
+                answer = str(question.get("answer") or "").strip()
+                explanation = str(question.get("explanation") or "").strip()
+                hint = str(question.get("hint") or "").strip()
+                if len(prompt) < 12:
                     issues.append(f"Question {index} needs a complete prompt.")
-                if not question.answer.strip():
+                if not answer:
                     issues.append(f"Question {index} needs an answer key.")
-                if len(question.explanation.strip()) < 20:
-                    issues.append(f"Question {index} needs a useful explanation.")
-                if len(question.hint.strip()) < 5:
+                if len(explanation) < 20:
+                    issues.append(f"Question {index} needs an explanatory rationale.")
+                if len(hint) < 5:
                     issues.append(f"Question {index} needs a useful hint.")
-                if question.type == "multiple_choice":
-                    if len(question.options) < 3:
+                if question.get("type") == "multiple_choice":
+                    options = [str(option).strip() for option in (question.get("options") or [])]
+                    if len(options) < 3:
                         issues.append(f"Multiple-choice question {index} needs at least three options.")
-                    answer = question.answer.strip().casefold()
-                    options = [item.strip().casefold() for item in question.options]
-                    option_text = [
-                        re.sub(r"^(?:option\s*)?[a-d][).:]\s*", "", item, flags=re.I)
-                        for item in options
+                    normalized_options = [option.casefold() for option in options]
+                    stripped_options = [
+                        re.sub(r"^(?:option\\s*)?[a-d][).:]\\s*", "", option, flags=re.I).casefold()
+                        for option in options
                     ]
-                    if answer and answer not in options and answer not in option_text and not re.match(r"^(?:option\s*)?[a-d](?:[).:]|$)", answer):
-                        issues.append(f"Multiple-choice question {index} answer must match an option.")
-                if question.type == "true_false" and question.answer.strip().casefold() not in {"true", "false"}:
-                    issues.append(f"True/false question {index} must be answered True or False.")
+                    normalized_answer = answer.casefold()
+                    if normalized_answer and normalized_answer not in normalized_options and normalized_answer not in stripped_options and not re.match(r"^(?:option\s*)?[a-d](?:[).:]|$)", normalized_answer):
+                        issues.append(f"Multiple-choice question {index} answer key does not match an option.")
+                if question.get("type") == "true_false" and answer.casefold() not in {"true", "false"}:
+                    issues.append(f"True/false question {index} must have True or False as its answer.")
+            if not value.exercise or len(str(value.exercise.get("instructions") or "").strip()) < 80:
+                issues.append("The hands-on exercise must have at least 80 actionable instruction characters.")
+            if blueprint_lesson.requires_code and (
+                not value.code_example or len(str(value.code_example.get("code") or "").strip()) < 20
+            ):
+                issues.append("The lesson requires a complete standalone code or command example.")
             return issues
 
-        questions_raw = await _ask_model(
-            questions_prompt,
-            questions_payload,
-            max_tokens=6500,
-            response_model=AdminAiLessonQuestions,
+        raw_bundle = await _ask_model(
+            bundle_prompt,
+            bundle_payload,
+            max_tokens=9000,
+            response_model=CourseAILessonBundle,
         )
-        questions = normalize_questions(questions_raw)
-        current_question_issues = question_issues(questions)
-        if current_question_issues:
-            repaired_questions_raw = await _ask_model(
-                questions_prompt
+        bundle = normalize_bundle(raw_bundle)
+        current_bundle_issues = bundle_issues(bundle)
+        if current_bundle_issues:
+            repaired_bundle = await _ask_model(
+                bundle_prompt
                 + "\n\nQUALITY REPAIR REQUIRED:\n- "
-                + "\n- ".join(current_question_issues)
-                + "\nReturn the complete corrected 10–12 question set. Do not return an explanation of the failures.",
-                {**questions_payload, "previous_candidate": questions.model_dump(), "validation_failures": current_question_issues},
-                max_tokens=6500,
-                response_model=AdminAiLessonQuestions,
+                + "\n- ".join(current_bundle_issues)
+                + "\nReturn the complete corrected bundle, including all five worked examples, the full exercise, and 10–12 complete assessment questions. Do not return commentary.",
+                {**bundle_payload, "previous_candidate": bundle.model_dump(), "validation_failures": current_bundle_issues},
+                max_tokens=9000,
+                response_model=CourseAILessonBundle,
             )
-            questions = normalize_questions(repaired_questions_raw)
-            current_question_issues = question_issues(questions)
-        if current_question_issues:
+            bundle = normalize_bundle(repaired_bundle)
+            current_bundle_issues = bundle_issues(bundle)
+        if current_bundle_issues:
             raise ValueError(
-                f"Lesson '{blueprint_lesson.title}' assessment generation failed: "
-                + "; ".join(current_question_issues[:8])
+                f"Lesson '{blueprint_lesson.title}' materials and assessment generation failed: "
+                + "; ".join(current_bundle_issues[:8])
             )
 
         combined = {
@@ -996,10 +972,10 @@ REQUIREMENTS:
             "duration_minutes": 50,
             "is_free_preview": False,
             "content_markdown": markdown,
-            "code_example": materials.code_example.model_dump() if materials.code_example else None,
-            "exercise": materials.exercise.model_dump() if materials.exercise else None,
-            "practical_examples": [item.model_dump() for item in materials.practical_examples],
-            "practice_questions": [item.model_dump() for item in questions.practice_questions],
+            "code_example": bundle.code_example,
+            "exercise": bundle.exercise,
+            "practical_examples": bundle.practical_examples,
+            "practice_questions": bundle.practice_questions,
         }
         lesson = ImportLesson.model_validate(_normalize_lesson_payload(combined))
         final_issues = _lesson_quality_issues(lesson, blueprint_lesson)

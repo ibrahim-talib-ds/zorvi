@@ -207,42 +207,45 @@ def _valid_generated_lesson_payload():
     }
 
 
+def _valid_lesson_teaching_markdown():
+    headings = [
+        "Concepts and terminology",
+        "Prerequisites and preparation",
+        "Core workflow",
+        "Worked walkthrough and verification",
+        "Common errors and troubleshooting",
+        "Practical application and best practices",
+    ]
+    detail = "This detailed lesson section explains the Git concept, why it matters, when to use it, the exact steps, expected results, verification methods, practical context, and safe troubleshooting guidance. "
+    return "\n\n".join(f"## {heading}\n\n{detail * 6}" for heading in headings)
+
+
 @pytest.mark.asyncio
-async def test_lesson_generator_repairs_empty_content_chunk_and_missing_question_prompts(monkeypatch):
+async def test_lesson_generator_repairs_empty_content_and_incomplete_bundle(monkeypatch):
     calls = []
     valid = _valid_generated_lesson_payload()
     invalid_questions = [
         {**question, "prompt": ""}
         for question in valid["practice_questions"]
     ]
-    chunk_attempts = {}
-    question_attempts = 0
+    content_attempts = 0
+    bundle_attempts = 0
 
     async def fake_ask_model(system_prompt, user_payload, max_tokens, response_model):
-        nonlocal question_attempts
+        nonlocal content_attempts, bundle_attempts
         calls.append((system_prompt, user_payload, max_tokens, response_model))
         if response_model is course_ai.AdminAiLessonContentChunk:
-            group = user_payload["teaching_section_group"]
-            chunk_attempts[group] = chunk_attempts.get(group, 0) + 1
-            if group == 1 and chunk_attempts[group] == 1:
-                return {"content_markdown": ""}
-            sections = user_payload["teaching_sections"]
-            markdown = "\n\n".join(
-                f"## {section['heading']}\n\n" +
-                ("This detailed explanation teaches the Git workflow, explains why each step matters, demonstrates the expected result, and shows how to verify the operation safely. " * 22)
-                for section in sections
-            )
-            return {"content_markdown": markdown}
-        if response_model is course_ai.AdminAiLessonMaterials:
+            content_attempts += 1
+            return {"content_markdown": "" if content_attempts == 1 else _valid_lesson_teaching_markdown()}
+        if response_model is course_ai.CourseAILessonBundle:
+            bundle_attempts += 1
             return {
                 "code_language": "bash",
                 "code_example": valid["code_example"],
                 "exercise": valid["exercise"],
                 "practical_examples": valid["practical_examples"],
+                "practice_questions": invalid_questions if bundle_attempts == 1 else valid["practice_questions"],
             }
-        if response_model is course_ai.AdminAiLessonQuestions:
-            question_attempts += 1
-            return {"practice_questions": invalid_questions if question_attempts == 1 else valid["practice_questions"]}
         raise AssertionError(f"Unexpected response model: {response_model}")
 
     monkeypatch.setattr(course_ai, "_ask_model", fake_ask_model)
@@ -266,14 +269,59 @@ async def test_lesson_generator_repairs_empty_content_chunk_and_missing_question
         asyncio.Semaphore(1),
     )
 
-    assert chunk_attempts == {1: 2, 2: 1}
-    assert question_attempts == 2
+    assert content_attempts == 2
+    assert bundle_attempts == 2
     assert len(result.content_markdown) >= course_ai.COURSE_AI_LESSON_MIN_CHARS
     assert all(question["prompt"] for question in result.practice_questions)
     assert len(result.practical_examples) == 5
     assert len(result.practice_questions) == 10
     assert "## Learning objectives" in result.content_markdown
     assert "## Key takeaways" in result.content_markdown
+
+
+@pytest.mark.asyncio
+async def test_lesson_generator_uses_two_model_requests_without_retries(monkeypatch):
+    valid = _valid_generated_lesson_payload()
+    calls = []
+
+    async def fake_ask_model(system_prompt, user_payload, max_tokens, response_model):
+        calls.append(response_model)
+        if response_model is course_ai.AdminAiLessonContentChunk:
+            return {"content_markdown": _valid_lesson_teaching_markdown()}
+        if response_model is course_ai.CourseAILessonBundle:
+            return {
+                "code_language": "bash",
+                "code_example": valid["code_example"],
+                "exercise": valid["exercise"],
+                "practical_examples": valid["practical_examples"],
+                "practice_questions": valid["practice_questions"],
+            }
+        raise AssertionError(f"Unexpected response model: {response_model}")
+
+    monkeypatch.setattr(course_ai, "_ask_model", fake_ask_model)
+    lesson = course_ai.CourseBlueprintLesson(
+        title="Stage and commit changes",
+        description="Learn how to inspect, stage and commit focused changes in a Git repository.",
+        learning_objectives=["Inspect repository state", "Stage selected changes", "Create and verify a commit"],
+        source_topics=["staging area", "git status", "git add", "git commit"],
+        content_origin="source",
+        requires_code=True,
+    )
+    module = course_ai.CourseBlueprintModule(
+        title="Git repository workflow",
+        description="Learn to manage working tree changes and create reliable commits.",
+        lessons=[lesson] * 4,
+    )
+
+    result = await course_ai._generate_complete_lesson(
+        "Git fundamentals", module, lesson,
+        "Git staging area git add git status git commit working tree.",
+        asyncio.Semaphore(1),
+    )
+
+    assert calls == [course_ai.AdminAiLessonContentChunk, course_ai.CourseAILessonBundle]
+    assert len(result.practice_questions) == 10
+    assert len(result.practical_examples) == 5
 
 
 def test_course_blueprint_rejects_incomplete_curriculum():
