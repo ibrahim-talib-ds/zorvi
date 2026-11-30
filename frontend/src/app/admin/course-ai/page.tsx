@@ -31,6 +31,15 @@ async function errorText(response: Response) {
   return typeof body?.detail === "string" ? body.detail : response.statusText || "Request failed";
 }
 
+type JobPartialProgress = { completed_lessons: number; total_lessons: number; retryable: boolean };
+
+class CourseJobFailedError extends Error {
+  constructor(message: string, readonly jobId: string, readonly partialProgress: JobPartialProgress | null) {
+    super(message);
+    this.name = "CourseJobFailedError";
+  }
+}
+
 export default function AdminCourseAIImporterPage() {
   const router = useRouter();
   const { token, isLoading, isAuthenticated } = useAuth();
@@ -48,6 +57,8 @@ export default function AdminCourseAIImporterPage() {
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
   const [jobProgress, setJobProgress] = useState("");
+  const [failedJobId, setFailedJobId] = useState("");
+  const [partialProgress, setPartialProgress] = useState<JobPartialProgress | null>(null);
   const [qualityReport, setQualityReport] = useState<{ passed: boolean; modules: number; lessons: number; worked_examples: number; assessment_questions: number; minimum_markdown_characters: number; question_prompts_complete: boolean } | null>(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -110,13 +121,15 @@ export default function AdminCourseAIImporterPage() {
         setParsed(data);
         setJson(JSON.stringify(data, null, 2));
         setQualityReport(job.quality_report || null);
+        setFailedJobId("");
+        setPartialProgress(null);
         window.localStorage.removeItem("zorvi-admin-course-ai-job");
         const courseText = `${data.course_title} ${data.course_short_description} ${data.course_long_description}`.toLowerCase();
         if (courseText.includes("git") && courseText.includes("github")) setTechnologies(["Git", "GitHub"]);
         setJobProgress("");
         return;
       }
-      if (job.status === "failed") throw new Error(job.error || "Course generation failed quality checks.");
+      if (job.status === "failed") throw new CourseJobFailedError(job.error || "Course generation failed.", job.job_id || jobId, job.partial_progress || null);
       const progress = job.total_steps > 0 ? ` · ${job.progress}/${job.total_steps} lessons` : "";
       setJobProgress(`${job.stage || "Preparing course"}${progress}`);
       await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -127,6 +140,9 @@ export default function AdminCourseAIImporterPage() {
   async function parseDocument() {
     setError("");
     setSuccess("");
+    window.localStorage.removeItem("zorvi-admin-course-ai-job");
+    setFailedJobId("");
+    setPartialProgress(null);
     setParsed(null);
     setQualityReport(null);
     if (source.trim().length < 30) {
@@ -146,7 +162,14 @@ export default function AdminCourseAIImporterPage() {
       window.localStorage.setItem("zorvi-admin-course-ai-job", job.job_id);
       await waitForCourseJob(job.job_id);
     } catch (e) {
-      window.localStorage.removeItem("zorvi-admin-course-ai-job");
+      if (e instanceof CourseJobFailedError) {
+        setFailedJobId(e.jobId);
+        setPartialProgress(e.partialProgress);
+        if (e.partialProgress?.retryable) window.localStorage.setItem("zorvi-admin-course-ai-job", e.jobId);
+        else window.localStorage.removeItem("zorvi-admin-course-ai-job");
+      } else {
+        window.localStorage.removeItem("zorvi-admin-course-ai-job");
+      }
       setError(e instanceof Error ? e.message : "AI parsing failed.");
       setJobProgress("");
     } finally {
@@ -157,6 +180,9 @@ export default function AdminCourseAIImporterPage() {
   async function parseFile() {
     setError("");
     setSuccess("");
+    window.localStorage.removeItem("zorvi-admin-course-ai-job");
+    setFailedJobId("");
+    setPartialProgress(null);
     setParsed(null);
     setQualityReport(null);
     if (!selectedFile) {
@@ -177,7 +203,14 @@ export default function AdminCourseAIImporterPage() {
       window.localStorage.setItem("zorvi-admin-course-ai-job", job.job_id);
       await waitForCourseJob(job.job_id);
     } catch (e) {
-      window.localStorage.removeItem("zorvi-admin-course-ai-job");
+      if (e instanceof CourseJobFailedError) {
+        setFailedJobId(e.jobId);
+        setPartialProgress(e.partialProgress);
+        if (e.partialProgress?.retryable) window.localStorage.setItem("zorvi-admin-course-ai-job", e.jobId);
+        else window.localStorage.removeItem("zorvi-admin-course-ai-job");
+      } else {
+        window.localStorage.removeItem("zorvi-admin-course-ai-job");
+      }
       setError(e instanceof Error ? e.message : "Document parsing failed.");
       setJobProgress("");
     } finally {
@@ -193,12 +226,45 @@ export default function AdminCourseAIImporterPage() {
     setJobProgress("Resuming your saved course-generation job...");
     waitForCourseJob(pendingJobId)
       .catch((reason) => {
-        window.localStorage.removeItem("zorvi-admin-course-ai-job");
+        if (reason instanceof CourseJobFailedError) {
+          setFailedJobId(reason.jobId);
+          setPartialProgress(reason.partialProgress);
+          if (reason.partialProgress?.retryable) window.localStorage.setItem("zorvi-admin-course-ai-job", reason.jobId);
+          else window.localStorage.removeItem("zorvi-admin-course-ai-job");
+        } else {
+          window.localStorage.removeItem("zorvi-admin-course-ai-job");
+        }
         setError(reason instanceof Error ? reason.message : "Unable to resume course generation.");
         setJobProgress("");
       })
       .finally(() => setBusy(false));
   }, [token]);
+
+  async function retryFailedCourseJob() {
+    if (!failedJobId || !partialProgress?.retryable) return;
+    setError("");
+    setSuccess("");
+    setBusy(true);
+    setJobProgress("Retrying the unfinished lessons using saved progress...");
+    try {
+      const response = await fetchWithAuth(`${API_BASE}/admin/course-ai/jobs/${failedJobId}/retry`, {
+        method: "POST",
+      });
+      if (!response.ok) throw new Error(await errorText(response));
+      await waitForCourseJob(failedJobId);
+    } catch (e) {
+      if (e instanceof CourseJobFailedError) {
+        setFailedJobId(e.jobId);
+        setPartialProgress(e.partialProgress);
+        if (e.partialProgress?.retryable) window.localStorage.setItem("zorvi-admin-course-ai-job", e.jobId);
+        else window.localStorage.removeItem("zorvi-admin-course-ai-job");
+      }
+      setError(e instanceof Error ? e.message : "Course retry failed.");
+      setJobProgress("");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function createCourse() {
     setError("");
@@ -267,6 +333,20 @@ export default function AdminCourseAIImporterPage() {
       </header>
 
       {error && <div role="alert" className="mb-5 rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-200">{error}</div>}
+      {failedJobId && partialProgress?.retryable && (
+        <div className="mb-5 flex flex-col gap-3 rounded-xl border border-amber-400/25 bg-amber-400/[.06] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-amber-100">Saved course progress: {partialProgress.completed_lessons} of {partialProgress.total_lessons} lessons completed.</p>
+            <p className="mt-1 text-xs text-amber-100/70">Retry will reuse completed lessons and generate only the unfinished ones.</p>
+          </div>
+          <button type="button" onClick={retryFailedCourseJob} disabled={busy} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-amber-500/20 px-4 py-2.5 text-sm font-bold text-amber-100 disabled:opacity-50">
+            {busy ? <Loader2 size={15} className="animate-spin" /> : <WandSparkles size={15} />} Retry incomplete lessons
+          </button>
+        </div>
+      )}
+      {failedJobId && partialProgress && !partialProgress.retryable && (
+        <p className="mb-5 rounded-xl border border-amber-400/25 bg-amber-400/[.06] p-4 text-sm text-amber-100">This older failed job does not have its original source text available. Upload the PDF again to restart generation.</p>
+      )}
       {success && <div role="status" className="mb-5 rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-200"><CheckCircle2 className="mr-2 inline" size={17} />{success}</div>}
 
       <section className="rounded-2xl border border-white/10 bg-[#111827] p-5 sm:p-6">

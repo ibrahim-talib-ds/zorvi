@@ -1062,6 +1062,48 @@ TECHNICAL ACCURACY:
         return lesson
 
 
+COURSE_AI_CHECKPOINT_VERSION = 1
+
+
+def _course_ai_checkpoint_payload(
+    blueprint: CourseBlueprint,
+    warnings: list[str],
+    generated: dict[tuple[int, int], ImportLesson],
+) -> dict:
+    return {
+        "_course_ai_checkpoint_version": COURSE_AI_CHECKPOINT_VERSION,
+        "blueprint": blueprint.model_dump(mode="json"),
+        "warnings": list(warnings),
+        "completed_lessons": {
+            f"{module_index}:{lesson_index}": lesson.model_dump(mode="json")
+            for (module_index, lesson_index), lesson in generated.items()
+        },
+    }
+
+
+def _restore_course_ai_checkpoint(value) -> tuple[CourseBlueprint, list[str], dict[tuple[int, int], ImportLesson]] | None:
+    if not isinstance(value, dict) or value.get("_course_ai_checkpoint_version") != COURSE_AI_CHECKPOINT_VERSION:
+        return None
+    try:
+        blueprint = CourseBlueprint.model_validate(value.get("blueprint"))
+        warnings = [str(item) for item in value.get("warnings") or []]
+        generated: dict[tuple[int, int], ImportLesson] = {}
+        completed = value.get("completed_lessons") or {}
+        if not isinstance(completed, dict):
+            return None
+        for key, lesson_payload in completed.items():
+            module_index_text, lesson_index_text = str(key).split(":", 1)
+            module_index, lesson_index = int(module_index_text), int(lesson_index_text)
+            if not (0 <= module_index < len(blueprint.modules)):
+                continue
+            if not (0 <= lesson_index < len(blueprint.modules[module_index].lessons)):
+                continue
+            generated[(module_index, lesson_index)] = ImportLesson.model_validate(lesson_payload)
+        return blueprint, warnings, generated
+    except (TypeError, ValueError, KeyError):
+        return None
+
+
 async def _update_course_ai_job(job_id: str, **values) -> None:
     async with AsyncSessionLocal() as db:
         job = await db.get(CourseAIJob, uuid.UUID(job_id))
@@ -1082,42 +1124,93 @@ async def _run_course_ai_job(job_id: str) -> None:
             if job is None or job.status == "completed":
                 return
             source_text = job.source_text
-            source_name = job.source_filename
+            checkpoint_value = job.result
             job.status = "running"
-            job.stage = "Analysing the complete source document"
-            job.progress = 0
+            job.stage = "Resuming saved curriculum work" if _restore_course_ai_checkpoint(checkpoint_value) else "Analysing the complete source document"
             job.started_at = datetime.now(timezone.utc)
             job.error = None
             await db.commit()
+
         if len(source_text.strip()) < 30:
-            raise ValueError("The document contains too little readable text to prepare a course.")
+            raise ValueError("The document text is no longer available. Upload the source again to restart this course.")
         if len(source_text) > COURSE_AI_MAX_SOURCE_CHARS:
             raise ValueError(f"The extracted document is too large ({len(source_text):,} characters). Split it into smaller documents (maximum {COURSE_AI_MAX_SOURCE_CHARS:,} characters) and prepare each part.")
-        blueprint, warnings = await _make_course_blueprint(source_text)
+
+        restored = _restore_course_ai_checkpoint(checkpoint_value)
+        if restored:
+            blueprint, warnings, generated = restored
+        else:
+            blueprint, warnings = await _make_course_blueprint(source_text)
+            generated: dict[tuple[int, int], ImportLesson] = {}
+            await _update_course_ai_job(
+                job_id,
+                stage="Generating complete lesson content",
+                total_steps=sum(len(module.lessons) for module in blueprint.modules),
+                progress=0,
+                result=_course_ai_checkpoint_payload(blueprint, warnings, generated),
+            )
+
         lesson_total = sum(len(module.lessons) for module in blueprint.modules)
-        await _update_course_ai_job(job_id, stage="Generating complete lesson content", total_steps=lesson_total, progress=0)
+        completed = len(generated)
+        await _update_course_ai_job(
+            job_id,
+            stage="Resuming incomplete lessons" if completed else "Generating complete lesson content",
+            total_steps=lesson_total,
+            progress=completed,
+            result=_course_ai_checkpoint_payload(blueprint, warnings, generated),
+        )
         semaphore = asyncio.Semaphore(COURSE_AI_GENERATION_CONCURRENCY)
         tasks = []
+
+        async def run_one(module_index: int, lesson_index: int, lesson_blueprint: CourseBlueprintLesson, module: CourseBlueprintModule):
+            lesson = await _generate_complete_lesson(
+                blueprint.course_title, module, lesson_blueprint, source_text, semaphore
+            )
+            return module_index, lesson_index, lesson
+
         for module_index, module in enumerate(blueprint.modules):
             for lesson_index, lesson_blueprint in enumerate(module.lessons):
-                tasks.append((module_index, lesson_index, _generate_complete_lesson(blueprint.course_title, module, lesson_blueprint, source_text, semaphore)))
-        generated: dict[tuple[int, int], ImportLesson] = {}
-        completed = 0
-        async def run_one(module_index: int, lesson_index: int, coroutine):
-            return module_index, lesson_index, await coroutine
-        generation_tasks = [asyncio.create_task(run_one(mi, li, coro)) for mi, li, coro in tasks]
+                if (module_index, lesson_index) in generated:
+                    continue
+                tasks.append(asyncio.create_task(
+                    run_one(module_index, lesson_index, lesson_blueprint, module)
+                ))
+
         try:
-            for future in asyncio.as_completed(generation_tasks):
+            for future in asyncio.as_completed(tasks):
                 module_index, lesson_index, lesson = await future
                 generated[(module_index, lesson_index)] = lesson
                 completed += 1
-                await _update_course_ai_job(job_id, stage=f"Writing lesson {completed} of {lesson_total}: {lesson.title}", progress=completed)
+                await _update_course_ai_job(
+                    job_id,
+                    stage=f"Writing lesson {completed} of {lesson_total}: {lesson.title}",
+                    progress=completed,
+                    total_steps=lesson_total,
+                    result=_course_ai_checkpoint_payload(blueprint, warnings, generated),
+                )
         except Exception:
-            for task in generation_tasks:
+            for task in tasks:
                 if not task.done():
                     task.cancel()
-            await asyncio.gather(*generation_tasks, return_exceptions=True)
+            await asyncio.gather(*tasks, return_exceptions=True)
+            # Capture lessons that finished successfully at the same time as the
+            # failing task so retry never needlessly regenerates them.
+            for task in tasks:
+                if task.cancelled():
+                    continue
+                try:
+                    module_index, lesson_index, lesson = task.result()
+                except Exception:
+                    continue
+                generated[(module_index, lesson_index)] = lesson
+            await _update_course_ai_job(
+                job_id,
+                progress=len(generated),
+                total_steps=lesson_total,
+                result=_course_ai_checkpoint_payload(blueprint, warnings, generated),
+            )
             raise
+
         modules = []
         for module_index, module in enumerate(blueprint.modules):
             modules.append({
@@ -1165,7 +1258,6 @@ async def _run_course_ai_job(job_id: str) -> None:
             status="failed",
             stage="Generation needs attention",
             error=detail[:4000],
-            source_text="",
             finished_at=datetime.now(timezone.utc),
         )
     finally:
@@ -1208,6 +1300,9 @@ def _course_quality_report(course: ParsedCourseImport) -> dict:
 
 
 def _course_ai_job_response(job: CourseAIJob) -> dict:
+    checkpoint = job.result if isinstance(job.result, dict) else {}
+    has_checkpoint = checkpoint.get("_course_ai_checkpoint_version") == COURSE_AI_CHECKPOINT_VERSION
+    completed_lessons = len(checkpoint.get("completed_lessons") or {}) if has_checkpoint else 0
     return {
         "job_id": str(job.id),
         "status": job.status,
@@ -1217,6 +1312,11 @@ def _course_ai_job_response(job: CourseAIJob) -> dict:
         "result": job.result if job.status == "completed" else None,
         "quality_report": job.quality_report if job.status == "completed" else None,
         "error": job.error if job.status == "failed" else None,
+        "partial_progress": {
+            "completed_lessons": completed_lessons,
+            "total_lessons": job.total_steps,
+            "retryable": job.status == "failed" and len((job.source_text or "").strip()) >= 30,
+        },
     }
 
 
@@ -1279,6 +1379,32 @@ async def get_course_ai_job(
         job.stage = "Resuming interrupted course generation"
         await db.commit()
         background_tasks.add_task(_run_course_ai_job, str(job.id))
+    return _course_ai_job_response(job)
+
+
+@router.post("/jobs/{job_id}/retry", status_code=202)
+async def retry_course_ai_job(
+    job_id: uuid.UUID,
+    background_tasks: BackgroundTasks,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    user: Annotated[User, Depends(require_role("admin", "super_admin"))],
+):
+    job = await db.get(CourseAIJob, job_id)
+    if job is None or job.user_id != user.id:
+        raise HTTPException(status_code=404, detail="Course generation job not found.")
+    if job.status != "failed":
+        raise HTTPException(status_code=409, detail="Only failed course-generation jobs can be retried.")
+    if len((job.source_text or "").strip()) < 30:
+        raise HTTPException(
+            status_code=409,
+            detail="The original source text is not available for this older failed job. Upload the PDF again to restart generation.",
+        )
+    job.status = "queued"
+    job.stage = "Retry queued; completed lessons will be reused"
+    job.error = None
+    job.finished_at = None
+    await db.commit()
+    background_tasks.add_task(_run_course_ai_job, str(job.id))
     return _course_ai_job_response(job)
 
 

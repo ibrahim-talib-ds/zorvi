@@ -5,6 +5,67 @@ import pytest
 from app.api.v1.admin import course_ai
 
 
+def test_course_ai_checkpoint_preserves_blueprint_and_completed_lessons():
+    blueprint = course_ai.CourseBlueprint.model_validate({
+        "course_title": "Reliable Python Engineering",
+        "course_short_description": "A complete introduction to reliable Python engineering.",
+        "course_long_description": "A comprehensive course description. " * 8,
+        "learning_outcomes": [f"Outcome {index}" for index in range(5)],
+        "prerequisites": ["Basic computer literacy"],
+        "warnings": ["Source is incomplete."],
+        "modules": [
+            {
+                "title": f"Module {module_index}: Core Skills",
+                "description": "A detailed description of this module and its learning sequence.",
+                "lessons": [
+                    {
+                        "title": f"Lesson {module_index}.{lesson_index}: Core Topic",
+                        "description": "A detailed lesson description that satisfies the curriculum contract.",
+                        "learning_objectives": ["Explain the concept", "Apply the workflow", "Verify the result"],
+                        "source_topics": ["Core topic"],
+                    }
+                    for lesson_index in range(1, 5)
+                ],
+            }
+            for module_index in range(1, 5)
+        ],
+    })
+    completed = {
+        (0, 0): course_ai.ImportLesson(
+            title="Saved lesson",
+            description="A previously completed lesson.",
+            content_markdown="# Saved lesson\n\nCompleted teaching content.",
+        )
+    }
+
+    checkpoint = course_ai._course_ai_checkpoint_payload(blueprint, ["Checkpoint warning"], completed)
+    restored = course_ai._restore_course_ai_checkpoint(checkpoint)
+
+    assert restored is not None
+    restored_blueprint, restored_warnings, restored_lessons = restored
+    assert restored_blueprint.course_title == blueprint.course_title
+    assert restored_warnings == ["Checkpoint warning"]
+    assert restored_lessons[(0, 0)].content_markdown == completed[(0, 0)].content_markdown
+
+    from types import SimpleNamespace
+    response = course_ai._course_ai_job_response(SimpleNamespace(
+        id="job-123",
+        status="failed",
+        stage="Generation needs attention",
+        progress=1,
+        total_steps=16,
+        result=checkpoint,
+        quality_report=None,
+        error="Provider capacity exhausted.",
+        source_text="Extracted PDF source text with enough characters to retry.",
+    ))
+    assert response["partial_progress"] == {
+        "completed_lessons": 1,
+        "total_lessons": 16,
+        "retryable": True,
+    }
+
+
 @pytest.mark.asyncio
 async def test_lesson_generation_uses_separate_output_budgets_and_preserves_full_lists(monkeypatch):
     calls = []

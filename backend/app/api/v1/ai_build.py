@@ -731,7 +731,7 @@ async def _ask_model_single_provider(
                 raise HTTPException(status_code=502, detail="The AI provider could not recover its empty response. Your project files are safe; retry this step.") from exc
 
     if response.status_code in (401, 403):
-        raise HTTPException(status_code=502, detail="The AI provider rejected its API key. Check the backend AI_API_KEY setting.")
+        raise HTTPException(status_code=response.status_code, detail="The AI provider rejected this API key. Check the configured provider credentials.")
     if response.status_code == 429:
         if urlparse(base_url).hostname == "openrouter.ai":
             retry_after = response.headers.get("retry-after")
@@ -885,6 +885,7 @@ async def _ask_model(
     max_candidates = 20
     failures: list[str] = []
     failure_counts: dict[str, int] = {}
+    failure_status_counts: dict[int, int] = {}
     last_error: HTTPException | None = None
     skipped_keys: set[str] = set()
     now = datetime.now(timezone.utc)
@@ -936,6 +937,7 @@ async def _ask_model(
         except HTTPException as exc:
             last_error = exc
             status_code = int(exc.status_code)
+            failure_status_counts[status_code] = failure_status_counts.get(status_code, 0) + 1
             if status_code in {401, 403}:
                 if key_id:
                     skipped_keys.add(key_id)
@@ -971,6 +973,11 @@ async def _ask_model(
             f"{count} {name.replace('_', ' ')}"
             for name, count in sorted(failure_counts.items())
         ) or "no route reported capacity"
+        if failure_status_counts:
+            status_summary = ", ".join(
+                f"HTTP {code}: {count}" for code, count in sorted(failure_status_counts.items())
+            )
+            summary += f"; status details: {status_summary}"
         logger.warning(
             "Free AI pool exhausted after %s attempted route(s): %s",
             attempted,
@@ -983,8 +990,8 @@ async def _ask_model(
             status_code=exhausted_status,
             detail=(
                 f"No free AI route completed this request after {attempted} attempt(s) "
-                f"({summary}). No paid model was used. Your course job and completed "
-                "lessons remain saved; retry when a free route is available."
+                f"({summary}). No paid model was used. Your job data and any "
+                "completed work are preserved; retry when a free route is available."
             ),
         ) from last_error
 
