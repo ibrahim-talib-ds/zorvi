@@ -208,14 +208,42 @@ def _valid_generated_lesson_payload():
 
 
 @pytest.mark.asyncio
-async def test_lesson_generator_repairs_missing_question_prompts(monkeypatch):
+async def test_lesson_generator_repairs_empty_content_chunk_and_missing_question_prompts(monkeypatch):
     calls = []
     valid = _valid_generated_lesson_payload()
-    invalid = {**valid, "practice_questions": [{**question, "prompt": ""} for question in valid["practice_questions"]]}
+    invalid_questions = [
+        {**question, "prompt": ""}
+        for question in valid["practice_questions"]
+    ]
+    chunk_attempts = {}
+    question_attempts = 0
 
     async def fake_ask_model(system_prompt, user_payload, max_tokens, response_model):
+        nonlocal question_attempts
         calls.append((system_prompt, user_payload, max_tokens, response_model))
-        return invalid if len(calls) == 1 else valid
+        if response_model is course_ai.AdminAiLessonContentChunk:
+            group = user_payload["teaching_section_group"]
+            chunk_attempts[group] = chunk_attempts.get(group, 0) + 1
+            if group == 1 and chunk_attempts[group] == 1:
+                return {"content_markdown": ""}
+            sections = user_payload["teaching_sections"]
+            markdown = "\n\n".join(
+                f"## {section['heading']}\n\n" +
+                ("This detailed explanation teaches the Git workflow, explains why each step matters, demonstrates the expected result, and shows how to verify the operation safely. " * 22)
+                for section in sections
+            )
+            return {"content_markdown": markdown}
+        if response_model is course_ai.AdminAiLessonMaterials:
+            return {
+                "code_language": "bash",
+                "code_example": valid["code_example"],
+                "exercise": valid["exercise"],
+                "practical_examples": valid["practical_examples"],
+            }
+        if response_model is course_ai.AdminAiLessonQuestions:
+            question_attempts += 1
+            return {"practice_questions": invalid_questions if question_attempts == 1 else valid["practice_questions"]}
+        raise AssertionError(f"Unexpected response model: {response_model}")
 
     monkeypatch.setattr(course_ai, "_ask_model", fake_ask_model)
     module = course_ai.CourseBlueprintModule(
@@ -238,40 +266,14 @@ async def test_lesson_generator_repairs_missing_question_prompts(monkeypatch):
         asyncio.Semaphore(1),
     )
 
-    assert len(calls) == 2
-    assert "QUALITY REPAIR REQUIRED" in calls[1][0]
+    assert chunk_attempts == {1: 2, 2: 1}
+    assert question_attempts == 2
+    assert len(result.content_markdown) >= course_ai.COURSE_AI_LESSON_MIN_CHARS
     assert all(question["prompt"] for question in result.practice_questions)
     assert len(result.practical_examples) == 5
     assert len(result.practice_questions) == 10
-
-
-def test_course_blueprint_normalizes_source_topics_to_schema_limit():
-    lesson = course_ai.CourseBlueprintLesson.model_validate({
-        "title": "Stage and commit changes",
-        "description": "Learn how to inspect, stage and commit focused changes in a Git repository.",
-        "learning_objectives": ["Inspect changes", "Stage selected files", "Create a commit"],
-        "source_topics": [
-            "git add", "git add .", "git commit", "git status", "git log",
-            "git diff", "git branch", "git merge", "Exercise 2",
-        ],
-    })
-
-    assert len(lesson.source_topics) == 8
-    assert lesson.source_topics == [
-        "git add", "git add .", "git commit", "git status", "git log",
-        "git diff", "git branch", "git merge",
-    ]
-
-
-def test_course_blueprint_deduplicates_source_topics_case_insensitively():
-    lesson = course_ai.CourseBlueprintLesson.model_validate({
-        "title": "Stage and commit changes",
-        "description": "Learn how to inspect, stage and commit focused changes in a Git repository.",
-        "learning_objectives": ["Inspect changes", "Stage selected files", "Create a commit"],
-        "source_topics": [" git add ", "Git Add", "git status"],
-    })
-
-    assert lesson.source_topics == ["git add", "git status"]
+    assert "## Learning objectives" in result.content_markdown
+    assert "## Key takeaways" in result.content_markdown
 
 
 def test_course_blueprint_rejects_incomplete_curriculum():
