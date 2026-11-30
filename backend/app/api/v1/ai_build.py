@@ -829,8 +829,15 @@ async def _ask_model_single_provider(
 
 
 async def _load_free_provider_pool() -> list[dict]:
-    """Load environment free routes and each separately configured OpenRouter key."""
+    """Prefer the configured SandBase free route exclusively when its key exists.
+
+    The admin-managed OpenRouter pool is a legacy fallback for deployments that
+    do not configure SandBase. It must never silently take over a SandBase build.
+    """
     pool = _free_provider_pool()
+    sandbase_route = next((item for item in pool if item.get("id") == "sandbase-free"), None)
+    if sandbase_route:
+        return [sandbase_route]
     try:
         from app.api.v1.admin.ai_providers import _decrypt, _read_config
         async with AsyncSessionLocal() as db:

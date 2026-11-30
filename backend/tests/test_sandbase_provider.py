@@ -75,3 +75,33 @@ def test_sandbase_allowlist_is_exact():
     assert not ai_build._is_verified_free_endpoint(
         "https://api.sandbase.ai/v1", "openai/gpt-6.2-sol"
     )
+
+
+@pytest.mark.asyncio
+async def test_sandbase_is_exclusive_and_skips_legacy_openrouter_pool(monkeypatch):
+    sandbase = {
+        "id": "sandbase-free",
+        "kind": "openai-compatible",
+        "base_url": "https://api.sandbase.ai/v1",
+        "model": "deepseek/deepseek-v4.1-flash:free",
+        "api_key": "sandbase-test-key",
+        "max_output_tokens": 16384,
+    }
+    legacy_openrouter = {
+        "id": "openrouter:legacy-test:some-model:free",
+        "kind": "openai-compatible",
+        "base_url": "https://openrouter.ai/api/v1",
+        "model": "some-model:free",
+        "api_key": "legacy-test-key",
+        "max_output_tokens": 8192,
+    }
+    monkeypatch.setattr(ai_build, "_free_provider_pool", lambda: [sandbase, legacy_openrouter])
+
+    def database_must_not_be_read():
+        raise AssertionError("Legacy OpenRouter database pool must not be loaded when SandBase is configured")
+
+    monkeypatch.setattr(ai_build, "AsyncSessionLocal", database_must_not_be_read)
+    pool = await ai_build._load_free_provider_pool()
+
+    assert [item["id"] for item in pool] == ["sandbase-free"]
+    assert pool[0]["model"] == "deepseek/deepseek-v4.1-flash:free"
