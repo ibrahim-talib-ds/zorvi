@@ -10,7 +10,7 @@ from datetime import datetime, timezone, timedelta
 import xml.etree.ElementTree as ET
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, UploadFile, File
 from sqlalchemy import select
@@ -45,6 +45,28 @@ class CourseBlueprintLesson(BaseModel):
     source_topics: list[str] = Field(min_length=1, max_length=8)
     content_origin: Literal["source", "mixed", "supplementary"] = "source"
     requires_code: bool = False
+
+    @field_validator("source_topics", mode="before")
+    @classmethod
+    def normalize_source_topics(cls, value):
+        """Normalize model-generated topic references before enforcing the schema cap."""
+        if not isinstance(value, list):
+            return value
+
+        normalized: list[str] = []
+        seen: set[str] = set()
+        for item in value:
+            if not isinstance(item, str):
+                continue
+            topic = item.strip()
+            key = topic.casefold()
+            if not topic or key in seen:
+                continue
+            seen.add(key)
+            normalized.append(topic)
+            if len(normalized) == 8:
+                break
+        return normalized
 
 
 class CourseBlueprintModule(BaseModel):

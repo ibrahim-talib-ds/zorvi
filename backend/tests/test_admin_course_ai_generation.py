@@ -245,6 +245,35 @@ async def test_lesson_generator_repairs_missing_question_prompts(monkeypatch):
     assert len(result.practice_questions) == 10
 
 
+def test_course_blueprint_normalizes_source_topics_to_schema_limit():
+    lesson = course_ai.CourseBlueprintLesson.model_validate({
+        "title": "Stage and commit changes",
+        "description": "Learn how to inspect, stage and commit focused changes in a Git repository.",
+        "learning_objectives": ["Inspect changes", "Stage selected files", "Create a commit"],
+        "source_topics": [
+            "git add", "git add .", "git commit", "git status", "git log",
+            "git diff", "git branch", "git merge", "Exercise 2",
+        ],
+    })
+
+    assert len(lesson.source_topics) == 8
+    assert lesson.source_topics == [
+        "git add", "git add .", "git commit", "git status", "git log",
+        "git diff", "git branch", "git merge",
+    ]
+
+
+def test_course_blueprint_deduplicates_source_topics_case_insensitively():
+    lesson = course_ai.CourseBlueprintLesson.model_validate({
+        "title": "Stage and commit changes",
+        "description": "Learn how to inspect, stage and commit focused changes in a Git repository.",
+        "learning_objectives": ["Inspect changes", "Stage selected files", "Create a commit"],
+        "source_topics": [" git add ", "Git Add", "git status"],
+    })
+
+    assert lesson.source_topics == ["git add", "git status"]
+
+
 def test_course_blueprint_rejects_incomplete_curriculum():
     one_module = {
         "course_title": "Git and GitHub",
