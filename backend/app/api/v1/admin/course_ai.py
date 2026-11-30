@@ -384,7 +384,7 @@ async def _parse_chunk(chunk: str, index: int, total: int, context: str = "", de
             ),
         }
         try:
-            raw = await _ask_model(prompt, payload, max_tokens=14000, response_model=ParsedCourseImport)
+            raw = await _ask_model(prompt, payload, max_tokens=16384, response_model=ParsedCourseImport)
             return [ParsedCourseImport.model_validate(raw)]
         except HTTPException as exc:
             last_error = str(exc.detail)[:500]
@@ -646,6 +646,74 @@ def _relevant_source_excerpt(source_text: str, lesson: CourseBlueprintLesson, mo
     return excerpt[:11_000]
 
 
+def _normalize_course_blueprint(raw: dict | CourseBlueprint) -> dict:
+    """Normalize common GLM/provider naming variants before blueprint validation."""
+    if isinstance(raw, CourseBlueprint):
+        return raw.model_dump()
+    if hasattr(raw, "model_dump"):
+        raw = raw.model_dump()
+    if not isinstance(raw, dict):
+        raise ValueError("The AI provider returned a course blueprint that was not an object.")
+
+    data = dict(raw)
+    aliases = {
+        "course_title": ("course_title", "title", "course_name", "name"),
+        "course_short_description": ("course_short_description", "short_description", "summary"),
+        "course_long_description": ("course_long_description", "long_description", "description", "overview"),
+        "learning_outcomes": ("learning_outcomes", "course_learning_outcomes", "course_outcomes", "outcomes"),
+        "prerequisites": ("prerequisites", "required_prerequisites"),
+        "warnings": ("warnings", "source_warnings", "limitations"),
+        "modules": ("modules", "course_modules", "units"),
+    }
+    for canonical, names in aliases.items():
+        if canonical not in data or data[canonical] is None:
+            candidate = next((data[name] for name in names if name in data and data[name] is not None), None)
+            if candidate is not None:
+                data[canonical] = candidate
+
+    normalized_modules = []
+    for raw_module in data.get("modules") or []:
+        if not isinstance(raw_module, dict):
+            continue
+        module = dict(raw_module)
+        for canonical, names in (
+            ("title", ("title", "module_title", "name")),
+            ("description", ("description", "module_description", "purpose", "learning_purpose")),
+            ("lessons", ("lessons", "module_lessons", "lesson_plans")),
+        ):
+            if canonical not in module or module[canonical] is None:
+                candidate = next((module[name] for name in names if name in module and module[name] is not None), None)
+                if candidate is not None:
+                    module[canonical] = candidate
+
+        normalized_lessons = []
+        for raw_lesson in module.get("lessons") or []:
+            if not isinstance(raw_lesson, dict):
+                continue
+            lesson = dict(raw_lesson)
+            lesson_aliases = (
+                ("title", ("title", "lesson_title", "name")),
+                ("description", ("description", "lesson_description", "learning_outcome", "purpose")),
+                ("learning_objectives", ("learning_objectives", "objectives", "outcomes")),
+                ("source_topics", ("source_topics", "key_source_topics", "topics", "core_topics")),
+                ("content_origin", ("content_origin", "coverage", "source_coverage")),
+                ("requires_code", ("requires_code", "code_required", "requires_code_example")),
+            )
+            for canonical, names in lesson_aliases:
+                if canonical not in lesson or lesson[canonical] is None:
+                    candidate = next((lesson[name] for name in names if name in lesson and lesson[name] is not None), None)
+                    if candidate is not None:
+                        lesson[canonical] = candidate
+            origin = str(lesson.get("content_origin") or "source").strip().lower().replace("-", "_").replace(" ", "_")
+            origin_aliases = {"direct": "source", "source_based": "source", "source_supported": "source", "supplemental": "supplementary", "background": "supplementary", "source_plus_background": "mixed"}
+            lesson["content_origin"] = origin_aliases.get(origin, origin)
+            normalized_lessons.append(lesson)
+        module["lessons"] = normalized_lessons
+        normalized_modules.append(module)
+    data["modules"] = normalized_modules
+    return data
+
+
 async def _make_course_blueprint(source_text: str) -> tuple[CourseBlueprint, list[str]]:
     source_briefs: list[dict] = []
     if len(source_text) <= 70_000:
@@ -665,7 +733,7 @@ async def _make_course_blueprint(source_text: str) -> tuple[CourseBlueprint, lis
                 return await _ask_model(
                     "You are a careful source analyst. Extract only concepts and facts actually present in this document segment. Preserve command syntax and caveats exactly. Do not design a course, add general knowledge, or infer missing facts. Return a compact structured source map.",
                     {"segment_number": index, "source_segment": chunk},
-                    max_tokens=2200,
+                    max_tokens=16384,
                     response_model=SourceBrief,
                 )
         source_briefs = await asyncio.gather(*(map_chunk(i, chunk) for i, chunk in enumerate(source_chunks, start=1)))
@@ -686,19 +754,26 @@ ARCHITECTURE CONTRACT:
 Return only the schema-valid blueprint. Do not write lesson bodies in this pass."""
     output_rule = "\n\nOUTPUT RULE: The module and lesson counts are mandatory. Do not return a one-module outline. Each lesson needs 3–5 objectives and source topics. Mark supplementary coverage honestly."
     try:
-        blueprint = CourseBlueprint.model_validate(await _ask_model(
+        raw_blueprint = await _ask_model(
             blueprint_prompt + output_rule,
             source_payload,
-            max_tokens=12_000,
+            max_tokens=16384,
             response_model=CourseBlueprint,
-        ))
+        )
+        blueprint = CourseBlueprint.model_validate(_normalize_course_blueprint(raw_blueprint))
+    except HTTPException:
+        # Provider failures (especially free-tier 429 quota responses) are not
+        # schema failures. Do not spend another provider request trying to
+        # repair a response that the provider never returned.
+        raise
     except Exception as first_error:
-        blueprint = CourseBlueprint.model_validate(await _ask_model(
+        raw_blueprint = await _ask_model(
             blueprint_prompt + output_rule + "\n\nREPAIR PASS: The previous blueprint did not satisfy the required schema or counts. Return a complete corrected blueprint with 4–6 modules and 4–6 lessons in every module. Preserve all supported topics and do not omit any required field.",
             {**source_payload, "previous_validation_error": str(first_error)[:2000]},
-            max_tokens=12_000,
+            max_tokens=16384,
             response_model=CourseBlueprint,
-        ))
+        )
+        blueprint = CourseBlueprint.model_validate(_normalize_course_blueprint(raw_blueprint))
     module_names = [" ".join(module.title.casefold().split()) for module in blueprint.modules]
     lesson_names = [" ".join(lesson.title.casefold().split()) for module in blueprint.modules for lesson in module.lessons]
     if len(set(module_names)) != len(module_names):
@@ -780,7 +855,7 @@ REQUIRED STRUCTURE:
         raw_content = await _ask_model(
             content_prompt,
             content_payload,
-            max_tokens=10000,
+            max_tokens=16384,
             response_model=AdminAiLessonContentChunk,
         )
         normalized_content = _normalize_lesson_payload(
@@ -795,7 +870,7 @@ REQUIRED STRUCTURE:
                 + "\n- ".join(current_content_issues)
                 + "\nRewrite the entire lesson teaching content. Do not return empty content or a plan. Include every required section and at least 5,000 substantive Markdown characters.",
                 {**content_payload, "previous_candidate": markdown_body, "validation_failures": current_content_issues},
-                max_tokens=10000,
+                max_tokens=16384,
                 response_model=AdminAiLessonContentChunk,
             )
             normalized_repaired_content = _normalize_lesson_payload(
@@ -943,7 +1018,7 @@ TECHNICAL ACCURACY:
         raw_bundle = await _ask_model(
             bundle_prompt,
             bundle_payload,
-            max_tokens=9000,
+            max_tokens=16384,
             response_model=CourseAILessonBundle,
         )
         bundle = normalize_bundle(raw_bundle)
@@ -955,7 +1030,7 @@ TECHNICAL ACCURACY:
                 + "\n- ".join(current_bundle_issues)
                 + "\nReturn the complete corrected bundle, including all five worked examples, the full exercise, and 10–12 complete assessment questions. Do not return commentary.",
                 {**bundle_payload, "previous_candidate": bundle.model_dump(), "validation_failures": current_bundle_issues},
-                max_tokens=9000,
+                max_tokens=16384,
                 response_model=CourseAILessonBundle,
             )
             bundle = normalize_bundle(repaired_bundle)
@@ -1475,7 +1550,7 @@ async def generate_admin_curriculum(
                 lesson_prompt
                 + "\n\nCreate the teaching outline for this source segment only. Read the ENTIRE source segment from its first character to its last character. Capture every distinct heading, concept, code example, expected output, exercise requirement, and requested assessment requirement found in this segment. If this segment continues a section from the previous segment, reuse that section heading. Do not silently skip the end of the segment. Do not write teaching prose yet.",
                 chunk_payload,
-                max_tokens=12000,
+                max_tokens=16384,
                 response_model=AdminAiLessonOutline,
             ))
             outline_parts.append(part)
@@ -1531,7 +1606,7 @@ async def generate_admin_curriculum(
             content_chunk = AdminAiLessonContentChunk.model_validate(await _ask_model(
                 section_writing_prompt,
                 section_payload,
-                max_tokens=12000,
+                max_tokens=16384,
                 response_model=AdminAiLessonContentChunk,
             ))
             minimum_section_chars = 900 + (450 * len(section.subtopics))
@@ -1541,7 +1616,7 @@ async def generate_admin_curriculum(
                 content_chunk = AdminAiLessonContentChunk.model_validate(await _ask_model(
                     section_writing_prompt + f"\n\nQUALITY CHECK: Your previous draft was too short ({len(content_chunk.content_markdown.strip())} characters). Expand this one section substantially. It must be at least {minimum_section_chars} characters, explain every subtopic in depth, and include examples and explanations where appropriate. Do not add filler or repeat sentences. Return the complete expanded section.",
                     section_payload,
-                    max_tokens=12000,
+                    max_tokens=16384,
                     response_model=AdminAiLessonContentChunk,
                 ))
             if len(content_chunk.content_markdown.strip()) < minimum_section_chars:
@@ -1555,13 +1630,13 @@ async def generate_admin_curriculum(
         materials = AdminAiLessonMaterials.model_validate(await _ask_model(
             lesson_prompt + "\n\nReturn only code_language, code_example, exercise, and practical_examples. Make every code sample match the exact language required by the user and curriculum. Follow any requested number of examples; do not cap the list. Include complete runnable code and expected output.",
             lesson_payload,
-            max_tokens=12000,
+            max_tokens=16384,
             response_model=AdminAiLessonMaterials,
         ))
         questions = AdminAiLessonQuestions.model_validate(await _ask_model(
             lesson_prompt + "\n\nReturn only practice_questions and warnings. Follow the exact question count and question types requested by the user. If no count is specified, create a substantial assessment with a balanced mix of multiple-choice, true/false, short-answer, and code tasks. Every question must include a correct answer, explanation, and useful hint. All code must use the requested programming language.",
             lesson_payload,
-            max_tokens=12000,
+            max_tokens=16384,
             response_model=AdminAiLessonQuestions,
         ))
         generated = {
@@ -1584,7 +1659,7 @@ async def generate_admin_curriculum(
         generated = await _ask_model(
             system_prompt,
             user_payload,
-            max_tokens=10000,
+            max_tokens=16384,
             response_model=AdminAiGeneratedContent,
         )
     try:

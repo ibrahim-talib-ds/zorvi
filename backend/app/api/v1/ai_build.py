@@ -7,12 +7,16 @@ runs migrations, changes payment settings, or deploys applications.
 import asyncio
 import json
 import logging
+import os
 import re
 import uuid
+from contextvars import ContextVar
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone, timedelta
 from typing import Annotated
 from urllib.parse import urlparse
+
+from dotenv import dotenv_values
 
 import httpx
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
@@ -51,11 +55,16 @@ AI_BUILD_STEP_RETRY_DELAYS_SECONDS = (1.0, 2.0)
 AI_BUILD_STEP_MAX_RETRY_AFTER_SECONDS = 15.0
 ACTIVE_TASK_LOCKS: dict[str, asyncio.Lock] = {}
 ACTIVE_TASK_LOCKS_GUARD = asyncio.Lock()
+ACTIVE_AI_PROVIDER: ContextVar[dict | None] = ContextVar("active_ai_provider", default=None)
+AI_PROVIDER_COOLDOWNS: dict[str, datetime] = {}
 ALLOWED_TASK_STATES = {"queued", "dispatching", "running", "waiting", "paused", "completed", "failed", "cancelled"}
 
 
 def _provider_config() -> tuple[str, str, str, bool]:
     """Return base URL, key, model, and whether a bearer header is required."""
+    active = ACTIVE_AI_PROVIDER.get()
+    if active:
+        return active["base_url"], active["api_key"], active["model"], True
     settings = get_settings()
     provider = (settings.AI_PROVIDER or "gemini").strip().lower()
     api_key = (settings.AI_API_KEY or "").strip()
@@ -93,13 +102,25 @@ def _provider_config() -> tuple[str, str, str, bool]:
     if not base_url or not model:
         raise HTTPException(status_code=503, detail="AI provider base URL and model are required.")
     normalized_base_url = base_url.rstrip("/")
+    hostname = (urlparse(normalized_base_url).hostname or "").lower()
+    if getattr(settings, "AI_FREE_MODELS_ONLY", False) and not _is_verified_free_endpoint(normalized_base_url, model):
+        raise HTTPException(status_code=503, detail="Strict free-only mode rejected this provider/model because it is not on ZORVI's verified free-model allowlist.")
     # Keep OpenRouter strictly on explicitly free model IDs. This prevents an
     # accidental model-name edit from routing ZORVI requests to paid models.
     if urlparse(normalized_base_url).hostname == "openrouter.ai":
-        if not model.endswith(":free"):
+        if model != "openrouter/free" and not model.endswith(":free"):
             raise HTTPException(status_code=503, detail="OpenRouter is restricted to explicitly free models. Set AI_MODEL to a model ending in :free.")
         model = _effective_openrouter_model(normalized_base_url, model)
+    if urlparse(normalized_base_url).hostname == "api.z.ai":
+        if model not in ZAI_FREE_MODELS:
+            raise HTTPException(
+                status_code=503,
+                detail="Z.AI is restricted to free Flash models only. Set AI_MODEL to glm-4.7-flash or glm-4.5-flash.",
+            )
     return normalized_base_url, api_key, model, bearer
+
+
+ZAI_FREE_MODELS = {"glm-4.7-flash", "glm-4.5-flash"}
 
 
 OPENROUTER_FREE_BUILD_FALLBACKS = (
@@ -121,9 +142,99 @@ def _effective_openrouter_model(base_url: str, configured_model: str) -> str:
     return configured_model
 
 
+
+def _is_verified_free_endpoint(base_url: str, model: str) -> bool:
+    """Fail closed: only explicitly free model IDs may be called in strict mode."""
+    host = (urlparse((base_url or "").rstrip("/")).hostname or "").lower()
+    if host == "api.z.ai":
+        return model in ZAI_FREE_MODELS
+    if host == "generativelanguage.googleapis.com":
+        return model in {"gemini-3.8-flash", "gemini-2.5-flash-lite", "gemma-4-31b-it", "gemma-4-26b-it"}
+    if host == "openrouter.ai":
+        return model == "openrouter/free" or model.endswith(":free")
+    return False
+
+
+def _read_secret_from_env_files(name: str, settings) -> str:
+    value = os.environ.get(name, "").strip()
+    if value:
+        return value
+    env_files = getattr(settings, "model_config", {}).get("env_file") or ()
+    if isinstance(env_files, (str, bytes)):
+        env_files = (env_files,)
+    for env_path in env_files:
+        try:
+            value = str(dotenv_values(env_path).get(name) or "").strip()
+            if value:
+                return value
+        except (OSError, TypeError):
+            continue
+    return ""
+
+
+def _free_provider_pool() -> list[dict]:
+    """Build an extensible pool from explicitly allowlisted, zero-price model routes."""
+    settings = get_settings()
+    candidates: list[dict] = []
+    configured_provider = (settings.AI_PROVIDER or "").strip().lower()
+    primary_url = (settings.AI_BASE_URL or "").rstrip("/")
+    primary_model = settings.AI_MODEL or ""
+    if configured_provider == "gemini":
+        primary_url = primary_url or "https://generativelanguage.googleapis.com/v1beta/openai"
+        primary_model = primary_model or "gemini-3.8-flash"
+    primary_key = (settings.AI_API_KEY or "").strip()
+    if primary_key and _is_verified_free_endpoint(primary_url, primary_model):
+        primary_host = (urlparse(primary_url).hostname or "").lower()
+        provider_id = "zai" if primary_host == "api.z.ai" else "openrouter-free" if primary_host == "openrouter.ai" else "google-gemini"
+        candidates.append({"id": provider_id, "kind": "openai-compatible", "base_url": primary_url, "model": primary_model, "api_key": primary_key, "max_output_tokens": 16384})
+        if primary_host == "api.z.ai":
+            alternate = "glm-4.5-flash" if primary_model == "glm-4.7-flash" else "glm-4.7-flash"
+            candidates.append({"id": "zai-alternate-flash", "kind": "openai-compatible", "base_url": primary_url, "model": alternate, "api_key": primary_key, "max_output_tokens": 16384})
+
+    # Providers are included only when their API credentials exist.
+    entries = [
+        {"id": "google-gemini", "kind": "openai-compatible", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "gemini-3.8-flash", "key_env": "GEMINI_API_KEY", "free_models": ["gemini-3.8-flash"], "max_output_tokens": 16384},
+        {"id": "openrouter-free", "kind": "openai-compatible", "base_url": "https://openrouter.ai/api/v1", "model": "openrouter/free", "key_env": "OPENROUTER_API_KEY", "free_models": ["openrouter/free"], "max_output_tokens": 8192},
+    ]
+    raw_pool = getattr(settings, "AI_FREE_PROVIDER_POOL", "") or ""
+    if raw_pool.strip():
+        try:
+            configured = json.loads(raw_pool)
+            if isinstance(configured, list):
+                entries.extend(configured)
+        except (TypeError, ValueError):
+            logger.error("AI_FREE_PROVIDER_POOL is invalid JSON; ignoring custom entries")
+
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        model = str(entry.get("model") or "").strip()
+        base_url = str(entry.get("base_url") or "").rstrip("/")
+        free_models = entry.get("free_models")
+        if not model or not base_url or not isinstance(free_models, list) or model not in free_models:
+            continue
+        if not _is_verified_free_endpoint(base_url, model):
+            continue
+        key_env = str(entry.get("key_env") or "").strip()
+        api_key = _read_secret_from_env_files(key_env, settings) if key_env else ""
+        if not api_key:
+            continue
+        candidate = {
+            "id": str(entry.get("id") or entry.get("provider") or "custom-free-provider"),
+            "kind": str(entry.get("kind") or "openai-compatible"),
+            "base_url": base_url,
+            "model": model,
+            "api_key": api_key,
+            "max_output_tokens": max(1, min(int(entry.get("max_output_tokens", 16384)), 16384)),
+        }
+        if not any(item["id"] == candidate["id"] for item in candidates):
+            candidates.append(candidate)
+    return candidates
+
+
 def _openrouter_fallback_models(base_url: str, primary_model: str) -> list[str]:
     """Return a bounded, explicitly-free failover chain for OpenRouter."""
-    if urlparse((base_url or "").rstrip("/")).hostname != "openrouter.ai":
+    if urlparse((base_url or "").rstrip("/")).hostname != "openrouter.ai" or primary_model == "openrouter/free":
         return []
     return [
         model for model in OPENROUTER_FREE_BUILD_FALLBACKS
@@ -388,7 +499,7 @@ def _parse_json_content(content: str) -> dict:
     raise HTTPException(status_code=502, detail="The AI provider returned malformed project data. Try again.")
 
 
-async def _ask_model(
+async def _ask_model_single_provider(
     system_prompt: str,
     user_payload: dict,
     max_tokens: int = 9000,
@@ -397,7 +508,8 @@ async def _ask_model(
 ) -> dict:
     base_url, api_key, model, use_bearer = _provider_config()
     settings = get_settings()
-    provider = (settings.AI_PROVIDER or "gemini").strip().lower()
+    active_provider = ACTIVE_AI_PROVIDER.get()
+    provider = (active_provider.get("kind") if active_provider else (settings.AI_PROVIDER or "gemini")).strip().lower()
     if model_override:
         if (
             urlparse(base_url).hostname != "openrouter.ai"
@@ -467,14 +579,20 @@ async def _ask_model(
                 "type": "function",
                 "function": {"name": tool_name},
             }
-    if is_nvidia_nemotron:
+    if hostname == "api.z.ai":
+        # Z.AI's OpenAI-compatible Chat Completions endpoint uses max_tokens.
+        # GLM-4.7-Flash supports far more; ZORVI deliberately caps each call
+        # at 16,384 output tokens to bound latency and free-tier consumption.
+        request_body["max_tokens"] = max_tokens
+        request_body["thinking"] = {"type": "disabled"}
+    elif is_nvidia_nemotron:
         request_body["max_tokens"] = max_tokens
         request_body["temperature"] = 0.1
         request_body["chat_template_kwargs"] = {
             "enable_thinking": False,
             "force_nonempty_content": True,
         }
-    elif provider in {"gemini", "ollama"} or hostname == "openrouter.ai":
+    elif provider in {"gemini", "ollama"} or hostname in {"openrouter.ai", "generativelanguage.googleapis.com"}:
         request_body["max_tokens"] = max_tokens
     else:
         request_body["max_completion_tokens"] = max_tokens
@@ -685,6 +803,87 @@ async def _ask_model(
                 detail="The AI provider stopped before finishing the project files because the output limit was reached.",
             ) from parse_exc
         raise
+
+
+
+async def _load_free_provider_pool() -> list[dict]:
+    """Load configured admin-managed OpenRouter models plus server env fallbacks."""
+    pool = _free_provider_pool()
+    try:
+        from app.api.v1.admin.ai_providers import _decrypt, _read_config
+        async with AsyncSessionLocal() as db:
+            config = await _read_config(db)
+        encrypted = config.get("api_key_encrypted") or ""
+        if encrypted:
+            api_key = _decrypt(encrypted)
+            priority = config.get("priority") or config.get("enabled_models") or []
+            enabled = set(config.get("enabled_models") or [])
+            model_limits = config.get("model_limits") or {}
+            for model in priority:
+                if model not in enabled or not str(model).endswith(":free"):
+                    continue
+                candidate_id = "openrouter:" + model
+                if any(item.get("id") == candidate_id for item in pool):
+                    continue
+                pool.append({"id": candidate_id, "kind": "openai-compatible", "base_url": "https://openrouter.ai/api/v1", "model": model, "api_key": api_key, "max_output_tokens": max(1024, min(16384, int(model_limits.get(model, 16384))))})
+    except Exception as exc:
+        logger.exception("Could not load admin-managed AI provider pool: %s", type(exc).__name__)
+    return pool
+
+
+async def _ask_model(
+    system_prompt: str,
+    user_payload: dict,
+    max_tokens: int = 9000,
+    response_model=None,
+    model_override: str | None = None,
+) -> dict:
+    """Route one logical generation call across free providers without losing job state."""
+    if model_override:
+        # Recovery overrides are accepted only by _ask_model_single_provider's explicit free-model allowlist.
+        return await _ask_model_single_provider(system_prompt, user_payload, max_tokens, response_model, model_override)
+
+    # Free-only routing is unconditional: even a misconfigured environment flag
+    # cannot send a request to a paid/default provider.
+    pool = await _load_free_provider_pool()
+    if not pool:
+        raise HTTPException(status_code=503, detail="No verified free AI provider is configured. Open Admin → AI Provider Pool and add your OpenRouter API key; paid models are disabled.")
+
+    failures: list[str] = []
+    last_error: HTTPException | None = None
+    now = datetime.now(timezone.utc)
+    ordered = sorted(pool, key=lambda item: AI_PROVIDER_COOLDOWNS.get(item["id"], now) > now)
+    for candidate in ordered:
+        cooldown_until = AI_PROVIDER_COOLDOWNS.get(candidate["id"])
+        if cooldown_until and cooldown_until > now:
+            failures.append(candidate["id"] + " (cooldown)")
+            continue
+        token = ACTIVE_AI_PROVIDER.set(candidate)
+        try:
+            capped_tokens = min(max_tokens, int(candidate.get("max_output_tokens", 16384)))
+            result = await _ask_model_single_provider(system_prompt, user_payload, capped_tokens, response_model, None)
+            if failures:
+                logger.info("AI provider pool failover succeeded using %s", candidate["id"])
+            AI_PROVIDER_COOLDOWNS.pop(candidate["id"], None)
+            return result
+        except HTTPException as exc:
+            last_error = exc
+            detail = str(exc.detail).lower()
+            if exc.status_code in {400, 401, 403} or "rejected its api key" in detail or "invalid model" in detail:
+                raise
+            if exc.status_code not in {429, 502, 503, 504}:
+                raise
+            cooldown_seconds = 60 if exc.status_code == 429 else 20
+            AI_PROVIDER_COOLDOWNS[candidate["id"]] = datetime.now(timezone.utc) + timedelta(seconds=cooldown_seconds)
+            failures.append(candidate["id"] + f" (HTTP {exc.status_code})")
+            logger.warning("Free AI provider %s unavailable (HTTP %s); trying next verified free provider", candidate["id"], exc.status_code)
+        finally:
+            ACTIVE_AI_PROVIDER.reset(token)
+
+    if last_error is not None:
+        logger.warning("All configured free AI providers unavailable: %s", ", ".join(failures))
+        raise HTTPException(status_code=last_error.status_code, detail="All configured verified free AI providers are currently unavailable or rate-limited. No paid model was used. Your course job and completed lessons remain saved; retry when a free provider is available.") from last_error
+    raise HTTPException(status_code=503, detail="All configured free AI providers are in cooldown. No paid model was used. Your saved job can be resumed later.")
 
 
 def _provider_retry_delay(response: httpx.Response, attempt: int) -> float | None:

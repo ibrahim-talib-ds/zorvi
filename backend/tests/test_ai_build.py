@@ -390,7 +390,7 @@ async def test_openrouter_retries_empty_content_without_json_mode(monkeypatch):
             return self.responses.pop(0)
 
     monkeypatch.setattr(ai_build.httpx, "AsyncClient", FakeAsyncClient)
-    result = await ai_build._ask_model("Return JSON", {"prompt": "test"}, max_tokens=42)
+    result = await ai_build._ask_model_single_provider("Return JSON", {"prompt": "test"}, max_tokens=42)
 
     assert result == {"ok": True}
     assert len(FakeAsyncClient.requests) == 2
@@ -511,7 +511,7 @@ async def test_nvidia_nemotron_uses_native_token_parameter_and_coding_settings(m
             return FakeResponse()
 
     monkeypatch.setattr(ai_build.httpx, "AsyncClient", FakeAsyncClient)
-    result = await ai_build._ask_model("Return JSON", {"task": "generate code"}, max_tokens=6400)
+    result = await ai_build._ask_model_single_provider("Return JSON", {"task": "generate code"}, max_tokens=6400)
 
     body = FakeAsyncClient.request_body
     assert result == {"summary": "ok", "files": []}
@@ -534,6 +534,18 @@ async def test_openrouter_quota_429_without_retry_after_is_not_retried(monkeypat
         AI_REQUEST_TIMEOUT_SECONDS=10,
     )
     monkeypatch.setattr(ai_build, "get_settings", lambda: settings)
+
+    async def one_free_provider():
+        return [{
+            "id": "openrouter:baidu/ernie-5.5-flash-preview:free",
+            "kind": "openai-compatible",
+            "base_url": "https://openrouter.ai/api/v1",
+            "model": "baidu/ernie-5.5-flash-preview:free",
+            "api_key": "test-key",
+            "max_output_tokens": 16384,
+        }]
+
+    monkeypatch.setattr(ai_build, "_load_free_provider_pool", one_free_provider)
 
     class FakeResponse:
         status_code = 429
@@ -634,6 +646,7 @@ def test_normalize_build_step_supports_common_file_shapes():
 
 @pytest.mark.asyncio(loop_scope="session")
 async def test_generate_step_patch_repairs_invalid_file_response(monkeypatch):
+    monkeypatch.setattr(ai_build, "_provider_config", lambda: ("https://api.z.ai/api/paas/v4", "test-key", "glm-4.7-flash", True))
     invalid_response = {"summary": "Started the page.", "files": []}
     valid_response = {
         "summary": "Creates the initial application page.",
@@ -678,6 +691,7 @@ async def test_generate_step_patch_repairs_invalid_file_response(monkeypatch):
 
 @pytest.mark.asyncio(loop_scope="session")
 async def test_generate_step_patch_recovers_malformed_provider_json(monkeypatch):
+    monkeypatch.setattr(ai_build, "_provider_config", lambda: ("https://api.z.ai/api/paas/v4", "test-key", "glm-4.7-flash", True))
     calls = []
     valid_response = {
         "summary": "Creates the initial application page.",
@@ -707,6 +721,7 @@ async def test_generate_step_patch_recovers_malformed_provider_json(monkeypatch)
 
 @pytest.mark.asyncio(loop_scope="session")
 async def test_generate_step_patch_retries_truncated_output_with_smaller_batch(monkeypatch):
+    monkeypatch.setattr(ai_build, "_provider_config", lambda: ("https://api.z.ai/api/paas/v4", "test-key", "glm-4.7-flash", True))
     calls = []
     valid_response = {
         "summary": "Builds the responsive application shell.",
@@ -795,6 +810,7 @@ async def test_generate_step_patch_progressively_repairs_invalid_schema(monkeypa
 
 @pytest.mark.asyncio(loop_scope="session")
 async def test_generate_step_patch_enforces_maximum_four_files_per_batch(monkeypatch):
+    monkeypatch.setattr(ai_build, "_provider_config", lambda: ("https://api.z.ai/api/paas/v4", "test-key", "glm-4.7-flash", True))
     oversized = {
         "summary": "Creates the shell.",
         "files": [
@@ -827,6 +843,7 @@ async def test_generate_step_patch_enforces_maximum_four_files_per_batch(monkeyp
 
 @pytest.mark.asyncio(loop_scope="session")
 async def test_generate_step_patch_repairs_duplicate_file_paths(monkeypatch):
+    monkeypatch.setattr(ai_build, "_provider_config", lambda: ("https://api.z.ai/api/paas/v4", "test-key", "glm-4.7-flash", True))
     duplicate_response = {
         "summary": "Creates the shell.",
         "files": [
@@ -854,3 +871,130 @@ async def test_generate_step_patch_repairs_duplicate_file_paths(monkeypatch):
     assert [file.path for file in patch.files] == ["src/App.tsx"]
     assert len(calls) == 2
     assert "Duplicate file path" in calls[1][1]["validation_errors"][0]["msg"]
+
+
+def test_zai_provider_allows_only_free_flash_models(monkeypatch):
+    settings = SimpleNamespace(
+        AI_PROVIDER="openai-compatible",
+        AI_API_KEY="test-key",
+        AI_BASE_URL="https://api.z.ai/api/paas/v4",
+        AI_MODEL="glm-4.7-flash",
+        AI_REQUEST_TIMEOUT_SECONDS=10,
+    )
+    monkeypatch.setattr(ai_build, "get_settings", lambda: settings)
+    base_url, api_key, model, bearer = ai_build._provider_config()
+    assert base_url == "https://api.z.ai/api/paas/v4"
+    assert api_key == "test-key"
+    assert model == "glm-4.7-flash"
+    assert bearer is True
+
+    settings.AI_MODEL = "glm-5.3"
+    with pytest.raises(HTTPException) as error:
+        ai_build._provider_config()
+    assert error.value.status_code == 503
+    assert "free Flash models only" in error.value.detail
+
+
+@pytest.mark.asyncio(loop_scope="session")
+async def test_zai_uses_max_tokens_and_disables_thinking(monkeypatch):
+    settings = SimpleNamespace(
+        AI_PROVIDER="openai-compatible",
+        AI_API_KEY="test-key",
+        AI_BASE_URL="https://api.z.ai/api/paas/v4",
+        AI_MODEL="glm-4.7-flash",
+        AI_REQUEST_TIMEOUT_SECONDS=10,
+    )
+    monkeypatch.setattr(ai_build, "get_settings", lambda: settings)
+
+    class FakeResponse:
+        status_code = 200
+        headers = {}
+
+        def json(self):
+            return {"choices": [{"message": {"content": '{"ok":true}'}, "finish_reason": "stop"}]}
+
+    class FakeAsyncClient:
+        request_body = None
+        request_url = None
+
+        def __init__(self, timeout):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, exc_type, exc, traceback):
+            return False
+
+        async def post(self, url, headers, json):
+            type(self).request_body = json
+            type(self).request_url = url
+            return FakeResponse()
+
+    monkeypatch.setattr(ai_build.httpx, "AsyncClient", FakeAsyncClient)
+    result = await ai_build._ask_model("Return JSON", {"task": "test"}, max_tokens=16384)
+    body = FakeAsyncClient.request_body
+    assert result == {"ok": True}
+    assert FakeAsyncClient.request_url == "https://api.z.ai/api/paas/v4/chat/completions"
+    assert body["model"] == "glm-4.7-flash"
+    assert body["max_tokens"] == 16384
+    assert "max_completion_tokens" not in body
+    assert body["thinking"] == {"type": "disabled"}
+
+
+def test_free_only_mode_accepts_explicit_openrouter_free_model(monkeypatch):
+    settings = SimpleNamespace(
+        AI_PROVIDER="openai-compatible",
+        AI_API_KEY="test-key",
+        AI_BASE_URL="https://openrouter.ai/api/v1",
+        AI_MODEL="openrouter/free",
+        AI_FREE_MODELS_ONLY=True,
+        AI_REQUEST_TIMEOUT_SECONDS=10,
+    )
+    monkeypatch.setattr(ai_build, "get_settings", lambda: settings)
+    base_url, api_key, model, bearer = ai_build._provider_config()
+    assert base_url == "https://openrouter.ai/api/v1"
+    assert model == "openrouter/free"
+    assert bearer is True
+
+    settings.AI_MODEL = "vendor/paid-model"
+    with pytest.raises(HTTPException) as error:
+        ai_build._provider_config()
+    assert error.value.status_code == 503
+    assert "strict free-only mode" in error.value.detail.lower()
+
+
+@pytest.mark.asyncio(loop_scope="session")
+async def test_free_provider_pool_fails_over_and_caps_output_tokens(monkeypatch):
+    from types import SimpleNamespace
+    from app.api.v1 import ai_build
+
+    settings = SimpleNamespace(AI_FREE_MODELS_ONLY=True)
+    monkeypatch.setattr(ai_build, "get_settings", lambda: settings)
+    monkeypatch.setattr(ai_build, "_free_provider_pool", lambda: [
+        {"id": "provider-a", "kind": "openai-compatible", "base_url": "https://one.example/v1", "model": "free-a", "api_key": "key-a", "max_output_tokens": 8192},
+        {"id": "provider-b", "kind": "openai-compatible", "base_url": "https://two.example/v1", "model": "free-b", "api_key": "key-b", "max_output_tokens": 16384},
+    ])
+    calls = []
+
+    async def fake_single(system_prompt, user_payload, max_tokens, response_model, model_override):
+        active = ai_build.ACTIVE_AI_PROVIDER.get()
+        calls.append((active["id"], max_tokens))
+        if active["id"] == "provider-a":
+            raise HTTPException(status_code=429, detail="quota exhausted")
+        return {"ok": True}
+
+    monkeypatch.setattr(ai_build, "_ask_model_single_provider", fake_single)
+    ai_build.AI_PROVIDER_COOLDOWNS.clear()
+    result = await ai_build._ask_model("system", {"x": 1}, max_tokens=16384)
+    assert result == {"ok": True}
+    assert calls == [("provider-a", 8192), ("provider-b", 16384)]
+    assert ai_build.ACTIVE_AI_PROVIDER.get() is None
+
+
+def test_custom_free_provider_requires_exact_model_allowlist():
+    from app.api.v1.ai_build import _is_verified_free_endpoint
+    assert _is_verified_free_endpoint("https://api.z.ai/api/paas/v4", "glm-4.7-flash")
+    assert not _is_verified_free_endpoint("https://api.z.ai/api/paas/v4", "glm-5.3")
+    assert _is_verified_free_endpoint("https://openrouter.ai/api/v1", "openrouter/free")
+    assert not _is_verified_free_endpoint("https://openrouter.ai/api/v1", "vendor/paid-model")

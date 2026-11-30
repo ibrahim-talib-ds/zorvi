@@ -4,7 +4,7 @@
 // Nothing is listed that does not exist. See the route audit in the v16 report.
 
 import {
-  Activity, Award, Bell, BookOpen, ClipboardList, Code2, GraduationCap,
+  Activity, Award, Bell, BookOpen, Bot, ClipboardList, Code2, GraduationCap,
   Heart, Home, LayoutDashboard, LayoutGrid, MessageSquare,
   Package, Settings, ShoppingBag, Sparkles, Store, Tags,
   Terminal, UserRound, UserCheck,
@@ -130,6 +130,7 @@ export const ADMIN_NAV: NavigationGroup[] = [
     label: "System",
     items: [
       { label: "Settings", href: "/admin/settings", icon: Settings, group: "system", roles: ["admin"], requiresAuth: true },
+      { label: "AI Provider Pool", href: "/admin/ai-providers", icon: Bot, group: "system", roles: ["admin"], requiresAuth: true },
     ],
   },
 ];

@@ -28,6 +28,7 @@ from app.api.v1.admin import (
     marketplace as admin_marketplace,
     orders as admin_orders,
     settings as admin_settings,
+    ai_providers as admin_ai_providers,
     notifications as admin_notifications,
     users as admin_users,
     messages as admin_messages,
@@ -106,6 +107,7 @@ app.include_router(admin_course_ai.router, prefix="/api/v1", tags=["admin:course
 app.include_router(admin_marketplace.router, prefix="/api/v1", tags=["admin:marketplace"])
 app.include_router(admin_orders.router, prefix="/api/v1", tags=["admin:orders"])
 app.include_router(admin_settings.router, prefix="/api/v1", tags=["admin:settings"])
+app.include_router(admin_ai_providers.router, prefix="/api/v1", tags=["admin:ai-providers"])
 app.include_router(admin_notifications.router, prefix="/api/v1", tags=["admin:notifications"])
 app.include_router(admin_users.router, prefix="/api/v1", tags=["admin:users"])
 app.include_router(admin_messages.router, prefix="/api/v1", tags=["admin:messages"])

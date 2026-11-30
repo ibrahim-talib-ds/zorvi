@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     AI_API_KEY: str | None = None
     AI_MODEL: str | None = None
     AI_BASE_URL: str | None = None
+    AI_FREE_MODELS_ONLY: bool = False
+    # JSON array of additional explicitly verified free API routes. Secrets stay in env vars.
+    AI_FREE_PROVIDER_POOL: str = ""
     AI_REQUEST_TIMEOUT_SECONDS: int = 120
 
     @property

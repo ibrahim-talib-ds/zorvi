@@ -56,7 +56,7 @@ async def test_lesson_generation_uses_separate_output_budgets_and_preserves_full
     result = await course_ai.generate_admin_curriculum(payload, _user=None)
 
     assert len(calls) == 15  # three source-segment outlines + ten sections + materials + questions
-    assert all(call[2] == 12000 for call in calls)
+    assert all(call[2] == 16384 for call in calls)
     assert all("JavaScript" in call[0] for call in calls)
     outline_calls = [call for call in calls if call[3] is course_ai.AdminAiLessonOutline]
     assert len(outline_calls) == 3
@@ -322,6 +322,62 @@ async def test_lesson_generator_uses_two_model_requests_without_retries(monkeypa
     assert calls == [course_ai.AdminAiLessonContentChunk, course_ai.CourseAILessonBundle]
     assert len(result.practice_questions) == 10
     assert len(result.practical_examples) == 5
+
+
+def test_course_blueprint_normalizes_glm_field_aliases():
+    raw = {
+        "course_title": "Git and GitHub Collaboration",
+        "course_short_description": "Learn version control and collaborative development with Git and GitHub.",
+        "course_long_description": "A complete practical curriculum for managing source history, branches, remotes, and team collaboration workflows. " * 2,
+        "learning_outcomes": [f"Outcome {index}" for index in range(5)],
+        "modules": [
+            {
+                "module_title": f"Module {module_index}",
+                "module_description": "A detailed module purpose that explains the skills students will develop.",
+                "lessons": [
+                    {
+                        "lesson_title": f"Lesson {module_index}-{lesson_index}",
+                        "lesson_description": "A detailed lesson purpose describing the practical skills students will learn.",
+                        "objectives": ["Explain the concept", "Apply the workflow", "Verify the result"],
+                        "topics": ["Git workflow", "version control"],
+                        "coverage": "source" if lesson_index % 2 else "mixed",
+                    }
+                    for lesson_index in range(4)
+                ],
+            }
+            for module_index in range(4)
+        ],
+    }
+
+    normalized = course_ai._normalize_course_blueprint(raw)
+    blueprint = course_ai.CourseBlueprint.model_validate(normalized)
+
+    assert len(blueprint.modules) == 4
+    assert all(len(module.lessons) == 4 for module in blueprint.modules)
+    assert blueprint.modules[0].title == "Module 0"
+    assert blueprint.modules[0].lessons[0].title == "Lesson 0-0"
+    assert blueprint.modules[0].lessons[0].content_origin == "mixed"
+    assert blueprint.modules[0].lessons[1].content_origin == "source"
+
+
+@pytest.mark.asyncio
+async def test_course_blueprint_does_not_retry_provider_quota_errors(monkeypatch):
+    from fastapi import HTTPException
+
+    calls = 0
+
+    async def quota_error(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        raise HTTPException(status_code=429, detail="Provider quota exhausted")
+
+    monkeypatch.setattr(course_ai, "_ask_model", quota_error)
+
+    with pytest.raises(HTTPException) as exc_info:
+        await course_ai._make_course_blueprint("A short source document about Git version control.")
+
+    assert exc_info.value.status_code == 429
+    assert calls == 1
 
 
 def test_course_blueprint_rejects_incomplete_curriculum():
