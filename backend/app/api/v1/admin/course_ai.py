@@ -155,6 +155,7 @@ COURSE ARCHITECTURE (MANDATORY):
 - Create 4–6 coherent modules for the complete course. Choose based on actual scope and complexity; normally 5. Never put the entire book into one module.
 - Each module must contain 4–6 focused lessons (normally 5), sequenced from foundations to applied practice. Do not create one lesson per page or slide. Merge tiny fragments into meaningful lessons and split oversized topics.
 - Every module needs a professional title and student-facing description explaining its learning purpose.
+- Source documents do NOT need headings named “Module”, “Lesson”, “Chapter”, or numbered sections. Infer a sensible course architecture from the actual concepts, topic transitions, procedures, and learning progression. Convert unstructured prose, slide bullets, manuals, tutorials, and chapter text into modules and lessons. Never return an empty modules array merely because explicit headings are absent.
 - Every lesson needs a precise title, distinct learning-outcome description, realistic duration, and substantial teaching material.
 - Course title, short description, and long description must be polished, specific, and suitable for a professional learning platform.
 
@@ -285,7 +286,7 @@ def _merge_parsed_parts(parts: list[ParsedCourseImport]) -> ParsedCourseImport:
     return merged
 
 
-async def _parse_chunk(chunk: str, index: int, total: int, context: str = "", depth: int = 0) -> list[ParsedCourseImport]:
+async def _parse_chunk(chunk: str, index: int, total: int, context: str = "", depth: int = 0, recovery: bool = False) -> list[ParsedCourseImport]:
     """Parse one section, retry schema failures, then subdivide stubborn sections."""
     schema = json.dumps(ParsedCourseImport.model_json_schema(), ensure_ascii=False)
     repair_note = ""
@@ -299,7 +300,11 @@ async def _parse_chunk(chunk: str, index: int, total: int, context: str = "", de
             "section_number": index,
             "total_sections": total,
             "continuation_context": context,
-            "output_contract": "Return only one JSON object matching the supplied schema. This is one source segment of a complete course. If total_sections is 1, create 4–6 coherent modules. If total_sections is greater than 1, this segment should contribute only the coherent module(s) supported by its concepts; do not repeat the full course architecture in every segment. Across the final merged course there must be 4–6 modules, 4–6 lessons per module, exactly 5 practical examples and 10–15 questions per lesson. Preserve source order and continuity; do not wrap JSON in markdown fences.",
+            "output_contract": (
+                "RECOVERY PASS: The previous extraction found no usable module structure. You MUST infer modules and lessons from the subject matter, even when the source has no explicit headings or numbering. Do not return an empty modules array. Treat this as educational source material, not as a preformatted course outline. Group related concepts into coherent modules and create focused lessons from topic changes, procedures, and skills. Preserve all supported source topics and sequence. Return only schema-valid JSON."
+                if recovery else
+                "Return only one JSON object matching the supplied schema. This is one source segment of a complete course. Infer module and lesson headings from concepts and topic transitions; explicit Module/Lesson headings are NOT required. If total_sections is 1, create 4–6 coherent modules. If total_sections is greater than 1, this segment should contribute coherent module(s) supported by its concepts; do not repeat the full course architecture in every segment. Across the final merged course there must be 4–6 modules, 4–6 lessons per module, exactly 5 practical examples and 10–15 questions per lesson. Preserve source order and continuity; do not wrap JSON in markdown fences."
+            ),
         }
         try:
             raw = await _ask_model(prompt, payload, max_tokens=14000, response_model=ParsedCourseImport)
@@ -322,13 +327,13 @@ async def _parse_chunk(chunk: str, index: int, total: int, context: str = "", de
         left = "\n".join(paragraphs[:midpoint]).strip()
         right = "\n".join(paragraphs[midpoint:]).strip()
         if left and right:
-            left_parts = await _parse_chunk(left, index, total, context, depth + 1)
+            left_parts = await _parse_chunk(left, index, total, context, depth + 1, recovery)
             tail_context = context
             if left_parts and left_parts[-1].modules:
                 module = left_parts[-1].modules[-1]
                 lesson = module.lessons[-1] if module.lessons else None
                 tail_context = f"Continue from module: {module.title}; lesson: {lesson.title if lesson else 'not identified'}. Do not duplicate completed content."
-            right_parts = await _parse_chunk(right, index, total, tail_context, depth + 1)
+            right_parts = await _parse_chunk(right, index, total, tail_context, depth + 1, recovery)
             return left_parts + right_parts
     raise HTTPException(
         status_code=502,
@@ -350,7 +355,24 @@ async def _parse_source_text(source_text: str) -> ParsedCourseImport:
                 previous_context = f"Current module: {last_module.title}. Current lesson: {last_lesson.title if last_lesson else 'not identified'}. Continue this structure if the next section belongs to it."
     result = _merge_parsed_parts(parts)
     if not result.modules or not any(module.lessons for module in result.modules):
-        raise HTTPException(status_code=422, detail="No complete module with lessons was detected. Add clearer module and lesson headings.")
+        # A source document may be a textbook, manual, slide deck, or plain prose
+        # without an authored course outline. Retry with an explicit inference pass.
+        recovery_parts: list[ParsedCourseImport] = []
+        recovery_context = (
+            "RECOVERY INSTRUCTION: The source has no reliable explicit module/lesson headings. "
+            "Infer a complete teachable hierarchy from its concepts, topic transitions, "
+            "procedures, and skill progression. Do not require numbered headings."
+        )
+        for index, chunk in enumerate(chunks, start=1):
+            recovery_parts.extend(await _parse_chunk(
+                chunk, index, len(chunks), recovery_context, recovery=True
+            ))
+        result = _merge_parsed_parts(recovery_parts)
+    if not result.modules or not any(module.lessons for module in result.modules):
+        raise HTTPException(
+            status_code=422,
+            detail="The AI could not identify enough teachable structure in the extracted document, even after a second structure-inference pass. Try a clearer or text-based PDF, DOCX, or paste the document text. No course has been created.",
+        )
     return result
 
 
