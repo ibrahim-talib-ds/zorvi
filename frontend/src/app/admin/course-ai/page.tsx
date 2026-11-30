@@ -100,6 +100,8 @@ export default function AdminCourseAIImporterPage() {
       const data = await response.json();
       setParsed(data);
       setJson(JSON.stringify(data, null, 2));
+      const courseText = `${data.course_title} ${data.course_short_description} ${data.course_long_description}`.toLowerCase();
+      if (courseText.includes("git") && courseText.includes("github")) setTechnologies(["Git", "GitHub"]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "AI parsing failed.");
     } finally {
@@ -127,6 +129,8 @@ export default function AdminCourseAIImporterPage() {
       const data = await response.json();
       setParsed(data);
       setJson(JSON.stringify(data, null, 2));
+      const courseText = `${data.course_title} ${data.course_short_description} ${data.course_long_description}`.toLowerCase();
+      if (courseText.includes("git") && courseText.includes("github")) setTechnologies(["Git", "GitHub"]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Document parsing failed.");
     } finally {
@@ -195,9 +199,7 @@ export default function AdminCourseAIImporterPage() {
           <p className="text-xs font-bold uppercase tracking-widest text-violet-300">Admin workspace · AI curriculum builder</p>
           <h1 className="mt-1 text-3xl font-extrabold text-white">Create a course from a PDF</h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#9299AE]">
-            Upload a textbook, handbook or learning document. AI organizes it into a new course, course descriptions,
-            modules, lesson descriptions and properly structured Markdown lesson content. Review it, choose its technologies,
-            then create the complete course as a draft.
+            Upload a textbook, handbook or learning document. AI builds a brand-new course with 4–6 modules, 4–6 lessons per module, complete teaching content, 5 worked examples and 10–15 assessment questions per lesson. Review the curriculum and technology tags before creating the draft course.
           </p>
         </div>
       </header>
@@ -263,7 +265,7 @@ export default function AdminCourseAIImporterPage() {
 
         <div className="rounded-2xl border border-white/10 bg-[#111827] p-5 sm:p-6">
           <h2 className="font-bold text-white">3. Connect this course to student discovery</h2>
-          <p className="mt-1 text-sm text-[#9299AE]">Choose every technology students should find this course under. For example, a GitHub course can be tagged Git and GitHub; a Python course can be tagged Python and FastAPI.</p>
+          <p className="mt-1 text-sm text-[#9299AE]">Choose the exact technologies this course teaches. Git and GitHub courses are automatically tagged with both when detected; verify the selected tags before creating the course.</p>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {TECHNOLOGY_CATALOG.map((technology) => {
               const active = technologies.includes(technology);
