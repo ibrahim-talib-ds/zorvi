@@ -933,6 +933,7 @@ async def _ask_model(
     failures: list[str] = []
     failure_counts: dict[str, int] = {}
     failure_status_counts: dict[int, int] = {}
+    failure_routes: list[str] = []
     last_error: HTTPException | None = None
     skipped_keys: set[str] = set()
     now = datetime.now(timezone.utc)
@@ -1007,6 +1008,7 @@ async def _ask_model(
                 raise
             failure_counts[category] = failure_counts.get(category, 0) + 1
             failures.append(category)
+            failure_routes.append(f"{candidate_id}=HTTP {status_code} ({category})")
             logger.warning(
                 "Free AI route %s failed (HTTP %s, category=%s); continuing free-only failover",
                 candidate_id,
@@ -1026,6 +1028,9 @@ async def _ask_model(
                 f"HTTP {code}: {count}" for code, count in sorted(failure_status_counts.items())
             )
             summary += f"; status details: {status_summary}"
+        if failure_routes:
+            # Route IDs (never credentials) show whether SandBase was loaded.
+            summary += "; route details: " + ", ".join(failure_routes[:20])
         logger.warning(
             "Free AI pool exhausted after %s attempted route(s): %s",
             attempted,
