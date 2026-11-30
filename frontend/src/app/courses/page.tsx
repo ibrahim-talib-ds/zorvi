@@ -34,6 +34,8 @@ import {
 import { useAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { getCourseLevelLabel } from "@/lib/courses/course-level";
+import { useCoursesFilter } from "@/lib/context/CoursesFilterContext";
+import { normalizeTechnology } from "@/lib/courses/technology-catalog";
 
 // ============================================================================
 // CONFIG (apply script auto-detects these from your old page)
@@ -466,6 +468,7 @@ export default function AcademyPage() {
     (typeof authUser?.email === "string" && authUser.email ? String(authUser.email).split("@")[0] : "") ||
     "Guest";
   const email = typeof authUser?.email === "string" ? authUser.email : "Sign in to enroll";
+  const { activeTech, setActiveTech } = useCoursesFilter();
 
   const [state, setState] = useState<Sec>("loading");
   const [courses, setCourses] = useState<Course[]>([]);
@@ -518,12 +521,16 @@ export default function AcademyPage() {
     let list = courses.filter((c) => {
       const inLevel = level === "All Levels" || difficultyOf(c) === level;
       if (!inLevel) return false;
+      const courseTechnologies = Array.isArray(c.technologies) ? c.technologies.filter((v): v is string => typeof v === "string") : [];
+      const inTechnology = !activeTech || courseTechnologies.some((tech) => normalizeTechnology(tech) === normalizeTechnology(activeTech));
+      if (!inTechnology) return false;
       if (!q) return true;
       return (
         titleOf(c).toLowerCase().includes(q) ||
         descOf(c).toLowerCase().includes(q) ||
         instructorOf(c).toLowerCase().includes(q) ||
-        categoryOf(c).toLowerCase().includes(q)
+        categoryOf(c).toLowerCase().includes(q) ||
+        courseTechnologies.some((tech) => tech.toLowerCase().includes(q))
       );
     });
     const price = (c: Course) => priceOf(c).cents ?? Number.MAX_SAFE_INTEGER;
@@ -536,9 +543,9 @@ export default function AcademyPage() {
     else if (sort === "Price: High to Low") list.sort((a, b) => price(b) - price(a));
     else if (sort === "Top Rated") list.sort((a, b) => rate(b) - rate(a));
     return list;
-  }, [courses, appliedQuery, level, sort]);
+  }, [courses, appliedQuery, level, sort, activeTech]);
 
-  useEffect(() => setVisible(PAGE_SIZE), [appliedQuery, level, sort]);
+  useEffect(() => setVisible(PAGE_SIZE), [appliedQuery, level, sort, activeTech]);
   const shown = filtered.slice(0, visible);
 
   // popular rail: real metric only (students, else rating)
@@ -633,13 +640,14 @@ export default function AcademyPage() {
         {state === "ready" && filtered.length === 0 && (
           <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-12 text-center">
             <Search size={24} className="text-[#7A8199]" />
-            <p className="text-sm font-medium text-white">No courses match your search.</p>
-            <p className="text-xs text-[#7A8199]">Try a different keyword or browse all levels.</p>
+            <p className="text-sm font-medium text-white">{activeTech ? `No ${activeTech} courses yet` : "No courses match your search."}</p>
+            <p className="text-xs text-[#7A8199]">{activeTech ? "This technology will show courses here as soon as an admin publishes them." : "Try a different keyword or browse all levels."}</p>
             <button
               onClick={() => {
                 setQuery("");
                 setAppliedQuery("");
                 setLevel("All Levels");
+                setActiveTech(null);
               }}
               className="mt-1 rounded-lg bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-4 py-2 text-xs font-semibold text-white hover:brightness-110 transition"
             >

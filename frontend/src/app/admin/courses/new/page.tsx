@@ -10,6 +10,7 @@ import { useAuth, fetchWithAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { COURSE_LEVEL_OPTIONS } from "@/lib/courses/course-level";
 import AdminAiFillButton from "@/components/admin/AdminAiFillButton";
+import { TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
 
 interface CategoryOption { id: string; name: string }
 interface CourseOption { id: string; title: string }
@@ -430,8 +431,16 @@ export default function NewCoursePage() {
           </div>
 
           <div>
-            <label htmlFor="nc-tech" className="block text-sm font-medium text-[#B7BDD0] mb-2">
-              Technologies
+            <label htmlFor="nc-tech-select" className="block text-sm font-medium text-[#B7BDD0] mb-2">
+              Course technology
+            </label>
+            <select id="nc-tech-select" value="" onChange={(e) => { const selected = e.target.value; if (selected && !technologies.some((item) => item.toLowerCase() === selected.toLowerCase())) setTechnologies((current) => [...current, selected]); }} className={inputCls}>
+              <option value="">Select the main technology for this course</option>
+              {TECHNOLOGY_CATALOG.map((technology) => <option key={technology} value={technology}>{technology}</option>)}
+            </select>
+            <p className="mt-1 text-xs text-[#7A8199]">This connects the course to the matching technology in the student navigation. You can add more technologies below.</p>
+            <label htmlFor="nc-tech" className="mt-4 mb-2 block text-sm font-medium text-[#B7BDD0]">
+              Additional technologies
             </label>
             <div className="flex gap-2">
               <input

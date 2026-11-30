@@ -1,187 +1,67 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, X } from "lucide-react";
-import { API_BASE } from "@/lib/api/client";
+import { X } from "lucide-react";
 import { cn } from "@/lib/design-system/cn";
 import { useCoursesFilter } from "@/lib/context/CoursesFilterContext";
+import { TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
+import { API_BASE } from "@/lib/api/client";
 
-interface TechItem {
-  name: string;
-  count: number;
-}
-
-const TECH_CONFIG: Record<string, { slug: string; color: string; fallbackIcon?: string }> = {
-  "python": { slug: "python", color: "3776AB" },
-  "javascript": { slug: "javascript", color: "F7DF1E" },
-  "typescript": { slug: "typescript", color: "3178C6" },
-  "java": { slug: "openjdk", color: "F89820" },
-  "php": { slug: "php", color: "777BB4" },
-  "c": { slug: "c", color: "A8B9CC" },
-  "c++": { slug: "cplusplus", color: "00599C" },
-  "c#": { slug: "dotnet", color: "239120" },
-  "go": { slug: "go", color: "00ADD8" },
-  "rust": { slug: "rust", color: "CE412B" },
-  "kotlin": { slug: "kotlin", color: "7F52FF" },
-  "swift": { slug: "swift", color: "F05138" },
-  "ruby": { slug: "ruby", color: "CC342D" },
-  "dart": { slug: "dart", color: "0175C2" },
-  "html": { slug: "html5", color: "E34F26" },
-  "html5": { slug: "html5", color: "E34F26" },
-  "css": { slug: "css3", color: "1572B6" },
-  "css3": { slug: "css3", color: "1572B6" },
-  "react": { slug: "react", color: "61DAFB" },
-  "react native": { slug: "react", color: "61DAFB" },
-  "vue": { slug: "vuedotjs", color: "4FC08D" },
-  "angular": { slug: "angular", color: "DD0031" },
-  "next.js": { slug: "nextdotjs", color: "000000" },
-  "nextjs": { slug: "nextdotjs", color: "000000" },
-  "tailwind": { slug: "tailwindcss", color: "06B6D4" },
-  "tailwind css": { slug: "tailwindcss", color: "06B6D4" },
-  "bootstrap": { slug: "bootstrap", color: "7952B3" },
-  "jquery": { slug: "jquery", color: "0769AD" },
-  "sass": { slug: "sass", color: "CC6699" },
-  "flutter": { slug: "flutter", color: "02569B" },
-  "fastapi": { slug: "fastapi", color: "009688" },
-  "django": { slug: "django", color: "092E20" },
-  "flask": { slug: "flask", color: "000000" },
-  "node.js": { slug: "nodedotjs", color: "339933" },
-  "nodejs": { slug: "nodedotjs", color: "339933" },
-  "express": { slug: "express", color: "000000" },
-  "nest.js": { slug: "nestjs", color: "E0234E" },
-  "laravel": { slug: "laravel", color: "FF2D20" },
-  "spring": { slug: "spring", color: "6DB33F" },
-  "graphql": { slug: "graphql", color: "E10098" },
-  "postgresql": { slug: "postgresql", color: "4169E1" },
-  "postgres": { slug: "postgresql", color: "4169E1" },
-  "mysql": { slug: "mysql", color: "4479A1" },
-  "sqlite": { slug: "sqlite", color: "003B57" },
-  "mongodb": { slug: "mongodb", color: "47A248" },
-  "redis": { slug: "redis", color: "DC382D" },
-  "numpy": { slug: "numpy", color: "013243" },
-  "pandas": { slug: "pandas", color: "150458" },
-  "scikit-learn": { slug: "scikitlearn", color: "F7931E" },
-  "tensorflow": { slug: "tensorflow", color: "FF6F00" },
-  "pytorch": { slug: "pytorch", color: "EE4C2C" },
-  "keras": { slug: "keras", color: "D00000" },
-  "jupyter": { slug: "jupyter", color: "F37626" },
-  "docker": { slug: "docker", color: "2496ED" },
-  "kubernetes": { slug: "kubernetes", color: "326CE5" },
-  "aws": { slug: "amazonaws", color: "232F3E" },
-  "azure": { slug: "microsoftazure", color: "0078D4" },
-  "gcp": { slug: "googlecloud", color: "4285F4" },
-  "git": { slug: "git", color: "F05032" },
-  "github": { slug: "github", color: "181717" },
-  "git & github": { slug: "github", color: "181717" },
-  "linux": { slug: "linux", color: "FCC624" },
-  "nginx": { slug: "nginx", color: "009639" },
-  "excel": { slug: "microsoftexcel", color: "217346" },
-  "figma": { slug: "figma", color: "F24E1E" },
-  "postman": { slug: "postman", color: "FF6C37" },
-  "swagger": { slug: "swagger", color: "85EA2D" },
+interface TechCount { name: string; count: number }
+const LOGOS: Record<string, { slug: string; color: string }> = {
+  HTML: { slug: "html5", color: "E34F26" }, CSS: { slug: "css3", color: "1572B6" }, JavaScript: { slug: "javascript", color: "F7DF1E" },
+  Python: { slug: "python", color: "3776AB" }, Java: { slug: "openjdk", color: "F89820" }, C: { slug: "c", color: "A8B9CC" },
+  "C++": { slug: "cplusplus", color: "00599C" }, "C#": { slug: "dotnet", color: "239120" }, PHP: { slug: "php", color: "777BB4" }, SQL: { slug: "postgresql", color: "4169E1" },
+  React: { slug: "react", color: "61DAFB" }, "Next.js": { slug: "nextdotjs", color: "FFFFFF" }, "Node.js": { slug: "nodedotjs", color: "339933" }, TypeScript: { slug: "typescript", color: "3178C6" },
+  Vue: { slug: "vuedotjs", color: "4FC08D" }, Angular: { slug: "angular", color: "DD0031" }, Laravel: { slug: "laravel", color: "FF2D20" }, Django: { slug: "django", color: "44B78B" },
+  Flask: { slug: "flask", color: "FFFFFF" }, FastAPI: { slug: "fastapi", color: "009688" }, Flutter: { slug: "flutter", color: "02569B" }, Kotlin: { slug: "kotlin", color: "7F52FF" },
+  Swift: { slug: "swift", color: "F05138" }, Android: { slug: "android", color: "3DDC84" }, R: { slug: "r", color: "276DC3" }, Excel: { slug: "microsoftexcel", color: "217346" },
+  "Power BI": { slug: "powerbi", color: "F2C811" }, Tableau: { slug: "tableau", color: "E97627" }, "Machine Learning": { slug: "scikitlearn", color: "F7931E" }, "Deep Learning": { slug: "pytorch", color: "EE4C2C" },
+  AI: { slug: "openai", color: "FFFFFF" }, NLP: { slug: "huggingface", color: "FFD21E" }, Robotics: { slug: " ROS", color: "FFFFFF" }, IoT: { slug: "arduino", color: "00979D" },
+  Cybersecurity: { slug: "owasp", color: "FFFFFF" }, Networking: { slug: "cisco", color: "1BA0D7" }, Linux: { slug: "linux", color: "FCC624" }, Git: { slug: "git", color: "F05032" },
+  Docker: { slug: "docker", color: "2496ED" }, Cloud: { slug: "googlecloud", color: "4285F4" }, DevOps: { slug: "githubactions", color: "2088FF" }, Figma: { slug: "figma", color: "F24E1E" },
+  Databases: { slug: "postgresql", color: "4169E1" },
 };
-
-function normalize(name: string): string { return name.trim().toLowerCase(); }
-function getLogoUrl(name: string): string | null {
-  const cfg = TECH_CONFIG[normalize(name)];
-  return cfg && cfg.slug ? `https://cdn.simpleicons.org/${cfg.slug}/${cfg.color}` : null;
-}
-function getColor(name: string): string {
-  const cfg = TECH_CONFIG[normalize(name)];
-  return cfg ? `#${cfg.color}` : "#7A8199";
-}
-function getBgTint(name: string): string { return `${getColor(name)}20`; }
 
 export function TechnologyStrip() {
   const { activeTech, setActiveTech } = useCoursesFilter();
-  const [technologies, setTechnologies] = useState<TechItem[]>([]);
+  const [counts, setCounts] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
 
   useEffect(() => {
-    (async () => {
-      try {
-        const res = await fetch(`${API_BASE}/courses/technologies`);
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        setTechnologies(Array.isArray(data) ? data : []);
-      } catch {
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    })();
+    let alive = true;
+    fetch(`${API_BASE}/courses/technologies`)
+      .then((res) => { if (!res.ok) throw new Error("Could not load technology counts"); return res.json(); })
+      .then((data: TechCount[]) => {
+        if (!alive) return;
+        const next: Record<string, number> = {};
+        if (Array.isArray(data)) for (const item of data) if (item && typeof item.name === "string") next[item.name.toLowerCase()] = Number(item.count) || 0;
+        setCounts(next);
+      })
+      .catch(() => { if (alive) setCounts({}); })
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex items-center gap-2 py-4 text-sm text-[#7A8199]">
-        <Loader2 size={14} className="animate-spin" /> Loading technologies...
-      </div>
-    );
-  }
-
-  if (error || technologies.length === 0) return null;
-
   return (
-    <div className="flex items-center gap-2 py-4 overflow-x-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
-      <button
-        onClick={() => setActiveTech(null)}
-        className={cn(
-          "flex-shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition whitespace-nowrap",
-          activeTech === null
-            ? "bg-[#7559E8] text-white border-[#7559E8]"
-            : "bg-white/5 text-[#B7BDD0] border-white/5 hover:bg-white/10 hover:text-white"
-        )}
-      >
-        All
-      </button>
-
-      {technologies.map((tech) => {
-        const logoUrl = getLogoUrl(tech.name);
-        const color = getColor(tech.name);
-        const bgTint = getBgTint(tech.name);
-        const isActive = activeTech === tech.name;
-
+    <nav aria-label="Browse courses by technology" className="flex items-center gap-2 overflow-x-auto py-3 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+      <button onClick={() => setActiveTech(null)} aria-pressed={activeTech === null}
+        className={cn("inline-flex flex-shrink-0 items-center rounded-full border px-3 py-2 text-xs font-semibold transition", activeTech === null ? "border-[#7559E8] bg-[#7559E8] text-white" : "border-white/10 bg-white/5 text-[#B7BDD0] hover:bg-white/10 hover:text-white")}>All courses</button>
+      {TECHNOLOGY_CATALOG.map((name) => {
+        const active = activeTech === name;
+        const logo = LOGOS[name];
+        const count = counts[name.toLowerCase()] ?? 0;
         return (
-          <button
-            key={tech.name}
-            onClick={() => setActiveTech(isActive ? null : tech.name)}
-            className={cn(
-              "flex-shrink-0 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition whitespace-nowrap",
-              isActive
-                ? "border-transparent text-white"
-                : "border-white/5 hover:border-white/15 text-[#B7BDD0] hover:text-white"
-            )}
-            style={isActive ? { backgroundColor: color } : { backgroundColor: bgTint }}
-          >
-            {logoUrl ? (
-              <img
-                src={logoUrl}
-                alt={tech.name}
-                className="w-4 h-4 flex-shrink-0"
-                loading="lazy"
-                onError={(e) => { e.currentTarget.style.display = "none"; }}
-              />
-            ) : (
-              <span
-                className="inline-flex items-center justify-center w-4 h-4 rounded-sm text-[9px] font-bold flex-shrink-0"
-                style={{
-                  backgroundColor: isActive ? "rgba(255,255,255,0.2)" : `${color}40`,
-                  color: isActive ? "#fff" : color,
-                }}
-              >
-                {tech.name.charAt(0).toUpperCase()}
-              </span>
-            )}
-            <span>{tech.name}</span>
-            <span className={cn("text-[10px] font-mono", isActive ? "text-white/80" : "text-[#7A8199]")}>
-              {tech.count}
-            </span>
-            {isActive && <X size={11} className="ml-0.5" />}
+          <button key={name} onClick={() => setActiveTech(active ? null : name)} aria-pressed={active} title={`Show ${name} courses`}
+            className={cn("inline-flex flex-shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold whitespace-nowrap transition", active ? "border-[#7559E8] bg-[#7559E8] text-white" : "border-white/10 bg-white/[0.03] text-[#B7BDD0] hover:border-[#7559E8]/50 hover:bg-white/[0.07] hover:text-white")}>
+            {logo ? <img src={`https://cdn.simpleicons.org/${logo.slug}/${logo.color}`} alt="" aria-hidden="true" className="h-4 w-4 object-contain" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} /> : <span className="flex h-4 w-4 items-center justify-center rounded bg-white/10 text-[9px] font-bold">{name.slice(0, 1)}</span>}
+            <span>{name}</span>
+            <span className={cn("text-[10px] tabular-nums", active ? "text-white/75" : "text-[#7A8199]")}>{loading ? "·" : count}</span>
+            {active && <X size={11} aria-hidden="true" />}
           </button>
         );
       })}
-    </div>
+      <span className="sr-only" aria-live="polite">{activeTech ? `Showing ${activeTech} courses` : "Showing all courses"}</span>
+    </nav>
   );
 }
