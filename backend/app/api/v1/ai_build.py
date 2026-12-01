@@ -67,8 +67,17 @@ def _provider_config() -> tuple[str, str, str, bool]:
         return active["base_url"], active["api_key"], active["model"], True
     settings = get_settings()
     sandbase_key = (getattr(settings, "SANDBASE_API_KEY", None) or "").strip()
-    provider = "sandbase" if sandbase_key else (settings.AI_PROVIDER or "gemini").strip().lower()
-    api_key = (settings.AI_API_KEY or "").strip()
+    groq_key = (getattr(settings, "GROQ_API_KEY", None) or "").strip()
+    provider = (settings.AI_PROVIDER or "gemini").strip().lower()
+    # An explicitly selected Groq provider takes precedence over a leftover
+    # SandBase key, so switching providers only requires changing env config.
+    if provider == "groq" and groq_key:
+        api_key = groq_key
+    elif sandbase_key:
+        provider = "sandbase"
+        api_key = sandbase_key
+    else:
+        api_key = groq_key if provider == "groq" and groq_key else (settings.AI_API_KEY or "").strip()
 
     if provider == "sandbase":
         # SandBase is a dedicated provider route; do not inherit a stale base URL
@@ -86,7 +95,7 @@ def _provider_config() -> tuple[str, str, str, bool]:
         bearer = True
     elif provider == "groq":
         base_url = settings.AI_BASE_URL or "https://api.groq.com/openai/v1"
-        model = settings.AI_MODEL or "openai/gpt-oss-120b"
+        model = settings.AI_MODEL or "openai/gpt-oss-20b"
         requires_key = True
         bearer = True
     elif provider == "openai":
@@ -160,6 +169,8 @@ def _is_verified_free_endpoint(base_url: str, model: str) -> bool:
         return model in ZAI_FREE_MODELS
     if host == "api.sandbase.ai":
         return model == "deepseek/deepseek-v4.1-flash:free"
+    if host == "api.groq.com":
+        return model == "openai/gpt-oss-20b"
     if host == "generativelanguage.googleapis.com":
         return model in {"gemini-3.8-flash", "gemini-2.5-flash-lite", "gemma-4-31b-it", "gemma-4-26b-it"}
     if host == "openrouter.ai":
@@ -189,7 +200,11 @@ def _free_provider_pool() -> list[dict]:
     settings = get_settings()
     candidates: list[dict] = []
     configured_provider = (settings.AI_PROVIDER or "").strip().lower()
-    if (getattr(settings, "SANDBASE_API_KEY", None) or "").strip():
+    groq_key = (getattr(settings, "GROQ_API_KEY", None) or "").strip()
+    sandbase_key = (getattr(settings, "SANDBASE_API_KEY", None) or "").strip()
+    if configured_provider == "groq" and groq_key:
+        pass  # Explicit Groq selection wins over any legacy SandBase key.
+    elif sandbase_key:
         configured_provider = "sandbase"
     primary_url = (settings.AI_BASE_URL or "").rstrip("/")
     primary_model = settings.AI_MODEL or ""
@@ -200,12 +215,15 @@ def _free_provider_pool() -> list[dict]:
         # Ignore a stale AI_BASE_URL left by another provider.
         primary_url = "https://api.sandbase.ai/v1"
         primary_model = "deepseek/deepseek-v4.1-flash:free"
-    primary_key = ((getattr(settings, "SANDBASE_API_KEY", None) or "").strip()
-                   if configured_provider == "sandbase" else (settings.AI_API_KEY or "").strip())
+    elif configured_provider == "groq":
+        primary_url = "https://api.groq.com/openai/v1"
+        primary_model = "openai/gpt-oss-20b"
+    primary_key = (sandbase_key if configured_provider == "sandbase" else groq_key if configured_provider == "groq" and groq_key else (settings.AI_API_KEY or "").strip())
     if primary_key and _is_verified_free_endpoint(primary_url, primary_model):
         primary_host = (urlparse(primary_url).hostname or "").lower()
-        provider_id = ("zai" if primary_host == "api.z.ai" else "sandbase-free" if primary_host == "api.sandbase.ai" else "openrouter-free" if primary_host == "openrouter.ai" else "google-gemini")
-        candidates.append({"id": provider_id, "kind": "openai-compatible", "base_url": primary_url, "model": primary_model, "api_key": primary_key, "max_output_tokens": 16384})
+        provider_id = ("zai" if primary_host == "api.z.ai" else "sandbase-free" if primary_host == "api.sandbase.ai" else "groq-free" if primary_host == "api.groq.com" else "openrouter-free" if primary_host == "openrouter.ai" else "google-gemini")
+        provider_kind = "groq" if primary_host == "api.groq.com" else "openai-compatible"
+        candidates.append({"id": provider_id, "kind": provider_kind, "base_url": primary_url, "model": primary_model, "api_key": primary_key, "max_output_tokens": 16384})
         if primary_host == "api.z.ai":
             alternate = "glm-4.5-flash" if primary_model == "glm-4.7-flash" else "glm-4.7-flash"
             candidates.append({"id": "zai-alternate-flash", "kind": "openai-compatible", "base_url": primary_url, "model": alternate, "api_key": primary_key, "max_output_tokens": 16384})
@@ -263,11 +281,13 @@ def _openrouter_fallback_models(base_url: str, primary_model: str) -> list[str]:
 
 def _provider_status() -> dict:
     settings = get_settings()
-    provider = "sandbase" if (getattr(settings, "SANDBASE_API_KEY", None) or "").strip() else (settings.AI_PROVIDER or "gemini").strip().lower()
+    provider = (settings.AI_PROVIDER or "gemini").strip().lower()
+    if not (provider == "groq" and (getattr(settings, "GROQ_API_KEY", None) or "").strip()) and (getattr(settings, "SANDBASE_API_KEY", None) or "").strip():
+        provider = "sandbase"
     defaults = {
         "sandbase": ("deepseek/deepseek-v4.1-flash:free", "https://api.sandbase.ai/v1"),
         "gemini": ("gemini-3.8-flash", "https://generativelanguage.googleapis.com/v1beta/openai"),
-        "groq": ("openai/gpt-oss-120b", "https://api.groq.com/openai/v1"),
+        "groq": ("openai/gpt-oss-20b", "https://api.groq.com/openai/v1"),
         "openai": ("gpt-6.2-sol", "https://api.openai.com/v1"),
         "ollama": ("qwen2.5-coder:7b", "http://127.0.0.1:11434/v1"),
     }
@@ -279,6 +299,8 @@ def _provider_status() -> dict:
         configured = bool(model and base_url and (settings.AI_API_KEY or "").strip())
     elif provider == "sandbase":
         configured = bool(model and base_url and (getattr(settings, "SANDBASE_API_KEY", None) or "").strip())
+    elif provider == "groq":
+        configured = bool(model and base_url and ((getattr(settings, "GROQ_API_KEY", None) or "").strip() or (settings.AI_API_KEY or "").strip()))
     else:
         configured = bool(model and base_url and (provider == "ollama" or (settings.AI_API_KEY or "").strip()))
     # Public product-health response only; provider routing remains server-side.
@@ -829,15 +851,15 @@ async def _ask_model_single_provider(
 
 
 async def _load_free_provider_pool() -> list[dict]:
-    """Prefer the configured SandBase free route exclusively when its key exists.
+    """Prefer the explicitly configured Groq or SandBase free route exclusively.
 
-    The admin-managed OpenRouter pool is a legacy fallback for deployments that
-    do not configure SandBase. It must never silently take over a SandBase build.
+    The admin-managed OpenRouter pool is a legacy fallback only when neither
+    dedicated provider is configured.
     """
     pool = _free_provider_pool()
-    sandbase_route = next((item for item in pool if item.get("id") == "sandbase-free"), None)
-    if sandbase_route:
-        return [sandbase_route]
+    exclusive_route = next((item for item in pool if item.get("id") in {"sandbase-free", "groq-free"}), None)
+    if exclusive_route:
+        return [exclusive_route]
     try:
         from app.api.v1.admin.ai_providers import _decrypt, _read_config
         async with AsyncSessionLocal() as db:

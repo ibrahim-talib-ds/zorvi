@@ -21,6 +21,64 @@ def _settings(**overrides):
     return SimpleNamespace(**values)
 
 
+def test_groq_provider_uses_dedicated_key_and_free_gpt_oss_model(monkeypatch):
+    settings = _settings(
+        AI_PROVIDER="groq",
+        GROQ_API_KEY="groq-test-key",
+        SANDBASE_API_KEY="legacy-sandbase-key",
+        AI_MODEL=None,
+        AI_BASE_URL=None,
+    )
+    monkeypatch.setattr(ai_build, "get_settings", lambda: settings)
+    base_url, api_key, model, bearer = ai_build._provider_config()
+    assert base_url == "https://api.groq.com/openai/v1"
+    assert api_key == "groq-test-key"
+    assert model == "openai/gpt-oss-20b"
+    assert bearer is True
+    assert ai_build._provider_status()["configured"] is True
+
+
+def test_groq_is_verified_free_and_selected_exclusively(monkeypatch):
+    settings = _settings(
+        AI_PROVIDER="groq",
+        GROQ_API_KEY="groq-test-key",
+        SANDBASE_API_KEY="legacy-sandbase-key",
+        AI_MODEL=None,
+        AI_BASE_URL=None,
+    )
+    monkeypatch.setattr(ai_build, "get_settings", lambda: settings)
+    pool = ai_build._free_provider_pool()
+    assert len(pool) == 1
+    assert pool[0]["id"] == "groq-free"
+    assert pool[0]["kind"] == "groq"
+    assert pool[0]["base_url"] == "https://api.groq.com/openai/v1"
+    assert pool[0]["model"] == "openai/gpt-oss-20b"
+    assert ai_build._is_verified_free_endpoint(pool[0]["base_url"], pool[0]["model"])
+
+
+@pytest.mark.asyncio
+async def test_groq_route_is_exclusive_when_legacy_sandbase_key_exists(monkeypatch):
+    groq = {
+        "id": "groq-free",
+        "kind": "openai-compatible",
+        "base_url": "https://api.groq.com/openai/v1",
+        "model": "openai/gpt-oss-20b",
+        "api_key": "groq-test-key",
+        "max_output_tokens": 16384,
+    }
+    sandbase = {
+        "id": "sandbase-free",
+        "kind": "openai-compatible",
+        "base_url": "https://api.sandbase.ai/v1",
+        "model": "deepseek/deepseek-v4.1-flash:free",
+        "api_key": "sandbase-test-key",
+        "max_output_tokens": 16384,
+    }
+    monkeypatch.setattr(ai_build, "_free_provider_pool", lambda: [groq, sandbase])
+    pool = await ai_build._load_free_provider_pool()
+    assert pool == [groq]
+
+
 def test_sandbase_provider_uses_server_key_and_free_deepseek_model(monkeypatch):
     monkeypatch.setattr(ai_build, "get_settings", lambda: _settings())
     base_url, api_key, model, bearer = ai_build._provider_config()
