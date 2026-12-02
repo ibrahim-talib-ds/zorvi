@@ -1,0 +1,77 @@
+{
+  "module_number": 1,
+  "title": "Version Control and Git Foundations",
+  "description": "Understand why version control exists, how Git works, and the vocabulary used throughout the course.",
+  "learning_outcomes": [
+    "Explain the key concepts covered in version control and git foundations.",
+    "Perform the relevant Git or GitHub workflow from the terminal or website.",
+    "Verify the result and diagnose at least one common mistake."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "01-01-why-version-control-matters",
+      "title": "Why Version Control Matters",
+      "description": "Compare manual file copies with tracked change history; identify collaboration and recovery problems.",
+      "duration_minutes": 30,
+      "free_preview_candidate": true,
+      "learning_objectives": [
+        "Compare manual file copies with tracked change history; identify collaboration and recovery problems.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/01-01.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 2,
+      "slug": "01-02-what-git-is-and-how-it-works",
+      "title": "What Git Is and How It Works",
+      "description": "Explain distributed version control, repositories, snapshots, commits, and the working tree.",
+      "duration_minutes": 35,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Explain distributed version control, repositories, snapshots, commits, and the working tree.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/01-02.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 3,
+      "slug": "01-03-git-github-and-other-hosting-platforms",
+      "title": "Git, GitHub, and Other Hosting Platforms",
+      "description": "Distinguish Git from GitHub and understand local tools versus hosted remote repositories.",
+      "duration_minutes": 30,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Distinguish Git from GitHub and understand local tools versus hosted remote repositories.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/01-03.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 4,
+      "slug": "01-04-the-three-git-areas",
+      "title": "The Three Git Areas",
+      "description": "Understand the working directory, staging area, and repository history; trace a file through them.",
+      "duration_minutes": 40,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Understand the working directory, staging area, and repository history; trace a file through them.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/01-04.md",
+      "practice_questions_target": 5
+    }
+  ]
+}
