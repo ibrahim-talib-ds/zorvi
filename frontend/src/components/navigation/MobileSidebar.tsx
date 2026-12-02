@@ -67,7 +67,7 @@ export function MobileSidebar({
         role="dialog"
         aria-modal="true"
         aria-label="Application navigation"
-        className={`fixed inset-y-0 left-0 z-[60] flex w-[280px] max-w-[85vw] flex-col bg-[#0B0F1D] shadow-2xl transition-transform duration-200 md:hidden motion-reduce:transition-none ${
+        className={`fixed inset-y-0 left-0 z-[60] flex w-[280px] max-w-[85vw] flex-col bg-[#061436] shadow-2xl transition-transform duration-200 md:hidden motion-reduce:transition-none ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >

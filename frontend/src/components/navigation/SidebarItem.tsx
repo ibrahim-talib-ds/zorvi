@@ -33,17 +33,17 @@ export function SidebarItem({
         expanded ? "gap-3 px-3 py-2.5" : "h-11 w-11 justify-center"
       } ${
         active
-          ? "bg-[#7559E8]/15 text-white ring-1 ring-[#7559E8]/30"
+          ? "bg-[#D99000]/15 text-white ring-1 ring-[#D99000]/35"
           : "text-[#929CBD] hover:bg-white/[0.05] hover:text-white focus-visible:bg-white/[0.05] focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#A78BFA]"
       }`}
     >
       {active && (
         <span
           aria-hidden="true"
-          className={`absolute top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-[#A78BFA] ${expanded ? "left-0" : "left-1.5"}`}
+          className={`absolute top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-[#D99000] ${expanded ? "left-0" : "left-1.5"}`}
         />
       )}
-      <Icon size={18} aria-hidden="true" className={`shrink-0 ${active ? "text-[#A78BFA]" : ""}`} />
+      <Icon size={18} aria-hidden="true" className={`shrink-0 ${active ? "text-[#F2B233]" : ""}`} />
       {expanded && <span className="truncate">{item.label}</span>}
       {expanded && showBadge && (
         <span className="ml-auto rounded-full bg-[#7559E8] px-2 py-0.5 text-[10px] font-bold text-white">

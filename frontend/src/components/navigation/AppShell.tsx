@@ -35,15 +35,15 @@ function Shell({ variant, children }: { variant: SidebarVariant; children: React
 
   return (
     <div style={sbVar} className="flex min-h-screen flex-col bg-bg-deep text-text-primary">
-      <Header onMenuClick={openMobile} />
+      <Header onMenuClick={openMobile} appShell />
 
       <AppSidebarCore variant={variant} standaloneMobile={false} />
 
-      <main className="flex-1 pt-[72px] transition-[padding] duration-200 md:pl-[var(--sb-w)] motion-reduce:transition-none">
+      <main className="flex-1 rounded-[18px] bg-bg-surface px-3 pb-3 pt-[88px] transition-[padding] duration-200 sm:px-4 sm:pb-4 md:pl-[calc(var(--sb-w)+32px)] motion-reduce:transition-none">
         {children}
       </main>
 
-      <div className="mt-auto md:pl-[var(--sb-w)]">
+      <div className="mt-auto px-3 pb-3 sm:px-4 sm:pb-4 md:pl-[calc(var(--sb-w)+32px)]">
         <Footer />
       </div>
     </div>

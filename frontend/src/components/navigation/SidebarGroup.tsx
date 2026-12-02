@@ -19,7 +19,7 @@ export function SidebarGroup({
   return (
     <div className="px-2">
       {expanded ? (
-        <p className="px-3 pb-1.5 pt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5A6285]">
+        <p className="px-3 pb-1.5 pt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-white/45">
           {group.label}
         </p>
       ) : (

@@ -90,8 +90,8 @@ export function AppSidebarCore({
       <aside
         aria-label="Application sidebar"
         data-variant={variant}
-        className="fixed bottom-0 left-0 z-40 hidden flex-col border-r border-white/[0.07] bg-bg-deep shadow-[12px_0_36px_rgba(0,0,0,0.12)] transition-[width] duration-200 md:flex motion-reduce:transition-none"
-        style={{ width: sidebarWidth, top: 72 }}
+        className="fixed z-40 hidden flex-col overflow-hidden rounded-[18px] border border-white/[0.09] bg-[#061436] shadow-[0_14px_40px_rgba(4,15,42,0.24)] transition-[width] duration-200 md:flex motion-reduce:transition-none"
+        style={{ width: sidebarWidth, top: 88, left: 16, bottom: 16 }}
       >
         <SidebarHeader expanded={expanded} onToggle={toggle} />
         <SidebarNavigation variant={variant} expanded={expanded} />

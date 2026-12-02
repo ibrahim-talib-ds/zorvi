@@ -41,7 +41,7 @@ interface Notification {
   readAt: string | null;
 }
 
-export function Header({ onMenuClick }: { onMenuClick?: () => void } = {}) {
+export function Header({ onMenuClick, appShell = false }: { onMenuClick?: () => void; appShell?: boolean } = {}) {
   const { lang, setLang, t } = useI18n();
   const pathname = usePathname();
   const router = useRouter();
@@ -168,10 +168,13 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void } = {}) {
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-50 h-[72px] transition-all duration-300",
-          "bg-bg-deep/90 backdrop-blur-xl supports-[backdrop-filter]:bg-bg-deep/75",
-          "border-b border-white/[0.08]",
-          scrolled ? "shadow-lg shadow-black/20" : "shadow-none"
+          appShell
+            ? "fixed top-3 inset-x-3 sm:inset-x-4 z-50 h-16 rounded-[18px] border border-white/[0.10] shadow-[0_10px_30px_rgba(4,15,42,0.22)]"
+            : "fixed top-0 inset-x-0 z-50 h-[72px] border-b border-white/[0.08]",
+          appShell
+            ? "bg-[#061436]/95 backdrop-blur-xl supports-[backdrop-filter]:bg-[#061436]/90"
+            : "bg-bg-deep/90 backdrop-blur-xl supports-[backdrop-filter]:bg-bg-deep/75",
+          scrolled ? "shadow-lg shadow-black/20" : appShell ? "shadow-[0_10px_30px_rgba(4,15,42,0.22)]" : "shadow-none"
         )}
       >
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
