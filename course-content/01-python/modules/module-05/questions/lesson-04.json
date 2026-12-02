@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "20-recursion-functions-that-call-themselves",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is a base case?",
+      "options": [
+        "The first line of the file",
+        "The condition that stops the recursion",
+        "The function name"
+      ],
+      "answer": "The condition that stops the recursion",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "The base case stops the recursion.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by factorial(5)?",
+      "options": [
+        "25",
+        "120",
+        "5"
+      ],
+      "answer": "120",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "5! = 120.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What happens with no base case?",
+      "options": [
+        "The function returns 0",
+        "A RecursionError occurs",
+        "Nothing"
+      ],
+      "answer": "A RecursionError occurs",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Without a base case, the calls never stop.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does a recursive function do?",
+      "options": [
+        "Calls another file",
+        "Calls itself on a smaller problem",
+        "Runs only once"
+      ],
+      "answer": "Calls itself on a smaller problem",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Each call works on a smaller version of the problem.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by countdown(2) from the example?",
+      "options": [
+        "2 1 Liftoff!",
+        "2 1 0",
+        "Liftoff! only"
+      ],
+      "answer": "2 1 Liftoff!",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "It prints 2, then 1, then Liftoff!.",
+      "points": 1
+    }
+  ]
+}

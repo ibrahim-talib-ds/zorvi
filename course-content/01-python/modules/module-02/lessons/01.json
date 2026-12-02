@@ -1,0 +1,23 @@
+{
+  "lesson_number": 5,
+  "slug": "05-expressions-and-statements",
+  "title": "Expressions and Statements",
+  "description": "Tell the difference between code that produces a value and a complete instruction.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Define an expression",
+    "Define a statement",
+    "Identify assignment statements",
+    "Trace simple statements in order"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "total = 10 + 5 * 2\nprint(total)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Expressions and Statements",
+    "instructions": "Write an expression for the area of a rectangle with width 4 and height 6. Store the result in `area` and print it.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

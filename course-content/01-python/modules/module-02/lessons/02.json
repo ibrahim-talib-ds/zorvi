@@ -1,0 +1,23 @@
+{
+  "lesson_number": 6,
+  "slug": "06-operators-and-precedence",
+  "title": "Operators and Precedence",
+  "description": "Use arithmetic operators and understand the order in which Python calculates expressions.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Use the main arithmetic operators",
+    "Explain floor division and remainder",
+    "Apply operator precedence",
+    "Use parentheses to control calculations"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "print(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Operators and Precedence",
+    "instructions": "Predict the result of `10 - 4 * 2` before running it. Use `%` to check whether 17 is odd or even, then calculate the average of 80, 90 and 70.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

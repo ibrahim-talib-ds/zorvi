@@ -1,0 +1,23 @@
+{
+  "lesson_number": 11,
+  "slug": "11-return-values-functions-that-give-back-results",
+  "title": "Return Values: Functions That Give Back Results",
+  "description": "Return results from functions and understand the difference between print() and return.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain print() versus return",
+    "Return a calculated value",
+    "Use a returned value in another expression",
+    "Recognise None"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "def add(a, b):\n    return a + b\n\nresult = add(3, 4)\nprint(result)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Return Values: Functions That Give Back Results",
+    "instructions": "Write `square(number)` so it returns the square of a number. Use it in `print(square(4) + square(3))`. Then write a function that prints a message but returns nothing, and inspect its result.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

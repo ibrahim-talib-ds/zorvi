@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "07-getting-input-and-changing-types",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does input() always return?",
+      "options": [
+        "An integer",
+        "Text (a string)",
+        "A boolean"
+      ],
+      "answer": "Text (a string)",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "input() always returns text.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which function turns \"25\" into the number 25?",
+      "options": [
+        "str()",
+        "int()",
+        "bool()"
+      ],
+      "answer": "int()",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "int() converts text to a whole number.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(str(42) + \"!\")?",
+      "options": [
+        "42!",
+        "43",
+        "An error"
+      ],
+      "answer": "42!",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "str(42) makes \"42\", and adding \"!\" joins the text.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(float(\"3.5\") * 2)?",
+      "options": [
+        "3.5",
+        "7.0",
+        "6"
+      ],
+      "answer": "7.0",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "3.5 * 2 = 7.0, a float.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why must you convert input before maths?",
+      "options": [
+        "Because input is text, and maths needs numbers",
+        "Because input is slower",
+        "Because Python needs it for print()"
+      ],
+      "answer": "Because input is text, and maths needs numbers",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Text cannot be used in arithmetic until it is converted.",
+      "points": 1
+    }
+  ]
+}

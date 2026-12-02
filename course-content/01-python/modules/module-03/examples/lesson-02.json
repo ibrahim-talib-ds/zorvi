@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "10-parameters-and-arguments",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in parameters and arguments. Run it and compare the output with the explanation in the lesson.",
+      "code": "def greet(name):\n    print(\"Hello,\", name)\n\ngreet(\"Amina\")\ngreet(\"Omar\")",
+      "language": "python",
+      "expected_output": "Hello, Amina\nHello, Omar"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "def welcome(name, message=\"Welcome!\"):\n    print(message, name)\n\nwelcome(\"Amina\")\nwelcome(name=\"Omar\", message=\"Good morning!\")",
+      "language": "python",
+      "expected_output": "Welcome! Amina\nGood morning! Omar"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "16-multiple-choices-if-elif-else",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does elif mean?",
+      "options": [
+        "else if",
+        "end if",
+        "every if"
+      ],
+      "answer": "else if",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "elif means else if.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "In what order does Python check if-elif conditions?",
+      "options": [
+        "Bottom to top",
+        "Top to bottom, stopping at the first True",
+        "All at once"
+      ],
+      "answer": "Top to bottom, stopping at the first True",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Python stops at the first True condition.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed for score = 82 when the grade checks run in order from 90 down?",
+      "options": [
+        "Grade A",
+        "Grade B",
+        "Grade F"
+      ],
+      "answer": "Grade B",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "82 is at least 75, so Grade B.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "When does the else block in an if-elif-else run?",
+      "options": [
+        "When all conditions above are False",
+        "Always",
+        "When the first condition is True"
+      ],
+      "answer": "When all conditions above are False",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "else runs only when nothing above was True.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why does the order of conditions matter?",
+      "options": [
+        "It does not matter",
+        "The first True condition wins, so later ones may never run",
+        "Python sorts them first"
+      ],
+      "answer": "The first True condition wins, so later ones may never run",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "The first True condition wins, so the order decides the result.",
+      "points": 1
+    }
+  ]
+}

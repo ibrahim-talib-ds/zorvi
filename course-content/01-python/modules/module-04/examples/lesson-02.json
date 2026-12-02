@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "14-the-if-statement",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in the if statement. Run it and compare the output with the explanation in the lesson.",
+      "code": "temperature = 35\nif temperature > 30:\n    print(\"It is hot today.\")\nprint(\"Have a nice day.\")",
+      "language": "python",
+      "expected_output": "It is hot today.\nHave a nice day."
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "quantity = 12\nif quantity > 10:\n    print(\"Large order\")",
+      "language": "python",
+      "expected_output": "Large order"
+    }
+  ]
+}

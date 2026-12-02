@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "32-modules-and-packages",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in modules and packages. Run it and compare the output with the explanation in the lesson.",
+      "code": "import math\nprint(math.sqrt(16))\nprint(math.pi)\nprint(math.ceil(2.1))",
+      "language": "python",
+      "expected_output": "4.0\n3.141592653589793\n3"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "from math import factorial\nprint(factorial(5))",
+      "language": "python",
+      "expected_output": "120"
+    }
+  ]
+}

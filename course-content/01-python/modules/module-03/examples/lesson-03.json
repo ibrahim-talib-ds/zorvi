@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "11-return-values-functions-that-give-back-results",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in return values: functions that give back results. Run it and compare the output with the explanation in the lesson.",
+      "code": "def add(a, b):\n    return a + b\n\nresult = add(3, 4)\nprint(result)",
+      "language": "python",
+      "expected_output": "7"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "def square(number):\n    return number * number\n\nprint(square(4) + square(3))",
+      "language": "python",
+      "expected_output": "25"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "10-parameters-and-arguments",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "In def add(a, b), what are a and b?",
+      "options": [
+        "Arguments",
+        "Parameters",
+        "Return values"
+      ],
+      "answer": "Parameters",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Parameters are in the definition; arguments are the values you pass. Python Programming: From Zero to Confident Coder Page 5",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is a keyword argument?",
+      "options": [
+        "An argument passed by name, such as name=\"Asha\"",
+        "A word in a comment",
+        "A function that returns text"
+      ],
+      "answer": "An argument passed by name, such as name=\"Asha\"",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Keyword arguments name the parameter, so order does not matter.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by hi() if def hi(name=\"friend\")?",
+      "options": [
+        "friend",
+        "Hi friend",
+        "An error"
+      ],
+      "answer": "Hi friend",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "hi() prints Hi friend, using the default.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What error occurs when you call a two-parameter function with one argument?",
+      "options": [
+        "SyntaxError",
+        "TypeError",
+        "NameError"
+      ],
+      "answer": "TypeError",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Missing arguments cause a TypeError.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What happens when a parameter has a default value and you do not pass it?",
+      "options": [
+        "Python stops",
+        "The default value is used",
+        "The value is None"
+      ],
+      "answer": "The default value is used",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "The default is used when no value is given.",
+      "points": 1
+    }
+  ]
+}

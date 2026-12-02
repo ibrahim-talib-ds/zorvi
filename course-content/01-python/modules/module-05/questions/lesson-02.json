@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "18-the-for-loop-and-range",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does range(5) produce?",
+      "options": [
+        "1 to 5",
+        "0 to 4",
+        "0 to 5"
+      ],
+      "answer": "0 to 4",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "range(5) produces 0 to 4.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What numbers does range(2, 10, 3) produce?",
+      "options": [
+        "2, 5, 8",
+        "2, 3, 4",
+        "3, 6, 9"
+      ],
+      "answer": "2, 5, 8",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Start at 2, add 3 each time, stop before 10: 2, 5, 8.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which loop is best when you know how many times to repeat?",
+      "options": [
+        "for",
+        "while",
+        "Neither"
+      ],
+      "answer": "for",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "for is best for a known number of repeats.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does the for loop do with each item in a list?",
+      "options": [
+        "Skips it",
+        "Runs the loop body once for it",
+        "Deletes it"
+      ],
+      "answer": "Runs the loop body once for it",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "The loop body runs once for each item.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by for i in range(3): print(i)?",
+      "options": [
+        "1 2 3",
+        "0 1 2",
+        "3 3 3"
+      ],
+      "answer": "0 1 2",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "range(3) produces 0, 1, 2.",
+      "points": 1
+    }
+  ]
+}

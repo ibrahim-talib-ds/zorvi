@@ -1,0 +1,23 @@
+{
+  "lesson_number": 30,
+  "slug": "30-command-line-arguments",
+  "title": "Command-Line Arguments",
+  "description": "Pass information to a program when it starts and read it with sys.argv.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain command-line arguments",
+    "Import sys",
+    "Read sys.argv indexes",
+    "Check for missing arguments"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "# Run: python greet.py Amina\nimport sys\nname = sys.argv[1]\nprint(\"Hello,\", name)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Command-Line Arguments",
+    "instructions": "Save a greeting program as `greet.py`. Run it with your name, then run it without a name. Add a check that displays a helpful message when the argument is missing.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

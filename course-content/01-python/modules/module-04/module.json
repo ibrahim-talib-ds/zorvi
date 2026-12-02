@@ -1,0 +1,61 @@
+{
+  "module_number": 4,
+  "title": "Making Decisions",
+  "description": "Use Boolean values and conditions to make a program choose which instructions to run.",
+  "learning_outcomes": [
+    "Use Boolean values and conditions to make a program choose which instructions to run.",
+    "Complete the lesson practice tasks using Python 3.",
+    "Check your understanding with lesson-specific questions."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 20,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "13-boolean-values-and-operators",
+      "title": "Boolean Values and Operators",
+      "description": "Compare values and combine conditions using and, or and not.",
+      "duration_minutes": 30,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "14-the-if-statement",
+      "title": "The if Statement",
+      "description": "Run a block of code only when a condition is True.",
+      "duration_minutes": 30,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "15-the-if-else-statement",
+      "title": "The if-else Statement",
+      "description": "Choose between two paths with if and else.",
+      "duration_minutes": 30,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "16-multiple-choices-if-elif-else",
+      "title": "Multiple Choices: if-elif-else",
+      "description": "Handle three or more possible outcomes in one decision structure.",
+      "duration_minutes": 30,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "lesson_number": 24,
+  "slug": "24-arrays-with-the-array-module",
+  "title": "Arrays with the array Module",
+  "description": "Create and use arrays that store values of one type.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain a typed array",
+    "Import the array module",
+    "Create and index an array",
+    "Append a compatible value"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "import array\nnums = array.array('i', [10, 20, 30])\nprint(nums[1])\nnums.append(40)\nprint(nums)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Arrays with the array Module",
+    "instructions": "Create an integer array with five values. Print the last value, append one more integer and print the updated array. Try adding text and read the error.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "lesson_number": 13,
+  "slug": "13-boolean-values-and-operators",
+  "title": "Boolean Values and Operators",
+  "description": "Compare values and combine conditions using and, or and not.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Use comparison operators",
+    "Explain and, or and not",
+    "Predict Boolean results",
+    "Distinguish assignment from comparison"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "age = 20\nhas_id = True\nprint(age >= 18 and has_id)\nprint(age < 18 or has_id)\nprint(not has_id)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Boolean Values and Operators",
+    "instructions": "Write a condition that is True only when a number is between 1 and 10. Use `%` to test whether a favourite number is even.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

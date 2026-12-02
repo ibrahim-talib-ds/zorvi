@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "12-scope-and-flow-of-execution",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in scope and flow of execution. Run it and compare the output with the explanation in the lesson.",
+      "code": "count = 10\n\ndef show_count():\n    count = 5\n    print(\"inside:\", count)\n\nshow_count()\nprint(\"outside:\", count)",
+      "language": "python",
+      "expected_output": "inside: 5\noutside: 10"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "def double(number):\n    return number * 2\n\ndef add_one(number):\n    return number + 1\n\nprint(add_one(double(5)))",
+      "language": "python",
+      "expected_output": "11"
+    }
+  ]
+}

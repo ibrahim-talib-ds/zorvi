@@ -1,0 +1,2274 @@
+{
+  "1": {
+    "source_pdf": "Python-Module-01-Getting-Started.pdf",
+    "source_lesson_title": "What Is Python and How to Install It",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is Python?",
+        "options": [
+          "A snake species",
+          "A programming language",
+          "A web browser"
+        ],
+        "answer": "A programming language",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Python is a programming language.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which file ending is used for Python programs?",
+        "options": [
+          ".txt",
+          ".py",
+          ".pyt"
+        ],
+        "answer": ".py",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Python files end with .py.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "On Windows, which box must you tick during installation?",
+        "options": [
+          "Add Python to PATH",
+          "Install for all users only",
+          "Send usage data"
+        ],
+        "answer": "Add Python to PATH",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "The PATH box lets you run Python from the terminal.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does the prompt >>> mean?",
+        "options": [
+          "Python is waiting for a command",
+          "An error has happened",
+          "The program has finished"
+        ],
+        "answer": "Python is waiting for a command",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "The >>> prompt means Python is ready for your command.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which version of Python should you install for this course?",
+        "options": [
+          "Python 2",
+          "Python 3",
+          "Any version"
+        ],
+        "answer": "Python 3",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Always use Python 3. Python 2 is no longer supported.",
+        "points": 1
+      }
+    ]
+  },
+  "2": {
+    "source_pdf": "Python-Module-01-Getting-Started.pdf",
+    "source_lesson_title": "Your First Program and Comments",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which function shows text on the screen?",
+        "options": [
+          "show()",
+          "print()",
+          "write()"
+        ],
+        "answer": "print()",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "print() shows output on the screen.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What symbol starts a comment?",
+        "options": [
+          "//",
+          "#",
+          "--"
+        ],
+        "answer": "#",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "# starts a comment in Python.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(\"Age:\", 20)?",
+        "options": [
+          "Age:20",
+          "Age: 20",
+          "Age, 20"
+        ],
+        "answer": "Age: 20",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "The comma adds a space between the values.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is a string?",
+        "options": [
+          "A number",
+          "Text inside quotes",
+          "A yes or no value"
+        ],
+        "answer": "Text inside quotes",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "A string is text inside quotes.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which line is a comment?",
+        "options": [
+          "print(\"hi\")",
+          "# print(\"hi\")",
+          "print(#hi)"
+        ],
+        "answer": "# print(\"hi\")",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "A line starting with # is ignored by Python.",
+        "points": 1
+      }
+    ]
+  },
+  "3": {
+    "source_pdf": "Python-Module-01-Getting-Started.pdf",
+    "source_lesson_title": "Variables: Storing Values",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does = do in age = 20?",
+        "options": [
+          "Checks if age equals 20",
+          "Stores 20 in the variable age",
+          "Deletes age"
+        ],
+        "answer": "Stores 20 in the variable age",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "= stores the value on the right in the variable on the left.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which variable name is NOT allowed?",
+        "options": [
+          "total_marks",
+          "1item",
+          "score"
+        ],
+        "answer": "1item",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Names cannot start with a digit.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Are Name and name the same variable?",
+        "options": [
+          "Yes",
+          "No, Python is case-sensitive",
+          "Only in lists"
+        ],
+        "answer": "No, Python is case-sensitive",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Python is case-sensitive.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed after x = 5 then x = x + 2, then print(x)?",
+        "options": [
+          "5",
+          "7",
+          "52"
+        ],
+        "answer": "7",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "5 + 2 = 7. Python Programming: From Zero to Confident Coder Page 9",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which name is the clearest?",
+        "options": [
+          "x",
+          "a1",
+          "student_age"
+        ],
+        "answer": "student_age",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Clear names make code easier to read.",
+        "points": 1
+      }
+    ]
+  },
+  "4": {
+    "source_pdf": "Python-Module-01-Getting-Started.pdf",
+    "source_lesson_title": "Data Types: Numbers, True/False, and",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What type is 7?",
+        "options": [
+          "int",
+          "float",
+          "str"
+        ],
+        "answer": "int",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "7 is a whole number, so it is an int.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What type is 2.5?",
+        "options": [
+          "int",
+          "float",
+          "bool"
+        ],
+        "answer": "float",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "A number with a decimal point is a float.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which value is a boolean?",
+        "options": [
+          "\"True\"",
+          "True",
+          "true"
+        ],
+        "answer": "True",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "True is a boolean. It must start with a capital letter.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(type(\"Python\"))?",
+        "options": [
+          "<class 'str'>",
+          "<class 'int'>",
+          "Python"
+        ],
+        "answer": "<class 'str'>",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Text in quotes is a str.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does print(\"2\" + \"3\") show?",
+        "options": [
+          "5",
+          "23",
+          "An error"
+        ],
+        "answer": "23",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Joining two strings gives 23, not 5.",
+        "points": 1
+      }
+    ]
+  },
+  "5": {
+    "source_pdf": "Python-Module-02-Expressions-Input-and-Clean-Code.pdf",
+    "source_lesson_title": "Expressions and Statements",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which of these is an expression?",
+        "options": [
+          "x = 4",
+          "4 + 4",
+          "print(4)"
+        ],
+        "answer": "4 + 4",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "4 + 4 produces a value, so it is an expression.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does a statement do?",
+        "options": [
+          "It produces a value only",
+          "It performs an action",
+          "It is always a comment"
+        ],
+        "answer": "It performs an action",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "A statement performs an action.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by x = 3 then y = x * 4 then print(y)?",
+        "options": [
+          "7",
+          "12",
+          "34"
+        ],
+        "answer": "12",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "3 * 4 = 12.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which line is a statement that stores a value?",
+        "options": [
+          "5 * 2",
+          "answer = 5 * 2",
+          "\"hello\""
+        ],
+        "answer": "answer = 5 * 2",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "answer = 5 * 2 is a statement that stores a value.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a correct expression for the area of a rectangle with width 4 and height 6?",
+        "options": [
+          "4 + 6",
+          "4 * 6",
+          "4 = 6"
+        ],
+        "answer": "4 * 6",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Area is width times height, so 4 * 6.",
+        "points": 1
+      }
+    ]
+  },
+  "6": {
+    "source_pdf": "Python-Module-02-Expressions-Input-and-Clean-Code.pdf",
+    "source_lesson_title": "Operators and Precedence",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 7 // 2?",
+        "options": [
+          "3.5",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Floor division keeps only the whole part: 3.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 7 % 2?",
+        "options": [
+          "0",
+          "1",
+          "3"
+        ],
+        "answer": "1",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "7 divided by 2 leaves a remainder of 1.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 2 + 3 * 4?",
+        "options": [
+          "20",
+          "14",
+          "24"
+        ],
+        "answer": "14",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Multiplication happens first: 3 * 4 = 12, then 2 + 12 = 14.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 2 ** 3?",
+        "options": [
+          "6",
+          "5",
+          "8"
+        ],
+        "answer": "8",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "2 to the power of 3 is 8.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is (2 + 3) * 4?",
+        "options": [
+          "14",
+          "20",
+          "11"
+        ],
+        "answer": "20",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Brackets first: 5 * 4 = 20.",
+        "points": 1
+      }
+    ]
+  },
+  "7": {
+    "source_pdf": "Python-Module-02-Expressions-Input-and-Clean-Code.pdf",
+    "source_lesson_title": "Getting Input and Changing Types",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does input() always return?",
+        "options": [
+          "An integer",
+          "Text (a string)",
+          "A boolean"
+        ],
+        "answer": "Text (a string)",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "input() always returns text.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which function turns \"25\" into the number 25?",
+        "options": [
+          "str()",
+          "int()",
+          "bool()"
+        ],
+        "answer": "int()",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "int() converts text to a whole number.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(str(42) + \"!\")?",
+        "options": [
+          "42!",
+          "43",
+          "An error"
+        ],
+        "answer": "42!",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "str(42) makes \"42\", and adding \"!\" joins the text.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(float(\"3.5\") * 2)?",
+        "options": [
+          "3.5",
+          "7.0",
+          "6"
+        ],
+        "answer": "7.0",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "3.5 * 2 = 7.0, a float.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Why must you convert input before maths?",
+        "options": [
+          "Because input is text, and maths needs numbers",
+          "Because input is slower",
+          "Because Python needs it for print()"
+        ],
+        "answer": "Because input is text, and maths needs numbers",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Text cannot be used in arithmetic until it is converted.",
+        "points": 1
+      }
+    ]
+  },
+  "8": {
+    "source_pdf": "Python-Module-02-Expressions-Input-and-Clean-Code.pdf",
+    "source_lesson_title": "Clean Code: Comments and Style",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is a good comment?",
+        "options": [
+          "# add 1 to x",
+          "# add 1 because the list starts at zero",
+          "# print"
+        ],
+        "answer": "# add 1 because the list starts at zero",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "A useful comment explains why, not what.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does Python use to group lines of code?",
+        "options": [
+          "Curly brackets",
+          "Indentation",
+          "Semicolons only"
+        ],
+        "answer": "Indentation",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Indentation groups code blocks in Python.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which name is the clearest?",
+        "options": [
+          "sc",
+          "student_count",
+          "a"
+        ],
+        "answer": "student_count",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "student_count is clear and descriptive.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What error does print(Hello) cause?",
+        "options": [
+          "NameError",
+          "TypeError",
+          "No error"
+        ],
+        "answer": "NameError",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Hello is not defined, so Python raises a NameError.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which symbol compares two values?",
+        "options": [
+          "=",
+          "==",
+          "=>"
+        ],
+        "answer": "==",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "== compares values; = stores a value.",
+        "points": 1
+      }
+    ]
+  },
+  "9": {
+    "source_pdf": "Python-Module-03-Functions.pdf",
+    "source_lesson_title": "Defining and Calling Functions",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does def do?",
+        "options": [
+          "Runs a function",
+          "Starts a function definition",
+          "Deletes a function"
+        ],
+        "answer": "Starts a function definition",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "def starts a function definition.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What happens if you write a function but never call it?",
+        "options": [
+          "It runs automatically",
+          "Nothing is printed",
+          "Python gives an error"
+        ],
+        "answer": "Nothing is printed",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Defining a function does not run it.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you call a function named greet with no inputs?",
+        "options": [
+          "greet",
+          "greet()",
+          "call greet"
+        ],
+        "answer": "greet()",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Call it with brackets: greet().",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What must the body of a function have?",
+        "options": [
+          "Quotation marks",
+          "Indentation",
+          "A return value"
+        ],
+        "answer": "Indentation",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "The body of a function must be indented.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Why are functions useful?",
+        "options": [
+          "They make the code longer",
+          "You can reuse one block of code many times",
+          "They replace variables"
+        ],
+        "answer": "You can reuse one block of code many times",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Functions let you reuse code without copying it.",
+        "points": 1
+      }
+    ]
+  },
+  "10": {
+    "source_pdf": "Python-Module-03-Functions.pdf",
+    "source_lesson_title": "Parameters and Arguments",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "In def add(a, b), what are a and b?",
+        "options": [
+          "Arguments",
+          "Parameters",
+          "Return values"
+        ],
+        "answer": "Parameters",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Parameters are in the definition; arguments are the values you pass. Python Programming: From Zero to Confident Coder Page 5",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is a keyword argument?",
+        "options": [
+          "An argument passed by name, such as name=\"Asha\"",
+          "A word in a comment",
+          "A function that returns text"
+        ],
+        "answer": "An argument passed by name, such as name=\"Asha\"",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Keyword arguments name the parameter, so order does not matter.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by hi() if def hi(name=\"friend\")?",
+        "options": [
+          "friend",
+          "Hi friend",
+          "An error"
+        ],
+        "answer": "Hi friend",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "hi() prints Hi friend, using the default.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What error occurs when you call a two-parameter function with one argument?",
+        "options": [
+          "SyntaxError",
+          "TypeError",
+          "NameError"
+        ],
+        "answer": "TypeError",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Missing arguments cause a TypeError.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What happens when a parameter has a default value and you do not pass it?",
+        "options": [
+          "Python stops",
+          "The default value is used",
+          "The value is None"
+        ],
+        "answer": "The default value is used",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "The default is used when no value is given.",
+        "points": 1
+      }
+    ]
+  },
+  "11": {
+    "source_pdf": "Python-Module-03-Functions.pdf",
+    "source_lesson_title": "Return Values: Functions That Give",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does return do?",
+        "options": [
+          "Prints a value",
+          "Sends a value back to the caller",
+          "Ends the program"
+        ],
+        "answer": "Sends a value back to the caller",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "return sends the value back to where the function was called. Python Programming: From Zero to Confident Coder Page 8",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(add(10, 5) * 2) if add returns the sum?",
+        "options": [
+          "15",
+          "30",
+          "25"
+        ],
+        "answer": "30",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "10 + 5 = 15, then 15 * 2 = 30.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does a function without return give back?",
+        "options": [
+          "0",
+          "None",
+          "An error"
+        ],
+        "answer": "None",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Without return, the function gives back None.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is the difference between print() and return?",
+        "options": [
+          "They are identical",
+          "print() shows output; return gives the value back for use",
+          "return shows output; print() gives the value back"
+        ],
+        "answer": "print() shows output; return gives the value back for use",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "print() shows output; return passes the value on for use.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which function correctly returns the square of n?",
+        "options": [
+          "def square(n): print(n * n)",
+          "def square(n): return n * n",
+          "def square(n): n * n"
+        ],
+        "answer": "def square(n): return n * n",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Only the version with return gives the value back.",
+        "points": 1
+      }
+    ]
+  },
+  "12": {
+    "source_pdf": "Python-Module-03-Functions.pdf",
+    "source_lesson_title": "Scope and Flow of Execution",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "In what order does Python run code?",
+        "options": [
+          "Bottom to top",
+          "Top to bottom",
+          "Randomly"
+        ],
+        "answer": "Top to bottom",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Python runs code from top to bottom.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where is a local variable available?",
+        "options": [
+          "Everywhere in the file",
+          "Only inside the function where it was created",
+          "Only in the shell"
+        ],
+        "answer": "Only inside the function where it was created",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Local variables exist only inside their function.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(add_one(double(5)))?",
+        "options": [
+          "10",
+          "11",
+          "12"
+        ],
+        "answer": "11",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "double(5) = 10, then add_one(10) = 11.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does count = 5 inside a function create?",
+        "options": [
+          "A global variable",
+          "A local variable",
+          "An error"
+        ],
+        "answer": "A local variable",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Assigning inside a function creates a local variable.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is function composition?",
+        "options": [
+          "Writing a function in a file",
+          "Using one function's result as input to another",
+          "Deleting a function"
+        ],
+        "answer": "Using one function's result as input to another",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Composition feeds one function's output into another.",
+        "points": 1
+      }
+    ]
+  },
+  "13": {
+    "source_pdf": "Python-Module-04-Making-Decisions.pdf",
+    "source_lesson_title": "Boolean Values and Operators",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does == do?",
+        "options": [
+          "Stores a value",
+          "Compares two values",
+          "Adds two values"
+        ],
+        "answer": "Compares two values",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "== compares two values.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the result of 5 < 8?",
+        "options": [
+          "True",
+          "False",
+          "5"
+        ],
+        "answer": "True",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "5 is less than 8, so the result is True.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(True and False)?",
+        "options": [
+          "True",
+          "False",
+          "Error"
+        ],
+        "answer": "False",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "and needs both sides to be True.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "When is A or B True?",
+        "options": [
+          "Only when both are True",
+          "When at least one is True",
+          "Never"
+        ],
+        "answer": "When at least one is True",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "or is True when at least one side is True.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is not False?",
+        "options": [
+          "True",
+          "False",
+          "None"
+        ],
+        "answer": "True",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "not flips False to True.",
+        "points": 1
+      }
+    ]
+  },
+  "14": {
+    "source_pdf": "Python-Module-04-Making-Decisions.pdf",
+    "source_lesson_title": "The if Statement",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "When does the indented code under an if run?",
+        "options": [
+          "Always",
+          "Only when the condition is True",
+          "Only when the condition is False"
+        ],
+        "answer": "Only when the condition is True",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "The indented code runs only when the condition is True.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does the un-indented line after an if do?",
+        "options": [
+          "Runs only when True",
+          "Runs every time",
+          "Causes an error"
+        ],
+        "answer": "Runs every time",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Lines without indentation run every time.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What ends an if block?",
+        "options": [
+          "A semicolon",
+          "Returning to the original indentation",
+          "The word end"
+        ],
+        "answer": "Returning to the original indentation",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Going back to the original indentation ends the block.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the value of temperature > 30 when temperature is 20?",
+        "options": [
+          "True",
+          "False",
+          "20"
+        ],
+        "answer": "False",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "20 is not greater than 30, so the result is False.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What error does wrong indentation cause?",
+        "options": [
+          "IndentationError",
+          "TypeError",
+          "NameError"
+        ],
+        "answer": "IndentationError",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Wrong indentation causes an IndentationError.",
+        "points": 1
+      }
+    ]
+  },
+  "15": {
+    "source_pdf": "Python-Module-04-Making-Decisions.pdf",
+    "source_lesson_title": "The if-else Statement",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "When does the else block run?",
+        "options": [
+          "When the if condition is True",
+          "When the if condition is False",
+          "Always"
+        ],
+        "answer": "When the if condition is False",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "The else block runs when the if condition is False.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed for marks = 45 in the pass or fail program?",
+        "options": [
+          "Pass",
+          "Fail",
+          "Nothing"
+        ],
+        "answer": "Fail",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "45 is below 50, so the output is Fail.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which operator checks even numbers using remainder?",
+        "options": [
+          "//",
+          "%",
+          "**"
+        ],
+        "answer": "%",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "% gives the remainder, which tells even from odd.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many blocks can run in an if-else?",
+        "options": [
+          "Both",
+          "Exactly one",
+          "None"
+        ],
+        "answer": "Exactly one",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Exactly one block runs.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Does else need its own condition?",
+        "options": [
+          "Yes, always",
+          "No, it runs when the if is False",
+          "Only in loops"
+        ],
+        "answer": "No, it runs when the if is False",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "else has no condition of its own.",
+        "points": 1
+      }
+    ]
+  },
+  "16": {
+    "source_pdf": "Python-Module-04-Making-Decisions.pdf",
+    "source_lesson_title": "Multiple Choices: if-elif-else",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does elif mean?",
+        "options": [
+          "else if",
+          "end if",
+          "every if"
+        ],
+        "answer": "else if",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "elif means else if.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In what order does Python check if-elif conditions?",
+        "options": [
+          "Bottom to top",
+          "Top to bottom, stopping at the first True",
+          "All at once"
+        ],
+        "answer": "Top to bottom, stopping at the first True",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Python stops at the first True condition.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed for score = 82 when the grade checks run in order from 90 down?",
+        "options": [
+          "Grade A",
+          "Grade B",
+          "Grade F"
+        ],
+        "answer": "Grade B",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "82 is at least 75, so Grade B.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "When does the else block in an if-elif-else run?",
+        "options": [
+          "When all conditions above are False",
+          "Always",
+          "When the first condition is True"
+        ],
+        "answer": "When all conditions above are False",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "else runs only when nothing above was True.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Why does the order of conditions matter?",
+        "options": [
+          "It does not matter",
+          "The first True condition wins, so later ones may never run",
+          "Python sorts them first"
+        ],
+        "answer": "The first True condition wins, so later ones may never run",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "The first True condition wins, so the order decides the result.",
+        "points": 1
+      }
+    ]
+  },
+  "17": {
+    "source_pdf": "Python-Module-05-Loops-and-Recursion.pdf",
+    "source_lesson_title": "The while Loop",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "When does a while loop stop?",
+        "options": [
+          "When the condition becomes False",
+          "After one repeat",
+          "When the program ends"
+        ],
+        "answer": "When the condition becomes False",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "The loop stops when its condition is False.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is an infinite loop?",
+        "options": [
+          "A loop that runs exactly once",
+          "A loop whose condition never becomes False",
+          "A loop with no code"
+        ],
+        "answer": "A loop whose condition never becomes False",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Infinite loops never stop because the condition never becomes False.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by the counting example, the number of lines?",
+        "options": [
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "4",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "The output has 3 count lines plus Done, which is 4 lines.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you stop a runaway program in the terminal?",
+        "options": [
+          "Ctrl + C",
+          "Ctrl + Z only",
+          "Restart Python"
+        ],
+        "answer": "Ctrl + C",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Ctrl + C stops a running program.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What must you change inside a loop to avoid an infinite loop?",
+        "options": [
+          "The print statement",
+          "Something that makes the condition False eventually",
+          "The indentation"
+        ],
+        "answer": "Something that makes the condition False eventually",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Update the variable that controls the condition.",
+        "points": 1
+      }
+    ]
+  },
+  "18": {
+    "source_pdf": "Python-Module-05-Loops-and-Recursion.pdf",
+    "source_lesson_title": "The for Loop and range()",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does range(5) produce?",
+        "options": [
+          "1 to 5",
+          "0 to 4",
+          "0 to 5"
+        ],
+        "answer": "0 to 4",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "range(5) produces 0 to 4.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What numbers does range(2, 10, 3) produce?",
+        "options": [
+          "2, 5, 8",
+          "2, 3, 4",
+          "3, 6, 9"
+        ],
+        "answer": "2, 5, 8",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Start at 2, add 3 each time, stop before 10: 2, 5, 8.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which loop is best when you know how many times to repeat?",
+        "options": [
+          "for",
+          "while",
+          "Neither"
+        ],
+        "answer": "for",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "for is best for a known number of repeats.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does the for loop do with each item in a list?",
+        "options": [
+          "Skips it",
+          "Runs the loop body once for it",
+          "Deletes it"
+        ],
+        "answer": "Runs the loop body once for it",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "The loop body runs once for each item.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by for i in range(3): print(i)?",
+        "options": [
+          "1 2 3",
+          "0 1 2",
+          "3 3 3"
+        ],
+        "answer": "0 1 2",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "range(3) produces 0, 1, 2.",
+        "points": 1
+      }
+    ]
+  },
+  "19": {
+    "source_pdf": "Python-Module-05-Loops-and-Recursion.pdf",
+    "source_lesson_title": "break and continue",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does break do?",
+        "options": [
+          "Skips one step",
+          "Stops the loop completely",
+          "Restarts the loop"
+        ],
+        "answer": "Stops the loop completely",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "break stops the loop.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does continue do?",
+        "options": [
+          "Stops the loop",
+          "Skips the rest of the current step and moves on",
+          "Prints a message"
+        ],
+        "answer": "Skips the rest of the current step and moves on",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "continue skips to the next step.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by the example for n in 1 to 7 with skip 3 and stop at 6?",
+        "options": [
+          "1 2 3 4 5",
+          "1 2 4 5",
+          "1 2 4 5 6"
+        ],
+        "answer": "1 2 4 5",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "3 is skipped and 6 stops the loop, so the output is 1 2 4 5.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where is break usually placed?",
+        "options": [
+          "Outside any loop",
+          "Inside a loop, usually after an if",
+          "At the top of the file"
+        ],
+        "answer": "Inside a loop, usually after an if",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "break and continue live inside loops.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Does the code after a loop run after break?",
+        "options": [
+          "No, never",
+          "Yes, the first line after the loop runs",
+          "Only if there is an else"
+        ],
+        "answer": "Yes, the first line after the loop runs",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Execution continues after the loop.",
+        "points": 1
+      }
+    ]
+  },
+  "20": {
+    "source_pdf": "Python-Module-05-Loops-and-Recursion.pdf",
+    "source_lesson_title": "Recursion: Functions That Call",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is a base case?",
+        "options": [
+          "The first line of the file",
+          "The condition that stops the recursion",
+          "The function name"
+        ],
+        "answer": "The condition that stops the recursion",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "The base case stops the recursion.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by factorial(5)?",
+        "options": [
+          "25",
+          "120",
+          "5"
+        ],
+        "answer": "120",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "5! = 120.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What happens with no base case?",
+        "options": [
+          "The function returns 0",
+          "A RecursionError occurs",
+          "Nothing"
+        ],
+        "answer": "A RecursionError occurs",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Without a base case, the calls never stop.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does a recursive function do?",
+        "options": [
+          "Calls another file",
+          "Calls itself on a smaller problem",
+          "Runs only once"
+        ],
+        "answer": "Calls itself on a smaller problem",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Each call works on a smaller version of the problem.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by countdown(2) from the example?",
+        "options": [
+          "2 1 Liftoff!",
+          "2 1 0",
+          "Liftoff! only"
+        ],
+        "answer": "2 1 Liftoff!",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "It prints 2, then 1, then Liftoff!.",
+        "points": 1
+      }
+    ]
+  },
+  "21": {
+    "source_pdf": "Python-Module-06-Strings-and-Arrays.pdf",
+    "source_lesson_title": "String Basics and Slices",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the index of the first character?",
+        "options": [
+          "1",
+          "0",
+          "-1"
+        ],
+        "answer": "0",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Counting starts at 0.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does word[-1] give?",
+        "options": [
+          "The first character",
+          "The last character",
+          "An error"
+        ],
+        "answer": "The last character",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "-1 is the last character.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is \"Python\"[0:3]?",
+        "options": [
+          "Pyt",
+          "Pyth",
+          "Py"
+        ],
+        "answer": "Pyt",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Characters 0, 1, and 2 give Pyt.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does len(\"Python\") return?",
+        "options": [
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": "6",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Python has six characters.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Is the stop number in a slice included?",
+        "options": [
+          "Yes",
+          "No",
+          "Only with a negative index"
+        ],
+        "answer": "No",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "The stop position is excluded.",
+        "points": 1
+      }
+    ]
+  },
+  "22": {
+    "source_pdf": "Python-Module-06-Strings-and-Arrays.pdf",
+    "source_lesson_title": "Strings Are Immutable",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does immutable mean?",
+        "options": [
+          "Cannot be changed",
+          "Can be changed freely",
+          "Is a number"
+        ],
+        "answer": "Cannot be changed",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Immutable means it cannot be changed in place.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What happens when you run s[0] = \"H\" on a string?",
+        "options": [
+          "It works",
+          "A TypeError occurs",
+          "It deletes the string"
+        ],
+        "answer": "A TypeError occurs",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Strings do not support item assignment.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does s.upper() do to the original s?",
+        "options": [
+          "Changes it",
+          "Nothing; it returns a new string",
+          "Deletes it"
+        ],
+        "answer": "Nothing; it returns a new string",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "The original stays the same.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do you change the first letter of a string?",
+        "options": [
+          "Build a new string with slices",
+          "s[0] = \"H\"",
+          "Use print"
+        ],
+        "answer": "Build a new string with slices",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Build a new string from slices.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by s = \"hello\", then t = s.upper(), then print(s)?",
+        "options": [
+          "HELLO",
+          "hello",
+          "An error"
+        ],
+        "answer": "hello",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "s is still hello.",
+        "points": 1
+      }
+    ]
+  },
+  "23": {
+    "source_pdf": "Python-Module-06-Strings-and-Arrays.pdf",
+    "source_lesson_title": "String Methods and the string Module",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does strip() remove?",
+        "options": [
+          "Letters",
+          "Spaces at the start and end",
+          "All numbers"
+        ],
+        "answer": "Spaces at the start and end",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "strip() removes surrounding spaces.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does \"a,b\".split(\",\") return?",
+        "options": [
+          "['a', 'b']",
+          "a,b",
+          "['a,b']"
+        ],
+        "answer": "['a', 'b']",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "split() returns a list of parts.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does \"-\".join([\"x\",\"y\"]) give?",
+        "options": [
+          "x-y",
+          "-xy-",
+          "xy"
+        ],
+        "answer": "x-y",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "join() puts the separator between items.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does find(\"B\") return for \"ABC\"?",
+        "options": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "answer": "1",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "B is at index 1.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which line correctly imports the string module?",
+        "options": [
+          "import string",
+          "include string",
+          "string.import()"
+        ],
+        "answer": "import string",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "import string is the correct import.",
+        "points": 1
+      }
+    ]
+  },
+  "24": {
+    "source_pdf": "Python-Module-06-Strings-and-Arrays.pdf",
+    "source_lesson_title": "Arrays with the array Module",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the main difference between an array and a list?",
+        "options": [
+          "Arrays hold one type of value",
+          "Lists cannot hold numbers",
+          "Arrays cannot be printed"
+        ],
+        "answer": "Arrays hold one type of value",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Arrays hold values of one type.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does the letter 'i' in array.array('i', ...) mean?",
+        "options": [
+          "Integer",
+          "Input",
+          "Item"
+        ],
+        "answer": "Integer",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "i stands for integer.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is nums[1] for [10, 20, 30]?",
+        "options": [
+          "10",
+          "20",
+          "30"
+        ],
+        "answer": "20",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Index 1 is the second element, 20.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which method adds a value to the end of an array?",
+        "options": [
+          "add()",
+          "append()",
+          "push()"
+        ],
+        "answer": "append()",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "append() adds to the end.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What must you do before using the array module?",
+        "options": [
+          "Install it with pip",
+          "Import it with import array",
+          "Create a class"
+        ],
+        "answer": "Import it with import array",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "Use import array.",
+        "points": 1
+      }
+    ]
+  },
+  "25": {
+    "source_pdf": "Python-Module-07-Lists-Tuples-and-Dictionaries.pdf",
+    "source_lesson_title": "Lists: Basics, Methods, and Loops",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What brackets are used for a list?",
+        "options": [
+          "( )",
+          "[ ]",
+          "{ }"
+        ],
+        "answer": "[ ]",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Lists use square brackets.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does fruits.append(\"grape\") do?",
+        "options": [
+          "Adds grape to the start",
+          "Adds grape to the end",
+          "Removes grape"
+        ],
+        "answer": "Adds grape to the end",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "append() adds to the end.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does pop() return?",
+        "options": [
+          "The first item",
+          "The last item, and removes it",
+          "The list length"
+        ],
+        "answer": "The last item, and removes it",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "pop() removes and returns the last item.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(fruits[1:]) for [\"apple\",\"mango\",\"banana\"]?",
+        "options": [
+          "['mango', 'banana']",
+          "['apple', 'mango']",
+          "mango"
+        ],
+        "answer": "['mango', 'banana']",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "The slice starts at index 1 and goes to the end.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does len(fruits) give?",
+        "options": [
+          "The number of items",
+          "The first item",
+          "The index of the last item"
+        ],
+        "answer": "The number of items",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "len() counts items. Python Programming: From Zero to Confident Coder Page 3",
+        "points": 1
+      }
+    ]
+  },
+  "26": {
+    "source_pdf": "Python-Module-07-Lists-Tuples-and-Dictionaries.pdf",
+    "source_lesson_title": "Aliasing, Cloning, and List",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is aliasing?",
+        "options": [
+          "Copying a list",
+          "Two names pointing to the same list",
+          "Deleting a list"
+        ],
+        "answer": "Two names pointing to the same list",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Aliasing means two names refer to one list.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which makes an independent copy of a?",
+        "options": [
+          "b = a",
+          "b = a[:]",
+          "b = a.name"
+        ],
+        "answer": "b = a[:]",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "a[:] creates an independent clone.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(squares) in the example?",
+        "options": [
+          "[1, 4, 9, 16, 25]",
+          "[1, 2, 3, 4, 5]",
+          "[25, 16, 9, 4, 1]"
+        ],
+        "answer": "[1, 4, 9, 16, 25]",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "The squares of 1 to 5.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does [x for x in range(3)] give?",
+        "options": [
+          "[0, 1, 2]",
+          "[1, 2, 3]",
+          "[3]"
+        ],
+        "answer": "[0, 1, 2]",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "range(3) gives 0, 1, 2.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the pattern of a list comprehension?",
+        "options": [
+          "[expression for item in sequence]",
+          "(item in list)",
+          "{item: value}"
+        ],
+        "answer": "[expression for item in sequence]",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "This is the list comprehension pattern.",
+        "points": 1
+      }
+    ]
+  },
+  "27": {
+    "source_pdf": "Python-Module-07-Lists-Tuples-and-Dictionaries.pdf",
+    "source_lesson_title": "Tuples: Fixed Groups of Values",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which brackets create a tuple?",
+        "options": [
+          "[ ]",
+          "( )",
+          "{ }"
+        ],
+        "answer": "( )",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Tuples use round brackets.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Can you change a tuple item after creating it?",
+        "options": [
+          "Yes",
+          "No",
+          "Only numbers"
+        ],
+        "answer": "No",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "Tuples are immutable.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(x, y) after x, y = (4, 9)?",
+        "options": [
+          "4 9",
+          "(4, 9)",
+          "13"
+        ],
+        "answer": "4 9",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Unpacking assigns each value to a variable.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does a function returning a, b give?",
+        "options": [
+          "A tuple",
+          "Two strings",
+          "A list only"
+        ],
+        "answer": "A tuple",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Returning several values gives a tuple.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(tuple(x * 2 for x in range(3)))?",
+        "options": [
+          "(0, 2, 4)",
+          "[0, 2, 4]",
+          "(2, 4, 6)"
+        ],
+        "answer": "(0, 2, 4)",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "range(3) gives 0, 1, 2, doubled to 0, 2, 4. Python Programming: From Zero to Confident Coder Page 9",
+        "points": 1
+      }
+    ]
+  },
+  "28": {
+    "source_pdf": "Python-Module-07-Lists-Tuples-and-Dictionaries.pdf",
+    "source_lesson_title": "Dictionaries: Values by Key",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which brackets create a dictionary?",
+        "options": [
+          "[ ]",
+          "( )",
+          "{ }"
+        ],
+        "answer": "{ }",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "Dictionaries use curly brackets.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does a dictionary store?",
+        "options": [
+          "Key and value pairs",
+          "Only numbers",
+          "Characters in order"
+        ],
+        "answer": "Key and value pairs",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "A dictionary stores key and value pairs.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does student.get(\"phone\", \"not given\") return if phone is missing?",
+        "options": [
+          "An error",
+          "not given",
+          "None only"
+        ],
+        "answer": "not given",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "get() returns the default when the key is missing.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is printed by print(squares) for the comprehension with 1 to 3?",
+        "options": [
+          "{1: 1, 2: 4, 3: 9}",
+          "[1, 4, 9]",
+          "{1, 4, 9}"
+        ],
+        "answer": "{1: 1, 2: 4, 3: 9}",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Each number maps to its square.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which method lets you loop over keys and values together?",
+        "options": [
+          "items()",
+          "pop()",
+          "append()"
+        ],
+        "answer": "items()",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "items() gives keys and values together.",
+        "points": 1
+      }
+    ]
+  },
+  "29": {
+    "source_pdf": "Python-Module-08-Files-Errors-and-Modules.pdf",
+    "source_lesson_title": "Reading and Writing Text Files",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which mode creates or replaces a file for writing?",
+        "options": [
+          "\"r\"",
+          "\"w\"",
+          "\"a\""
+        ],
+        "answer": "\"w\"",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "\"w\" writes, replacing the file if it exists.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does with open(...) do that is useful?",
+        "options": [
+          "It closes the file automatically",
+          "It makes the file bigger",
+          "It deletes the file"
+        ],
+        "answer": "It closes the file automatically",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "The with block closes the file even after errors.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which mode adds text to the end of an existing file?",
+        "options": [
+          "\"w\"",
+          "\"a\"",
+          "\"r\""
+        ],
+        "answer": "\"a\"",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "\"a\" appends to the end.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does \\n mean inside a string?",
+        "options": [
+          "A new line",
+          "A number",
+          "Nothing"
+        ],
+        "answer": "A new line",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "\\n starts a new line.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does line.strip() remove?",
+        "options": [
+          "The first letter",
+          "Extra spaces and the newline at the end",
+          "The whole line"
+        ],
+        "answer": "Extra spaces and the newline at the end",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "strip() removes surrounding spaces and newlines.",
+        "points": 1
+      }
+    ]
+  },
+  "30": {
+    "source_pdf": "Python-Module-08-Files-Errors-and-Modules.pdf",
+    "source_lesson_title": "Command-Line Arguments",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which module gives access to command-line arguments?",
+        "options": [
+          "sys",
+          "math",
+          "time"
+        ],
+        "answer": "sys",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "The sys module provides sys.argv.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is sys.argv[0]?",
+        "options": [
+          "The first argument you typed",
+          "The script name",
+          "The number of arguments"
+        ],
+        "answer": "The script name",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "The script name is at index 0.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the first real argument in sys.argv?",
+        "options": [
+          "sys.argv[0]",
+          "sys.argv[1]",
+          "sys.argv[2]"
+        ],
+        "answer": "sys.argv[1]",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "The first real argument is at index 1.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "For python greet.py Ravi, what does sys.argv[1] contain?",
+        "options": [
+          "greet.py",
+          "Ravi",
+          "python"
+        ],
+        "answer": "Ravi",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "Ravi is the first argument after the script name.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does len(sys.argv) < 2 test?",
+        "options": [
+          "Whether a name was given",
+          "The file size",
+          "The Python version"
+        ],
+        "answer": "Whether a name was given",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "It checks whether at least one argument was given.",
+        "points": 1
+      }
+    ]
+  },
+  "31": {
+    "source_pdf": "Python-Module-08-Files-Errors-and-Modules.pdf",
+    "source_lesson_title": "Errors and Exceptions",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which block holds code that might cause an error?",
+        "options": [
+          "try",
+          "finally",
+          "def"
+        ],
+        "answer": "try",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "try holds the code that might fail.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which block runs when an error is caught?",
+        "options": [
+          "except",
+          "with",
+          "elif"
+        ],
+        "answer": "except",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "except handles the error.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the message for 10 / 0?",
+        "options": [
+          "division by zero",
+          "NameError",
+          "Infinity"
+        ],
+        "answer": "division by zero",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "Python reports division by zero.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "When does a finally block run?",
+        "options": [
+          "Only when an error happens",
+          "Always",
+          "Never"
+        ],
+        "answer": "Always",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "finally always runs.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What error does int(\"abc\") cause?",
+        "options": [
+          "TypeError",
+          "ValueError",
+          "NameError"
+        ],
+        "answer": "ValueError",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "int(\"abc\") raises a ValueError.",
+        "points": 1
+      }
+    ]
+  },
+  "32": {
+    "source_pdf": "Python-Module-08-Files-Errors-and-Modules.pdf",
+    "source_lesson_title": "Modules and Packages",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What keyword brings a module into a program?",
+        "options": [
+          "include",
+          "import",
+          "use"
+        ],
+        "answer": "import",
+        "hint": "Recall the main definition introduced in this lesson.",
+        "explanation": "import brings in a module.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is math.sqrt(16)?",
+        "options": [
+          "4",
+          "4.0",
+          "16"
+        ],
+        "answer": "4.0",
+        "hint": "Look at the syntax or symbol used in the worked example.",
+        "explanation": "sqrt returns a float, so the answer is 4.0.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is a package?",
+        "options": [
+          "A collection of modules you can install",
+          "A type of loop",
+          "A kind of variable"
+        ],
+        "answer": "A collection of modules you can install",
+        "hint": "Trace the values one step at a time before choosing.",
+        "explanation": "A package is a collection of modules you can install.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which tool installs packages?",
+        "options": [
+          "pip",
+          "print",
+          "pop"
+        ],
+        "answer": "pip",
+        "hint": "Compare the options with the rule explained in the lesson notes.",
+        "explanation": "pip installs packages.",
+        "points": 1
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a correct way to import only factorial?",
+        "options": [
+          "from math import factorial",
+          "import factorial from math",
+          "math.factorial import"
+        ],
+        "answer": "from math import factorial",
+        "hint": "Apply the same idea to a small example of your own.",
+        "explanation": "from module import name is the correct syntax. Python Programming: From Zero to Confident Coder Page 10",
+        "points": 1
+      }
+    ]
+  }
+}

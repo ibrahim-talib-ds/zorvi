@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "06-operators-and-precedence",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is 7 // 2?",
+      "options": [
+        "3.5",
+        "3",
+        "4"
+      ],
+      "answer": "3",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Floor division keeps only the whole part: 3.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is 7 % 2?",
+      "options": [
+        "0",
+        "1",
+        "3"
+      ],
+      "answer": "1",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "7 divided by 2 leaves a remainder of 1.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is 2 + 3 * 4?",
+      "options": [
+        "20",
+        "14",
+        "24"
+      ],
+      "answer": "14",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Multiplication happens first: 3 * 4 = 12, then 2 + 12 = 14.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is 2 ** 3?",
+      "options": [
+        "6",
+        "5",
+        "8"
+      ],
+      "answer": "8",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "2 to the power of 3 is 8.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is (2 + 3) * 4?",
+      "options": [
+        "14",
+        "20",
+        "11"
+      ],
+      "answer": "20",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Brackets first: 5 * 4 = 20.",
+      "points": 1
+    }
+  ]
+}

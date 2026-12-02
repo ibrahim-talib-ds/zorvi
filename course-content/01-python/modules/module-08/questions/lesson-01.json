@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "29-reading-and-writing-text-files",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which mode creates or replaces a file for writing?",
+      "options": [
+        "\"r\"",
+        "\"w\"",
+        "\"a\""
+      ],
+      "answer": "\"w\"",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "\"w\" writes, replacing the file if it exists.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does with open(...) do that is useful?",
+      "options": [
+        "It closes the file automatically",
+        "It makes the file bigger",
+        "It deletes the file"
+      ],
+      "answer": "It closes the file automatically",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "The with block closes the file even after errors.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which mode adds text to the end of an existing file?",
+      "options": [
+        "\"w\"",
+        "\"a\"",
+        "\"r\""
+      ],
+      "answer": "\"a\"",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "\"a\" appends to the end.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does \\n mean inside a string?",
+      "options": [
+        "A new line",
+        "A number",
+        "Nothing"
+      ],
+      "answer": "A new line",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "\\n starts a new line.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does line.strip() remove?",
+      "options": [
+        "The first letter",
+        "Extra spaces and the newline at the end",
+        "The whole line"
+      ],
+      "answer": "Extra spaces and the newline at the end",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "strip() removes surrounding spaces and newlines.",
+      "points": 1
+    }
+  ]
+}

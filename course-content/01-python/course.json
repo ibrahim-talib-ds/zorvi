@@ -1,0 +1,16 @@
+{
+  "title": "Python Programming: From Zero to Confident Coder",
+  "slug": "python-programming-from-zero-to-confident-coder",
+  "short_description": "Learn Python from your first command to functions, decisions, loops, data structures, files, errors and modules.",
+  "long_description": "A beginner-first Python course built around eight modules and 32 guided lessons. Start by installing Python and writing simple programs, then learn variables, data types, expressions, input, clean code, functions, decisions, loops, strings, arrays, lists, tuples, dictionaries, files, exceptions and modules. Each lesson uses plain explanations, small runnable examples, expected output, a practical task and five knowledge-check questions. The lessons are written as original teaching notes and follow the topics in the supplied eight-module course PDFs.",
+  "difficulty": "beginner",
+  "technologies": [
+    "Python 3",
+    "IDLE",
+    "Visual Studio Code",
+    "Terminal"
+  ],
+  "learning_path": "Programming and Data Science",
+  "estimated_hours": 18,
+  "duration_weeks": 8
+}

@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "25-lists-basics-methods-and-loops",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What brackets are used for a list?",
+      "options": [
+        "( )",
+        "[ ]",
+        "{ }"
+      ],
+      "answer": "[ ]",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Lists use square brackets.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does fruits.append(\"grape\") do?",
+      "options": [
+        "Adds grape to the start",
+        "Adds grape to the end",
+        "Removes grape"
+      ],
+      "answer": "Adds grape to the end",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "append() adds to the end.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does pop() return?",
+      "options": [
+        "The first item",
+        "The last item, and removes it",
+        "The list length"
+      ],
+      "answer": "The last item, and removes it",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "pop() removes and returns the last item.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(fruits[1:]) for [\"apple\",\"mango\",\"banana\"]?",
+      "options": [
+        "['mango', 'banana']",
+        "['apple', 'mango']",
+        "mango"
+      ],
+      "answer": "['mango', 'banana']",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "The slice starts at index 1 and goes to the end.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does len(fruits) give?",
+      "options": [
+        "The number of items",
+        "The first item",
+        "The index of the last item"
+      ],
+      "answer": "The number of items",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "len() counts items. Python Programming: From Zero to Confident Coder Page 3",
+      "points": 1
+    }
+  ]
+}

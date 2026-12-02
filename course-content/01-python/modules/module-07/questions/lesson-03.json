@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "27-tuples-fixed-groups-of-values",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which brackets create a tuple?",
+      "options": [
+        "[ ]",
+        "( )",
+        "{ }"
+      ],
+      "answer": "( )",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Tuples use round brackets.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Can you change a tuple item after creating it?",
+      "options": [
+        "Yes",
+        "No",
+        "Only numbers"
+      ],
+      "answer": "No",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Tuples are immutable.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(x, y) after x, y = (4, 9)?",
+      "options": [
+        "4 9",
+        "(4, 9)",
+        "13"
+      ],
+      "answer": "4 9",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Unpacking assigns each value to a variable.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does a function returning a, b give?",
+      "options": [
+        "A tuple",
+        "Two strings",
+        "A list only"
+      ],
+      "answer": "A tuple",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Returning several values gives a tuple.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(tuple(x * 2 for x in range(3)))?",
+      "options": [
+        "(0, 2, 4)",
+        "[0, 2, 4]",
+        "(2, 4, 6)"
+      ],
+      "answer": "(0, 2, 4)",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "range(3) gives 0, 1, 2, doubled to 0, 2, 4. Python Programming: From Zero to Confident Coder Page 9",
+      "points": 1
+    }
+  ]
+}

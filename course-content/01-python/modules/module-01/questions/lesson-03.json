@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "03-variables-storing-values",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does = do in age = 20?",
+      "options": [
+        "Checks if age equals 20",
+        "Stores 20 in the variable age",
+        "Deletes age"
+      ],
+      "answer": "Stores 20 in the variable age",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "= stores the value on the right in the variable on the left.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which variable name is NOT allowed?",
+      "options": [
+        "total_marks",
+        "1item",
+        "score"
+      ],
+      "answer": "1item",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Names cannot start with a digit.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Are Name and name the same variable?",
+      "options": [
+        "Yes",
+        "No, Python is case-sensitive",
+        "Only in lists"
+      ],
+      "answer": "No, Python is case-sensitive",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Python is case-sensitive.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed after x = 5 then x = x + 2, then print(x)?",
+      "options": [
+        "5",
+        "7",
+        "52"
+      ],
+      "answer": "7",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "5 + 2 = 7. Python Programming: From Zero to Confident Coder Page 9",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which name is the clearest?",
+      "options": [
+        "x",
+        "a1",
+        "student_age"
+      ],
+      "answer": "student_age",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Clear names make code easier to read.",
+      "points": 1
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "lesson_number": 12,
+  "slug": "12-scope-and-flow-of-execution",
+  "title": "Scope and Flow of Execution",
+  "description": "Trace the order of execution and understand local and global variables.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Trace a function call",
+    "Define local and global scope",
+    "Explain why local names do not automatically change global values",
+    "Use function composition"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "count = 10\n\ndef show_count():\n    count = 5\n    print(\"inside:\", count)\n\nshow_count()\nprint(\"outside:\", count)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Scope and Flow of Execution",
+    "instructions": "Create a global variable named `price` and a function with a local variable that has the same name. Print both values. Then compose `triple()` and `add_one()`.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

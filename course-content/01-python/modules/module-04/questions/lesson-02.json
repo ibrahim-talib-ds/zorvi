@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "14-the-if-statement",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "When does the indented code under an if run?",
+      "options": [
+        "Always",
+        "Only when the condition is True",
+        "Only when the condition is False"
+      ],
+      "answer": "Only when the condition is True",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "The indented code runs only when the condition is True.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does the un-indented line after an if do?",
+      "options": [
+        "Runs only when True",
+        "Runs every time",
+        "Causes an error"
+      ],
+      "answer": "Runs every time",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Lines without indentation run every time.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What ends an if block?",
+      "options": [
+        "A semicolon",
+        "Returning to the original indentation",
+        "The word end"
+      ],
+      "answer": "Returning to the original indentation",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Going back to the original indentation ends the block.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the value of temperature > 30 when temperature is 20?",
+      "options": [
+        "True",
+        "False",
+        "20"
+      ],
+      "answer": "False",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "20 is not greater than 30, so the result is False.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What error does wrong indentation cause?",
+      "options": [
+        "IndentationError",
+        "TypeError",
+        "NameError"
+      ],
+      "answer": "IndentationError",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Wrong indentation causes an IndentationError.",
+      "points": 1
+    }
+  ]
+}

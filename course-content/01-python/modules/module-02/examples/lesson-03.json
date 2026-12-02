@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "07-getting-input-and-changing-types",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in getting input and changing types. Run it and compare the output with the explanation in the lesson.",
+      "code": "name = input(\"What is your name? \")\nprint(\"Hello,\", name)",
+      "language": "python",
+      "expected_output": "If the user types Amina:\nHello, Amina"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "age_text = input(\"How old are you? \")\nage = int(age_text)\nprint(\"Next year you will be\", age + 1)",
+      "language": "python",
+      "expected_output": "If the user types 19:\nNext year you will be 20"
+    }
+  ]
+}

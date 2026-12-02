@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "23-string-methods-and-the-string-module",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in string methods and the string module. Run it and compare the output with the explanation in the lesson.",
+      "code": "text = \"  Python Is Fun  \"\nprint(text.strip())\nprint(text.strip().lower())\nprint(\"a,b,c\".split(\",\"))",
+      "language": "python",
+      "expected_output": "Python Is Fun\npython is fun\n['a', 'b', 'c']"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "words = [\"learn\", \"python\"]\nprint(\"-\".join(words))\nprint(\"ABC\".find(\"B\"))",
+      "language": "python",
+      "expected_output": "learn-python\n1"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "03-variables-storing-values",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in variables: storing values. Run it and compare the output with the explanation in the lesson.",
+      "code": "student_name = \"Amina\"\nstudent_age = 19\nprint(student_name, \"is\", student_age, \"years old\")",
+      "language": "python",
+      "expected_output": "Amina is 19 years old"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "score = 10\nprint(score)\nscore = score + 5\nprint(score)",
+      "language": "python",
+      "expected_output": "10\n15"
+    }
+  ]
+}

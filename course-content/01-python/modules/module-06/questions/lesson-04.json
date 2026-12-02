@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "24-arrays-with-the-array-module",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main difference between an array and a list?",
+      "options": [
+        "Arrays hold one type of value",
+        "Lists cannot hold numbers",
+        "Arrays cannot be printed"
+      ],
+      "answer": "Arrays hold one type of value",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Arrays hold values of one type.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does the letter 'i' in array.array('i', ...) mean?",
+      "options": [
+        "Integer",
+        "Input",
+        "Item"
+      ],
+      "answer": "Integer",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "i stands for integer.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is nums[1] for [10, 20, 30]?",
+      "options": [
+        "10",
+        "20",
+        "30"
+      ],
+      "answer": "20",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Index 1 is the second element, 20.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which method adds a value to the end of an array?",
+      "options": [
+        "add()",
+        "append()",
+        "push()"
+      ],
+      "answer": "append()",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "append() adds to the end.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What must you do before using the array module?",
+      "options": [
+        "Install it with pip",
+        "Import it with import array",
+        "Create a class"
+      ],
+      "answer": "Import it with import array",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Use import array.",
+      "points": 1
+    }
+  ]
+}

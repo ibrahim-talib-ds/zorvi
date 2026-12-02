@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "19-break-and-continue",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does break do?",
+      "options": [
+        "Skips one step",
+        "Stops the loop completely",
+        "Restarts the loop"
+      ],
+      "answer": "Stops the loop completely",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "break stops the loop.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does continue do?",
+      "options": [
+        "Stops the loop",
+        "Skips the rest of the current step and moves on",
+        "Prints a message"
+      ],
+      "answer": "Skips the rest of the current step and moves on",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "continue skips to the next step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by the example for n in 1 to 7 with skip 3 and stop at 6?",
+      "options": [
+        "1 2 3 4 5",
+        "1 2 4 5",
+        "1 2 4 5 6"
+      ],
+      "answer": "1 2 4 5",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "3 is skipped and 6 stops the loop, so the output is 1 2 4 5.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Where is break usually placed?",
+      "options": [
+        "Outside any loop",
+        "Inside a loop, usually after an if",
+        "At the top of the file"
+      ],
+      "answer": "Inside a loop, usually after an if",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "break and continue live inside loops.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Does the code after a loop run after break?",
+      "options": [
+        "No, never",
+        "Yes, the first line after the loop runs",
+        "Only if there is an else"
+      ],
+      "answer": "Yes, the first line after the loop runs",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Execution continues after the loop.",
+      "points": 1
+    }
+  ]
+}

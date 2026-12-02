@@ -1,0 +1,23 @@
+{
+  "lesson_number": 29,
+  "slug": "29-reading-and-writing-text-files",
+  "title": "Reading and Writing Text Files",
+  "description": "Open text files, write and read content, and close files safely.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain read, write and append modes",
+    "Write text to a file",
+    "Read a file line by line",
+    "Use with to close files safely"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "with open(\"notes.txt\", \"w\") as file:\n    file.write(\"First line\\n\")\n    file.write(\"Second line\\n\")\n\nwith open(\"notes.txt\", \"r\") as file:\n    for line in file:\n        print(line.strip())",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Reading and Writing Text Files",
+    "instructions": "Write three favourite songs to `songs.txt`, one per line. Read the file and print each song. Then append one more song and read the file again.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "21-string-basics-and-slices",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the index of the first character?",
+      "options": [
+        "1",
+        "0",
+        "-1"
+      ],
+      "answer": "0",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Counting starts at 0.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does word[-1] give?",
+      "options": [
+        "The first character",
+        "The last character",
+        "An error"
+      ],
+      "answer": "The last character",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "-1 is the last character.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is \"Python\"[0:3]?",
+      "options": [
+        "Pyt",
+        "Pyth",
+        "Py"
+      ],
+      "answer": "Pyt",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Characters 0, 1, and 2 give Pyt.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does len(\"Python\") return?",
+      "options": [
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": "6",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Python has six characters.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Is the stop number in a slice included?",
+      "options": [
+        "Yes",
+        "No",
+        "Only with a negative index"
+      ],
+      "answer": "No",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "The stop position is excluded.",
+      "points": 1
+    }
+  ]
+}

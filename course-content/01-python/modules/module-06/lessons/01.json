@@ -1,0 +1,23 @@
+{
+  "lesson_number": 21,
+  "slug": "21-string-basics-and-slices",
+  "title": "String Basics and Slices",
+  "description": "Read individual characters and extract parts of a string with indexes and slices.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain string indexes",
+    "Use positive and negative indexes",
+    "Create slices",
+    "Use len()"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "word = \"Python\"\nprint(word[0])\nprint(word[-1])\nprint(word[0:3])\nprint(len(word))",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: String Basics and Slices",
+    "instructions": "Store your name in a variable. Print its first character, last character, first three characters and total length.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

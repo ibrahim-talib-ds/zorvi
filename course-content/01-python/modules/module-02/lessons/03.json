@@ -1,0 +1,23 @@
+{
+  "lesson_number": 7,
+  "slug": "07-getting-input-and-changing-types",
+  "title": "Getting Input and Changing Types",
+  "description": "Ask a user for information with input() and convert text into numbers.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Use input()",
+    "Explain why input() returns a string",
+    "Convert text with int() and float()",
+    "Convert values with str()"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "name = input(\"What is your name? \")\nprint(\"Hello,\", name)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Getting Input and Changing Types",
+    "instructions": "Ask for a person's name and age. Convert the age to an integer and print how old the person will be next year.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

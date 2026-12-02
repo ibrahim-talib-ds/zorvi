@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "15-the-if-else-statement",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "When does the else block run?",
+      "options": [
+        "When the if condition is True",
+        "When the if condition is False",
+        "Always"
+      ],
+      "answer": "When the if condition is False",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "The else block runs when the if condition is False.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed for marks = 45 in the pass or fail program?",
+      "options": [
+        "Pass",
+        "Fail",
+        "Nothing"
+      ],
+      "answer": "Fail",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "45 is below 50, so the output is Fail.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which operator checks even numbers using remainder?",
+      "options": [
+        "//",
+        "%",
+        "**"
+      ],
+      "answer": "%",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "% gives the remainder, which tells even from odd.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How many blocks can run in an if-else?",
+      "options": [
+        "Both",
+        "Exactly one",
+        "None"
+      ],
+      "answer": "Exactly one",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Exactly one block runs.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Does else need its own condition?",
+      "options": [
+        "Yes, always",
+        "No, it runs when the if is False",
+        "Only in loops"
+      ],
+      "answer": "No, it runs when the if is False",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "else has no condition of its own.",
+      "points": 1
+    }
+  ]
+}

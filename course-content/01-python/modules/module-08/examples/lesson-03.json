@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "31-errors-and-exceptions",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in errors and exceptions. Run it and compare the output with the explanation in the lesson.",
+      "code": "try:\n    number = int(\"abc\")\nexcept ValueError:\n    print(\"That is not a valid number.\")",
+      "language": "python",
+      "expected_output": "That is not a valid number."
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "try:\n    result = 10 / 0\nexcept ZeroDivisionError as error:\n    print(\"Error:\", error)\nfinally:\n    print(\"Finished\")",
+      "language": "python",
+      "expected_output": "Error: division by zero\nFinished"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "17-the-while-loop",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in the while loop. Run it and compare the output with the explanation in the lesson.",
+      "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
+      "language": "python",
+      "expected_output": "1\n2\n3"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "password = \"\"\nwhile password != \"python123\":\n    password = input(\"Enter the practice password: \")\nprint(\"Access granted\")",
+      "language": "python",
+      "expected_output": "The loop continues until the user enters python123."
+    }
+  ]
+}

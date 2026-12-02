@@ -1,0 +1,61 @@
+{
+  "module_number": 8,
+  "title": "Files, Errors and Modules",
+  "description": "Read and write files, accept command-line arguments, handle exceptions, and reuse modules and packages.",
+  "learning_outcomes": [
+    "Read and write files, accept command-line arguments, handle exceptions, and reuse modules and packages.",
+    "Complete the lesson practice tasks using Python 3.",
+    "Check your understanding with lesson-specific questions."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 20,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "29-reading-and-writing-text-files",
+      "title": "Reading and Writing Text Files",
+      "description": "Open text files, write and read content, and close files safely.",
+      "duration_minutes": 30,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "30-command-line-arguments",
+      "title": "Command-Line Arguments",
+      "description": "Pass information to a program when it starts and read it with sys.argv.",
+      "duration_minutes": 30,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "31-errors-and-exceptions",
+      "title": "Errors and Exceptions",
+      "description": "Recognise common Python errors and handle expected problems with try and except.",
+      "duration_minutes": 30,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "32-modules-and-packages",
+      "title": "Modules and Packages",
+      "description": "Import reusable code from Python modules and understand how packages are installed.",
+      "duration_minutes": 30,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

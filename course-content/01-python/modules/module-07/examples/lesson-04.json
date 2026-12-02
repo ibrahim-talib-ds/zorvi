@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "28-dictionaries-values-by-key",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in dictionaries: values by key. Run it and compare the output with the explanation in the lesson.",
+      "code": "student = {\"name\": \"Amina\", \"age\": 19}\nprint(student[\"name\"])\nstudent[\"city\"] = \"Dushanbe\"\nprint(student.get(\"phone\", \"not given\"))",
+      "language": "python",
+      "expected_output": "Amina\nnot given"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "scores = {\"Math\": 90, \"Python\": 95}\nfor subject, score in scores.items():\n    print(subject, \"->\", score)",
+      "language": "python",
+      "expected_output": "Math -> 90\nPython -> 95"
+    }
+  ]
+}

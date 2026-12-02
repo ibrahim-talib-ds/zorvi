@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "22-strings-are-immutable",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does immutable mean?",
+      "options": [
+        "Cannot be changed",
+        "Can be changed freely",
+        "Is a number"
+      ],
+      "answer": "Cannot be changed",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Immutable means it cannot be changed in place.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What happens when you run s[0] = \"H\" on a string?",
+      "options": [
+        "It works",
+        "A TypeError occurs",
+        "It deletes the string"
+      ],
+      "answer": "A TypeError occurs",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Strings do not support item assignment.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does s.upper() do to the original s?",
+      "options": [
+        "Changes it",
+        "Nothing; it returns a new string",
+        "Deletes it"
+      ],
+      "answer": "Nothing; it returns a new string",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "The original stays the same.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How do you change the first letter of a string?",
+      "options": [
+        "Build a new string with slices",
+        "s[0] = \"H\"",
+        "Use print"
+      ],
+      "answer": "Build a new string with slices",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Build a new string from slices.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by s = \"hello\", then t = s.upper(), then print(s)?",
+      "options": [
+        "HELLO",
+        "hello",
+        "An error"
+      ],
+      "answer": "hello",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "s is still hello.",
+      "points": 1
+    }
+  ]
+}

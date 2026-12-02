@@ -1,0 +1,23 @@
+{
+  "lesson_number": 32,
+  "slug": "32-modules-and-packages",
+  "title": "Modules and Packages",
+  "description": "Import reusable code from Python modules and understand how packages are installed.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Define a module and a package",
+    "Import a complete module",
+    "Import one named function",
+    "Explain what pip does"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "import math\nprint(math.sqrt(16))\nprint(math.pi)\nprint(math.ceil(2.1))",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Modules and Packages",
+    "instructions": "Use `math.sqrt()` to calculate the square root of 49. Use `calendar.isleap()` to test 2100. Then write a short program that imports math and calculates the area of a circle with radius 3.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

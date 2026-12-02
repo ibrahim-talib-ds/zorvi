@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "08-clean-code-comments-and-style",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is a good comment?",
+      "options": [
+        "# add 1 to x",
+        "# add 1 because the list starts at zero",
+        "# print"
+      ],
+      "answer": "# add 1 because the list starts at zero",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "A useful comment explains why, not what.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does Python use to group lines of code?",
+      "options": [
+        "Curly brackets",
+        "Indentation",
+        "Semicolons only"
+      ],
+      "answer": "Indentation",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Indentation groups code blocks in Python.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which name is the clearest?",
+      "options": [
+        "sc",
+        "student_count",
+        "a"
+      ],
+      "answer": "student_count",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "student_count is clear and descriptive.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What error does print(Hello) cause?",
+      "options": [
+        "NameError",
+        "TypeError",
+        "No error"
+      ],
+      "answer": "NameError",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Hello is not defined, so Python raises a NameError.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which symbol compares two values?",
+      "options": [
+        "=",
+        "==",
+        "=>"
+      ],
+      "answer": "==",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "== compares values; = stores a value.",
+      "points": 1
+    }
+  ]
+}

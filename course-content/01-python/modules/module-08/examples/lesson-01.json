@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "29-reading-and-writing-text-files",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in reading and writing text files. Run it and compare the output with the explanation in the lesson.",
+      "code": "with open(\"notes.txt\", \"w\") as file:\n    file.write(\"First line\\n\")\n    file.write(\"Second line\\n\")\n\nwith open(\"notes.txt\", \"r\") as file:\n    for line in file:\n        print(line.strip())",
+      "language": "python",
+      "expected_output": "First line\nSecond line"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "with open(\"notes.txt\", \"a\") as file:\n    file.write(\"Added later\\n\")",
+      "language": "python",
+      "expected_output": "The new line is added to the end of notes.txt."
+    }
+  ]
+}

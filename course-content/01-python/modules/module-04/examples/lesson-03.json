@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "15-the-if-else-statement",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in the if-else statement. Run it and compare the output with the explanation in the lesson.",
+      "code": "marks = 45\nif marks >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+      "language": "python",
+      "expected_output": "Fail"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "age = 20\nif age >= 18:\n    print(\"Adult\")\nelse:\n    print(\"Minor\")",
+      "language": "python",
+      "expected_output": "Adult"
+    }
+  ]
+}

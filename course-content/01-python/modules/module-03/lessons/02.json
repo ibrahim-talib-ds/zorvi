@@ -1,0 +1,23 @@
+{
+  "lesson_number": 10,
+  "slug": "10-parameters-and-arguments",
+  "title": "Parameters and Arguments",
+  "description": "Pass information into functions using parameters and arguments.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Distinguish parameters from arguments",
+    "Pass positional arguments",
+    "Pass keyword arguments",
+    "Use default parameter values"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "def greet(name):\n    print(\"Hello,\", name)\n\ngreet(\"Amina\")\ngreet(\"Omar\")",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Parameters and Arguments",
+    "instructions": "Write `area(width, height)` to calculate a rectangle's area. Call it with positional arguments and keyword arguments. Give `height` a default value of 10.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

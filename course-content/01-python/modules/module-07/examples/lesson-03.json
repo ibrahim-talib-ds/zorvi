@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "27-tuples-fixed-groups-of-values",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in tuples: fixed groups of values. Run it and compare the output with the explanation in the lesson.",
+      "code": "point = (4, 9)\nx, y = point\nprint(x, y)\nprint(point[0])",
+      "language": "python",
+      "expected_output": "4 9\n4"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "def min_max(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = min_max([3, 8, 1, 6])\nprint(low, high)",
+      "language": "python",
+      "expected_output": "1 8"
+    }
+  ]
+}

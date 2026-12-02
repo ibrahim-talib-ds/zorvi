@@ -1,0 +1,23 @@
+{
+  "lesson_number": 9,
+  "slug": "09-defining-and-calling-functions",
+  "title": "Defining and Calling Functions",
+  "description": "Create a reusable function with def and run it by calling its name.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain why functions are useful",
+    "Define a function with def",
+    "Indent a function body",
+    "Call a function more than once"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "def greet():\n    print(\"Hello from a function!\")\n\ngreet()\ngreet()",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Defining and Calling Functions",
+    "instructions": "Write a function named `show_banner` that prints a line of stars. Call it three times. Then write a second function that prints your name.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

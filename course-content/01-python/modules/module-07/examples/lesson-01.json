@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "25-lists-basics-methods-and-loops",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in lists: basics, methods, and loops. Run it and compare the output with the explanation in the lesson.",
+      "code": "fruits = [\"apple\", \"mango\", \"banana\"]\nprint(fruits[0])\nfruits.append(\"grape\")\nfruits.insert(1, \"kiwi\")\nprint(fruits)",
+      "language": "python",
+      "expected_output": "apple\n['apple', 'kiwi', 'mango', 'banana', 'grape']"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "scores = [80, 90, 75]\nfor score in scores:\n    print(score)",
+      "language": "python",
+      "expected_output": "80\n90\n75"
+    }
+  ]
+}

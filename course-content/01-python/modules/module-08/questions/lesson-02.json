@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "30-command-line-arguments",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which module gives access to command-line arguments?",
+      "options": [
+        "sys",
+        "math",
+        "time"
+      ],
+      "answer": "sys",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "The sys module provides sys.argv.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is sys.argv[0]?",
+      "options": [
+        "The first argument you typed",
+        "The script name",
+        "The number of arguments"
+      ],
+      "answer": "The script name",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "The script name is at index 0.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the first real argument in sys.argv?",
+      "options": [
+        "sys.argv[0]",
+        "sys.argv[1]",
+        "sys.argv[2]"
+      ],
+      "answer": "sys.argv[1]",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "The first real argument is at index 1.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "For python greet.py Ravi, what does sys.argv[1] contain?",
+      "options": [
+        "greet.py",
+        "Ravi",
+        "python"
+      ],
+      "answer": "Ravi",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Ravi is the first argument after the script name.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does len(sys.argv) < 2 test?",
+      "options": [
+        "Whether a name was given",
+        "The file size",
+        "The Python version"
+      ],
+      "answer": "Whether a name was given",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "It checks whether at least one argument was given.",
+      "points": 1
+    }
+  ]
+}

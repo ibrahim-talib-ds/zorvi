@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "11-return-values-functions-that-give-back-results",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does return do?",
+      "options": [
+        "Prints a value",
+        "Sends a value back to the caller",
+        "Ends the program"
+      ],
+      "answer": "Sends a value back to the caller",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "return sends the value back to where the function was called. Python Programming: From Zero to Confident Coder Page 8",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(add(10, 5) * 2) if add returns the sum?",
+      "options": [
+        "15",
+        "30",
+        "25"
+      ],
+      "answer": "30",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "10 + 5 = 15, then 15 * 2 = 30.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does a function without return give back?",
+      "options": [
+        "0",
+        "None",
+        "An error"
+      ],
+      "answer": "None",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Without return, the function gives back None.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is the difference between print() and return?",
+      "options": [
+        "They are identical",
+        "print() shows output; return gives the value back for use",
+        "return shows output; print() gives the value back"
+      ],
+      "answer": "print() shows output; return gives the value back for use",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "print() shows output; return passes the value on for use.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which function correctly returns the square of n?",
+      "options": [
+        "def square(n): print(n * n)",
+        "def square(n): return n * n",
+        "def square(n): n * n"
+      ],
+      "answer": "def square(n): return n * n",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Only the version with return gives the value back.",
+      "points": 1
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "lesson_number": 20,
+  "slug": "20-recursion-functions-that-call-themselves",
+  "title": "Recursion: Functions That Call Themselves",
+  "description": "Understand recursive functions, their base case and their smaller repeated step.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Define recursion",
+    "Identify a base case",
+    "Identify the recursive step",
+    "Trace a small recursive example"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "def countdown(number):\n    if number == 0:\n        print(\"Done\")\n    else:\n        print(number)\n        countdown(number - 1)\n\ncountdown(3)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Recursion: Functions That Call Themselves",
+    "instructions": "Write a recursive countdown function from 5 to 1 with a base case that prints `Finished`. Explain which line moves the function toward its base case.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

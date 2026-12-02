@@ -1,0 +1,23 @@
+{
+  "lesson_number": 27,
+  "slug": "27-tuples-fixed-groups-of-values",
+  "title": "Tuples: Fixed Groups of Values",
+  "description": "Create tuples, unpack values and understand tuple immutability.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Create and read tuples",
+    "Unpack tuple values",
+    "Explain tuple immutability",
+    "Return multiple values from a function"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "point = (4, 9)\nx, y = point\nprint(x, y)\nprint(point[0])",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Tuples: Fixed Groups of Values",
+    "instructions": "Create a tuple containing your name and age, then unpack it into two variables. Write a function that returns the sum and average of a list of numbers.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

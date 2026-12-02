@@ -1,0 +1,23 @@
+{
+  "lesson_number": 17,
+  "slug": "17-the-while-loop",
+  "title": "The while Loop",
+  "description": "Repeat instructions while a condition remains True.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain when while is useful",
+    "Write a while loop",
+    "Update a loop variable",
+    "Recognise an infinite loop"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: The while Loop",
+    "instructions": "Use a while loop to print the numbers from 1 to 10. Then change the program so it counts down from 5 to 1.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

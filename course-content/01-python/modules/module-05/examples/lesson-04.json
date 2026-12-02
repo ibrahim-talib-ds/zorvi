@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "20-recursion-functions-that-call-themselves",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in recursion: functions that call themselves. Run it and compare the output with the explanation in the lesson.",
+      "code": "def countdown(number):\n    if number == 0:\n        print(\"Done\")\n    else:\n        print(number)\n        countdown(number - 1)\n\ncountdown(3)",
+      "language": "python",
+      "expected_output": "3\n2\n1\nDone"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "def factorial(number):\n    if number <= 1:\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(4))",
+      "language": "python",
+      "expected_output": "24"
+    }
+  ]
+}

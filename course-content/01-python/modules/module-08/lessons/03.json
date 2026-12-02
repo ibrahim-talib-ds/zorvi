@@ -1,0 +1,23 @@
+{
+  "lesson_number": 31,
+  "slug": "31-errors-and-exceptions",
+  "title": "Errors and Exceptions",
+  "description": "Recognise common Python errors and handle expected problems with try and except.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Recognise common exception types",
+    "Use try and except",
+    "Handle a specific exception",
+    "Explain finally"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "try:\n    number = int(\"abc\")\nexcept ValueError:\n    print(\"That is not a valid number.\")",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Errors and Exceptions",
+    "instructions": "Ask the user for a number and convert it to int inside a try block. Print a helpful message if the conversion fails. Then write a division example that handles division by zero.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

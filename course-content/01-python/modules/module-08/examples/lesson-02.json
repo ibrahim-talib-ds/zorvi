@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "30-command-line-arguments",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in command-line arguments. Run it and compare the output with the explanation in the lesson.",
+      "code": "# Run: python greet.py Amina\nimport sys\nname = sys.argv[1]\nprint(\"Hello,\", name)",
+      "language": "python",
+      "expected_output": "Hello, Amina"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "import sys\nif len(sys.argv) < 2:\n    print(\"Please give your name.\")\nelse:\n    print(\"Hello,\", sys.argv[1])",
+      "language": "python",
+      "expected_output": "Without an argument: Please give your name.\nWith Amina: Hello, Amina"
+    }
+  ]
+}

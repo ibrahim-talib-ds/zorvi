@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "06-operators-and-precedence",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in operators and precedence. Run it and compare the output with the explanation in the lesson.",
+      "code": "print(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)",
+      "language": "python",
+      "expected_output": "3.5\n3\n1\n8"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "print(2 + 3 * 4)\nprint((2 + 3) * 4)",
+      "language": "python",
+      "expected_output": "14\n20"
+    }
+  ]
+}

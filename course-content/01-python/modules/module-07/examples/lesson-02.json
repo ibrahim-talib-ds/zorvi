@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "26-aliasing-cloning-and-list-comprehensions",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in aliasing, cloning, and list comprehensions. Run it and compare the output with the explanation in the lesson.",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "language": "python",
+      "expected_output": "[1, 2, 3, 4]"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "numbers = [1, 2, 3, 4, 5]\nsquares = [n * n for n in numbers]\nevens = [n for n in numbers if n % 2 == 0]\nprint(squares)\nprint(evens)",
+      "language": "python",
+      "expected_output": "[1, 4, 9, 16, 25]\n[2, 4]"
+    }
+  ]
+}

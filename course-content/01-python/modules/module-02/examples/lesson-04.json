@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "08-clean-code-comments-and-style",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in clean code: comments and style. Run it and compare the output with the explanation in the lesson.",
+      "code": "# Calculate the total cost of three notebooks\nprice_per_book = 12\nnumber_of_books = 3\ntotal_cost = price_per_book * number_of_books\nprint(total_cost)",
+      "language": "python",
+      "expected_output": "36"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "# Convert a distance from kilometres to metres\ndistance_km = 2.5\ndistance_m = distance_km * 1000\nprint(distance_m)",
+      "language": "python",
+      "expected_output": "2500.0"
+    }
+  ]
+}

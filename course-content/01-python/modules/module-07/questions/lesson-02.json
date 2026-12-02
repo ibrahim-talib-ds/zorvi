@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "26-aliasing-cloning-and-list-comprehensions",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is aliasing?",
+      "options": [
+        "Copying a list",
+        "Two names pointing to the same list",
+        "Deleting a list"
+      ],
+      "answer": "Two names pointing to the same list",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Aliasing means two names refer to one list.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which makes an independent copy of a?",
+      "options": [
+        "b = a",
+        "b = a[:]",
+        "b = a.name"
+      ],
+      "answer": "b = a[:]",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "a[:] creates an independent clone.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(squares) in the example?",
+      "options": [
+        "[1, 4, 9, 16, 25]",
+        "[1, 2, 3, 4, 5]",
+        "[25, 16, 9, 4, 1]"
+      ],
+      "answer": "[1, 4, 9, 16, 25]",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "The squares of 1 to 5.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does [x for x in range(3)] give?",
+      "options": [
+        "[0, 1, 2]",
+        "[1, 2, 3]",
+        "[3]"
+      ],
+      "answer": "[0, 1, 2]",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "range(3) gives 0, 1, 2.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the pattern of a list comprehension?",
+      "options": [
+        "[expression for item in sequence]",
+        "(item in list)",
+        "{item: value}"
+      ],
+      "answer": "[expression for item in sequence]",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "This is the list comprehension pattern.",
+      "points": 1
+    }
+  ]
+}

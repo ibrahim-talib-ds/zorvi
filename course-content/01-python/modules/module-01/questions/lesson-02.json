@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "02-your-first-program-and-comments",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which function shows text on the screen?",
+      "options": [
+        "show()",
+        "print()",
+        "write()"
+      ],
+      "answer": "print()",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "print() shows output on the screen.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What symbol starts a comment?",
+      "options": [
+        "//",
+        "#",
+        "--"
+      ],
+      "answer": "#",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "# starts a comment in Python.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(\"Age:\", 20)?",
+      "options": [
+        "Age:20",
+        "Age: 20",
+        "Age, 20"
+      ],
+      "answer": "Age: 20",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "The comma adds a space between the values.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is a string?",
+      "options": [
+        "A number",
+        "Text inside quotes",
+        "A yes or no value"
+      ],
+      "answer": "Text inside quotes",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "A string is text inside quotes.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which line is a comment?",
+      "options": [
+        "print(\"hi\")",
+        "# print(\"hi\")",
+        "print(#hi)"
+      ],
+      "answer": "# print(\"hi\")",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "A line starting with # is ignored by Python.",
+      "points": 1
+    }
+  ]
+}

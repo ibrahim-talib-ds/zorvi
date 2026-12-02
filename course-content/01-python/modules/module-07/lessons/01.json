@@ -1,0 +1,23 @@
+{
+  "lesson_number": 25,
+  "slug": "25-lists-basics-methods-and-loops",
+  "title": "Lists: Basics, Methods, and Loops",
+  "description": "Create lists, access items, change contents and loop through them.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Create and access lists",
+    "Use indexes and slices",
+    "Add and remove items with methods",
+    "Loop through a list"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "fruits = [\"apple\", \"mango\", \"banana\"]\nprint(fruits[0])\nfruits.append(\"grape\")\nfruits.insert(1, \"kiwi\")\nprint(fruits)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Lists: Basics, Methods, and Loops",
+    "instructions": "Create a list of five favourite movies. Print the third movie, add a sixth, print the list length and loop through the list to display every movie.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

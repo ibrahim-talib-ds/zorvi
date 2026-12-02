@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "04-data-types-numbers-true-false-and-text",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in data types: numbers, true/false, and text. Run it and compare the output with the explanation in the lesson.",
+      "code": "age = 19\nheight = 1.72\nis_student = True\nname = \"Amina\"\nprint(type(age))\nprint(type(height))\nprint(type(is_student))\nprint(type(name))",
+      "language": "python",
+      "expected_output": "<class 'int'>\n<class 'float'>\n<class 'bool'>\n<class 'str'>"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "print(2 + 3)\nprint(\"2\" + \"3\")",
+      "language": "python",
+      "expected_output": "5\n23"
+    }
+  ]
+}

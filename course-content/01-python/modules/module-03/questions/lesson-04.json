@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "12-scope-and-flow-of-execution",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "In what order does Python run code?",
+      "options": [
+        "Bottom to top",
+        "Top to bottom",
+        "Randomly"
+      ],
+      "answer": "Top to bottom",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Python runs code from top to bottom.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Where is a local variable available?",
+      "options": [
+        "Everywhere in the file",
+        "Only inside the function where it was created",
+        "Only in the shell"
+      ],
+      "answer": "Only inside the function where it was created",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Local variables exist only inside their function.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(add_one(double(5)))?",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "answer": "11",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "double(5) = 10, then add_one(10) = 11.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does count = 5 inside a function create?",
+      "options": [
+        "A global variable",
+        "A local variable",
+        "An error"
+      ],
+      "answer": "A local variable",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Assigning inside a function creates a local variable.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is function composition?",
+      "options": [
+        "Writing a function in a file",
+        "Using one function's result as input to another",
+        "Deleting a function"
+      ],
+      "answer": "Using one function's result as input to another",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Composition feeds one function's output into another.",
+      "points": 1
+    }
+  ]
+}

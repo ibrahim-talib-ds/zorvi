@@ -1,0 +1,61 @@
+{
+  "module_number": 2,
+  "title": "Expressions, Input and Clean Code",
+  "description": "Learn how Python evaluates expressions, uses operators, accepts input, converts types, and keeps code readable.",
+  "learning_outcomes": [
+    "Learn how Python evaluates expressions, uses operators, accepts input, converts types, and keeps code readable.",
+    "Complete the lesson practice tasks using Python 3.",
+    "Check your understanding with lesson-specific questions."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 20,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "05-expressions-and-statements",
+      "title": "Expressions and Statements",
+      "description": "Tell the difference between code that produces a value and a complete instruction.",
+      "duration_minutes": 30,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "06-operators-and-precedence",
+      "title": "Operators and Precedence",
+      "description": "Use arithmetic operators and understand the order in which Python calculates expressions.",
+      "duration_minutes": 30,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "07-getting-input-and-changing-types",
+      "title": "Getting Input and Changing Types",
+      "description": "Ask a user for information with input() and convert text into numbers.",
+      "duration_minutes": 30,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "08-clean-code-comments-and-style",
+      "title": "Clean Code: Comments and Style",
+      "description": "Write code that is easy for another person to read and maintain.",
+      "duration_minutes": 30,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

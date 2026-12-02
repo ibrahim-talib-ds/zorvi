@@ -1,0 +1,23 @@
+{
+  "lesson_number": 26,
+  "slug": "26-aliasing-cloning-and-list-comprehensions",
+  "title": "Aliasing, Cloning, and List Comprehensions",
+  "description": "Understand shared list references, make independent copies and build lists with comprehensions.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain aliasing",
+    "Create an independent list copy",
+    "Use list comprehensions",
+    "Filter values in a comprehension"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Aliasing, Cloning, and List Comprehensions",
+    "instructions": "Create a list `x = [5, 6]`, assign `y = x`, change y and print x. Then make `z = x[:]`, change z and compare the two lists. Create a list of cubes with a comprehension.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

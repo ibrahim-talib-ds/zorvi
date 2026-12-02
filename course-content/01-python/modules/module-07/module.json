@@ -1,0 +1,61 @@
+{
+  "module_number": 7,
+  "title": "Lists, Tuples and Dictionaries",
+  "description": "Store collections of values and choose the right data structure for each task.",
+  "learning_outcomes": [
+    "Store collections of values and choose the right data structure for each task.",
+    "Complete the lesson practice tasks using Python 3.",
+    "Check your understanding with lesson-specific questions."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 20,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "25-lists-basics-methods-and-loops",
+      "title": "Lists: Basics, Methods, and Loops",
+      "description": "Create lists, access items, change contents and loop through them.",
+      "duration_minutes": 30,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "26-aliasing-cloning-and-list-comprehensions",
+      "title": "Aliasing, Cloning, and List Comprehensions",
+      "description": "Understand shared list references, make independent copies and build lists with comprehensions.",
+      "duration_minutes": 30,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "27-tuples-fixed-groups-of-values",
+      "title": "Tuples: Fixed Groups of Values",
+      "description": "Create tuples, unpack values and understand tuple immutability.",
+      "duration_minutes": 30,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "28-dictionaries-values-by-key",
+      "title": "Dictionaries: Values by Key",
+      "description": "Store information as key-value pairs and safely read or update dictionary values.",
+      "duration_minutes": 30,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

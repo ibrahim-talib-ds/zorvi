@@ -1,0 +1,23 @@
+{
+  "lesson_number": 19,
+  "slug": "19-break-and-continue",
+  "title": "break and continue",
+  "description": "Stop a loop early or skip the current repetition.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain break",
+    "Explain continue",
+    "Predict which loop iterations run",
+    "Choose the right loop-control statement"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "for number in range(1, 6):\n    if number == 4:\n        break\n    print(number)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: break and continue",
+    "instructions": "Loop through the numbers 1 to 10. Use `continue` to skip 5 and `break` when the loop reaches 8. Observe the difference.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

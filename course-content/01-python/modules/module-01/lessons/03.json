@@ -1,0 +1,23 @@
+{
+  "lesson_number": 3,
+  "slug": "03-variables-storing-values",
+  "title": "Variables: Storing Values",
+  "description": "Create variables, choose clear names, and update stored values.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Create and update variables",
+    "Follow Python naming rules",
+    "Recognise case-sensitive names",
+    "Use variables inside print()"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "student_name = \"Amina\"\nstudent_age = 19\nprint(student_name, \"is\", student_age, \"years old\")",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Variables: Storing Values",
+    "instructions": "Create variables for your name, city and birth year. Print one sentence using all three. Change the city value and print the sentence again.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "lesson_number": 14,
+  "slug": "14-the-if-statement",
+  "title": "The if Statement",
+  "description": "Run a block of code only when a condition is True.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Write a simple if statement",
+    "Understand the True condition",
+    "Indent the if block",
+    "Identify code outside the block"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "temperature = 35\nif temperature > 30:\n    print(\"It is hot today.\")\nprint(\"Have a nice day.\")",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: The if Statement",
+    "instructions": "Create a variable called `number`. Print `Positive` only when the number is greater than zero. Test the program with a positive number and with zero.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

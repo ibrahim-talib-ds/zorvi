@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "13-boolean-values-and-operators",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in boolean values and operators. Run it and compare the output with the explanation in the lesson.",
+      "code": "age = 20\nhas_id = True\nprint(age >= 18 and has_id)\nprint(age < 18 or has_id)\nprint(not has_id)",
+      "language": "python",
+      "expected_output": "True\nTrue\nFalse"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "number = 17\nprint(number > 0 and number < 10)\nprint(number % 2 == 1)",
+      "language": "python",
+      "expected_output": "False\nTrue"
+    }
+  ]
+}

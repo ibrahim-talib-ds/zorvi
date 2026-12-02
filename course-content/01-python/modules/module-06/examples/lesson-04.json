@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "24-arrays-with-the-array-module",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in arrays with the array module. Run it and compare the output with the explanation in the lesson.",
+      "code": "import array\nnums = array.array('i', [10, 20, 30])\nprint(nums[1])\nnums.append(40)\nprint(nums)",
+      "language": "python",
+      "expected_output": "20\narray('i', [10, 20, 30, 40])"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "import array\nmeasurements = array.array('d', [1.2, 2.5, 3.1])\nprint(len(measurements))",
+      "language": "python",
+      "expected_output": "3"
+    }
+  ]
+}

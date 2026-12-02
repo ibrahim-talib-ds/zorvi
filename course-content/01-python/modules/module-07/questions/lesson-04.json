@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "28-dictionaries-values-by-key",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which brackets create a dictionary?",
+      "options": [
+        "[ ]",
+        "( )",
+        "{ }"
+      ],
+      "answer": "{ }",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Dictionaries use curly brackets.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does a dictionary store?",
+      "options": [
+        "Key and value pairs",
+        "Only numbers",
+        "Characters in order"
+      ],
+      "answer": "Key and value pairs",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "A dictionary stores key and value pairs.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does student.get(\"phone\", \"not given\") return if phone is missing?",
+      "options": [
+        "An error",
+        "not given",
+        "None only"
+      ],
+      "answer": "not given",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "get() returns the default when the key is missing.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(squares) for the comprehension with 1 to 3?",
+      "options": [
+        "{1: 1, 2: 4, 3: 9}",
+        "[1, 4, 9]",
+        "{1, 4, 9}"
+      ],
+      "answer": "{1: 1, 2: 4, 3: 9}",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Each number maps to its square.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which method lets you loop over keys and values together?",
+      "options": [
+        "items()",
+        "pop()",
+        "append()"
+      ],
+      "answer": "items()",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "items() gives keys and values together.",
+      "points": 1
+    }
+  ]
+}

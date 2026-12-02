@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "05-expressions-and-statements",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in expressions and statements. Run it and compare the output with the explanation in the lesson.",
+      "code": "total = 10 + 5 * 2\nprint(total)",
+      "language": "python",
+      "expected_output": "20"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "width = 4\nheight = 6\narea = width * height\nprint(area)",
+      "language": "python",
+      "expected_output": "24"
+    }
+  ]
+}

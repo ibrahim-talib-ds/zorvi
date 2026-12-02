@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "32-modules-and-packages",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What keyword brings a module into a program?",
+      "options": [
+        "include",
+        "import",
+        "use"
+      ],
+      "answer": "import",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "import brings in a module.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is math.sqrt(16)?",
+      "options": [
+        "4",
+        "4.0",
+        "16"
+      ],
+      "answer": "4.0",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "sqrt returns a float, so the answer is 4.0.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is a package?",
+      "options": [
+        "A collection of modules you can install",
+        "A type of loop",
+        "A kind of variable"
+      ],
+      "answer": "A collection of modules you can install",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "A package is a collection of modules you can install.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which tool installs packages?",
+      "options": [
+        "pip",
+        "print",
+        "pop"
+      ],
+      "answer": "pip",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "pip installs packages.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a correct way to import only factorial?",
+      "options": [
+        "from math import factorial",
+        "import factorial from math",
+        "math.factorial import"
+      ],
+      "answer": "from math import factorial",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "from module import name is the correct syntax. Python Programming: From Zero to Confident Coder Page 10",
+      "points": 1
+    }
+  ]
+}

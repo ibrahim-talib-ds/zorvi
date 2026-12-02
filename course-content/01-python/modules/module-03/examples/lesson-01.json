@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "09-defining-and-calling-functions",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in defining and calling functions. Run it and compare the output with the explanation in the lesson.",
+      "code": "def greet():\n    print(\"Hello from a function!\")\n\ngreet()\ngreet()",
+      "language": "python",
+      "expected_output": "Hello from a function!\nHello from a function!"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "def show_banner():\n    print(\"----------------\")\n    print(\"  PYTHON CLASS  \")\n    print(\"----------------\")\n\nshow_banner()",
+      "language": "python",
+      "expected_output": "A three-line banner is displayed."
+    }
+  ]
+}

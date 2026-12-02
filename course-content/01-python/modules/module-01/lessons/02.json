@@ -1,0 +1,23 @@
+{
+  "lesson_number": 2,
+  "slug": "02-your-first-program-and-comments",
+  "title": "Your First Program and Comments",
+  "description": "Display messages with print(), write strings, and add comments.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Use print() to display output",
+    "Write strings with matching quotes",
+    "Print multiple values with commas",
+    "Write comments with #"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "print(\"Hello, World!\")\nprint(\"I am learning Python.\")\nprint(\"Age:\", 20)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Your First Program and Comments",
+    "instructions": "Create `hello.py`. Print your name, print two lines about something you enjoy, and add a comment at the top explaining what the program does.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "19-break-and-continue",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in break and continue. Run it and compare the output with the explanation in the lesson.",
+      "code": "for number in range(1, 6):\n    if number == 4:\n        break\n    print(number)",
+      "language": "python",
+      "expected_output": "1\n2\n3"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "for number in range(1, 6):\n    if number == 3:\n        continue\n    print(number)",
+      "language": "python",
+      "expected_output": "1\n2\n4\n5"
+    }
+  ]
+}

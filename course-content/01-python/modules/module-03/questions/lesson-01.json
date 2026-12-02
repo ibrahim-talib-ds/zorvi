@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "09-defining-and-calling-functions",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does def do?",
+      "options": [
+        "Runs a function",
+        "Starts a function definition",
+        "Deletes a function"
+      ],
+      "answer": "Starts a function definition",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "def starts a function definition.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What happens if you write a function but never call it?",
+      "options": [
+        "It runs automatically",
+        "Nothing is printed",
+        "Python gives an error"
+      ],
+      "answer": "Nothing is printed",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Defining a function does not run it.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How do you call a function named greet with no inputs?",
+      "options": [
+        "greet",
+        "greet()",
+        "call greet"
+      ],
+      "answer": "greet()",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Call it with brackets: greet().",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What must the body of a function have?",
+      "options": [
+        "Quotation marks",
+        "Indentation",
+        "A return value"
+      ],
+      "answer": "Indentation",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "The body of a function must be indented.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why are functions useful?",
+      "options": [
+        "They make the code longer",
+        "You can reuse one block of code many times",
+        "They replace variables"
+      ],
+      "answer": "You can reuse one block of code many times",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Functions let you reuse code without copying it.",
+      "points": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "16-multiple-choices-if-elif-else",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in multiple choices: if-elif-else. Run it and compare the output with the explanation in the lesson.",
+      "code": "score = 82\nif score >= 90:\n    print(\"Grade A\")\nelif score >= 75:\n    print(\"Grade B\")\nelif score >= 50:\n    print(\"Grade C\")\nelse:\n    print(\"Needs more practice\")",
+      "language": "python",
+      "expected_output": "Grade B"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "hour = 14\nif hour < 12:\n    period = \"morning\"\nelif hour < 18:\n    period = \"afternoon\"\nelse:\n    period = \"evening\"\nprint(period)",
+      "language": "python",
+      "expected_output": "afternoon"
+    }
+  ]
+}

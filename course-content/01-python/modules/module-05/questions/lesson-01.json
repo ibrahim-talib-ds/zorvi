@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "17-the-while-loop",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "When does a while loop stop?",
+      "options": [
+        "When the condition becomes False",
+        "After one repeat",
+        "When the program ends"
+      ],
+      "answer": "When the condition becomes False",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "The loop stops when its condition is False.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is an infinite loop?",
+      "options": [
+        "A loop that runs exactly once",
+        "A loop whose condition never becomes False",
+        "A loop with no code"
+      ],
+      "answer": "A loop whose condition never becomes False",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Infinite loops never stop because the condition never becomes False.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by the counting example, the number of lines?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "4",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "The output has 3 count lines plus Done, which is 4 lines.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How do you stop a runaway program in the terminal?",
+      "options": [
+        "Ctrl + C",
+        "Ctrl + Z only",
+        "Restart Python"
+      ],
+      "answer": "Ctrl + C",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Ctrl + C stops a running program.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What must you change inside a loop to avoid an infinite loop?",
+      "options": [
+        "The print statement",
+        "Something that makes the condition False eventually",
+        "The indentation"
+      ],
+      "answer": "Something that makes the condition False eventually",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Update the variable that controls the condition.",
+      "points": 1
+    }
+  ]
+}

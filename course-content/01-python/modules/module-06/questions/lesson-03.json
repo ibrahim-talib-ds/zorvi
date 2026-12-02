@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "23-string-methods-and-the-string-module",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does strip() remove?",
+      "options": [
+        "Letters",
+        "Spaces at the start and end",
+        "All numbers"
+      ],
+      "answer": "Spaces at the start and end",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "strip() removes surrounding spaces.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does \"a,b\".split(\",\") return?",
+      "options": [
+        "['a', 'b']",
+        "a,b",
+        "['a,b']"
+      ],
+      "answer": "['a', 'b']",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "split() returns a list of parts.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does \"-\".join([\"x\",\"y\"]) give?",
+      "options": [
+        "x-y",
+        "-xy-",
+        "xy"
+      ],
+      "answer": "x-y",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "join() puts the separator between items.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does find(\"B\") return for \"ABC\"?",
+      "options": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "answer": "1",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "B is at index 1.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which line correctly imports the string module?",
+      "options": [
+        "import string",
+        "include string",
+        "string.import()"
+      ],
+      "answer": "import string",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "import string is the correct import.",
+      "points": 1
+    }
+  ]
+}

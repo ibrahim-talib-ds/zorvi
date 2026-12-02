@@ -1,0 +1,23 @@
+{
+  "lesson_number": 15,
+  "slug": "15-the-if-else-statement",
+  "title": "The if-else Statement",
+  "description": "Choose between two paths with if and else.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain the purpose of else",
+    "Write a two-way decision",
+    "Use comparison and remainder operators in conditions",
+    "Test both branches"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "marks = 45\nif marks >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: The if-else Statement",
+    "instructions": "Ask for a whole number and print `Even` if its remainder after division by 2 is zero; otherwise print `Odd`. Then write an adult/minor check using an age variable.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "lesson_number": 23,
+  "slug": "23-string-methods-and-the-string-module",
+  "title": "String Methods and the string Module",
+  "description": "Clean, search, split and join text using string methods and the string module.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Use common string methods",
+    "Split and join text",
+    "Search within a string",
+    "Import the string module"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "text = \"  Python Is Fun  \"\nprint(text.strip())\nprint(text.strip().lower())\nprint(\"a,b,c\".split(\",\"))",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: String Methods and the string Module",
+    "instructions": "Ask for a short sentence. Remove extra spaces, convert it to lowercase, replace one word and split it into words. Print the final list.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

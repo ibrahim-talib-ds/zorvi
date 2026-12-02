@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "05-expressions-and-statements",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which of these is an expression?",
+      "options": [
+        "x = 4",
+        "4 + 4",
+        "print(4)"
+      ],
+      "answer": "4 + 4",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "4 + 4 produces a value, so it is an expression.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does a statement do?",
+      "options": [
+        "It produces a value only",
+        "It performs an action",
+        "It is always a comment"
+      ],
+      "answer": "It performs an action",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "A statement performs an action.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by x = 3 then y = x * 4 then print(y)?",
+      "options": [
+        "7",
+        "12",
+        "34"
+      ],
+      "answer": "12",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "3 * 4 = 12.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which line is a statement that stores a value?",
+      "options": [
+        "5 * 2",
+        "answer = 5 * 2",
+        "\"hello\""
+      ],
+      "answer": "answer = 5 * 2",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "answer = 5 * 2 is a statement that stores a value.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a correct expression for the area of a rectangle with width 4 and height 6?",
+      "options": [
+        "4 + 6",
+        "4 * 6",
+        "4 = 6"
+      ],
+      "answer": "4 * 6",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Area is width times height, so 4 * 6.",
+      "points": 1
+    }
+  ]
+}

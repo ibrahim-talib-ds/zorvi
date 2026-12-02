@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "13-boolean-values-and-operators",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What does == do?",
+      "options": [
+        "Stores a value",
+        "Compares two values",
+        "Adds two values"
+      ],
+      "answer": "Compares two values",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "== compares two values.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the result of 5 < 8?",
+      "options": [
+        "True",
+        "False",
+        "5"
+      ],
+      "answer": "True",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "5 is less than 8, so the result is True.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(True and False)?",
+      "options": [
+        "True",
+        "False",
+        "Error"
+      ],
+      "answer": "False",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "and needs both sides to be True.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "When is A or B True?",
+      "options": [
+        "Only when both are True",
+        "When at least one is True",
+        "Never"
+      ],
+      "answer": "When at least one is True",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "or is True when at least one side is True.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is not False?",
+      "options": [
+        "True",
+        "False",
+        "None"
+      ],
+      "answer": "True",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "not flips False to True.",
+      "points": 1
+    }
+  ]
+}

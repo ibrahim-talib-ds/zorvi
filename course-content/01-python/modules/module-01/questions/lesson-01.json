@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "01-what-is-python-and-how-to-install-it",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is Python?",
+      "options": [
+        "A snake species",
+        "A programming language",
+        "A web browser"
+      ],
+      "answer": "A programming language",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "Python is a programming language.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which file ending is used for Python programs?",
+      "options": [
+        ".txt",
+        ".py",
+        ".pyt"
+      ],
+      "answer": ".py",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "Python files end with .py.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "On Windows, which box must you tick during installation?",
+      "options": [
+        "Add Python to PATH",
+        "Install for all users only",
+        "Send usage data"
+      ],
+      "answer": "Add Python to PATH",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "The PATH box lets you run Python from the terminal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does the prompt >>> mean?",
+      "options": [
+        "Python is waiting for a command",
+        "An error has happened",
+        "The program has finished"
+      ],
+      "answer": "Python is waiting for a command",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "The >>> prompt means Python is ready for your command.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which version of Python should you install for this course?",
+      "options": [
+        "Python 2",
+        "Python 3",
+        "Any version"
+      ],
+      "answer": "Python 3",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Always use Python 3. Python 2 is no longer supported.",
+      "points": 1
+    }
+  ]
+}

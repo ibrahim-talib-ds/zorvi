@@ -1,0 +1,23 @@
+{
+  "lesson_number": 1,
+  "slug": "01-what-is-python-and-how-to-install-it",
+  "title": "What Is Python and How to Install It",
+  "description": "Understand what Python is, install Python 3, and check that it runs.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Explain what Python is used for",
+    "Check a Python 3 installation",
+    "Recognise the Python shell prompt",
+    "Identify the `.py` file extension"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "print(2 + 3)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: What Is Python and How to Install It",
+    "instructions": "Install Python 3, check its version, open the Python shell, calculate 10 * 7, and exit with `exit()`. Then create a file named `hello.py` for the next lesson.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "lesson_number": 8,
+  "slug": "08-clean-code-comments-and-style",
+  "title": "Clean Code: Comments and Style",
+  "description": "Write code that is easy for another person to read and maintain.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Choose meaningful variable names",
+    "Use consistent spacing and indentation",
+    "Write useful comments",
+    "Explain why readability matters"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "# Calculate the total cost of three notebooks\nprice_per_book = 12\nnumber_of_books = 3\ntotal_cost = price_per_book * number_of_books\nprint(total_cost)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Clean Code: Comments and Style",
+    "instructions": "Rewrite a short program using clear variable names, consistent spaces and one helpful comment. Ask another person to read it and explain what it does.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

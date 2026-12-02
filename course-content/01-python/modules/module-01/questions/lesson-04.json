@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "04-data-types-numbers-true-false-and-text",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What type is 7?",
+      "options": [
+        "int",
+        "float",
+        "str"
+      ],
+      "answer": "int",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "7 is a whole number, so it is an int.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What type is 2.5?",
+      "options": [
+        "int",
+        "float",
+        "bool"
+      ],
+      "answer": "float",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "A number with a decimal point is a float.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which value is a boolean?",
+      "options": [
+        "\"True\"",
+        "True",
+        "true"
+      ],
+      "answer": "True",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "True is a boolean. It must start with a capital letter.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is printed by print(type(\"Python\"))?",
+      "options": [
+        "<class 'str'>",
+        "<class 'int'>",
+        "Python"
+      ],
+      "answer": "<class 'str'>",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "Text in quotes is a str.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does print(\"2\" + \"3\") show?",
+      "options": [
+        "5",
+        "23",
+        "An error"
+      ],
+      "answer": "23",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "Joining two strings gives 23, not 5.",
+      "points": 1
+    }
+  ]
+}

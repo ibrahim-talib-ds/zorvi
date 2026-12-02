@@ -1,0 +1,23 @@
+{
+  "lesson_number": 18,
+  "slug": "18-the-for-loop-and-range",
+  "title": "The for Loop and range()",
+  "description": "Repeat code for each item or for a chosen sequence of numbers.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Write a for loop",
+    "Loop through a sequence",
+    "Use range() with start and stop",
+    "Use a step value"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "for number in range(5):\n    print(number)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: The for Loop and range()",
+    "instructions": "Use a for loop to print the numbers 1 through 10. Then use `range()` with a step of 2 to print the even numbers from 2 to 10.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

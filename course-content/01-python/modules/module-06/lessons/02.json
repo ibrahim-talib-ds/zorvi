@@ -1,0 +1,23 @@
+{
+  "lesson_number": 22,
+  "slug": "22-strings-are-immutable",
+  "title": "Strings Are Immutable",
+  "description": "Understand why strings cannot be changed in place and how to create a new string.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Define immutable",
+    "Explain why string item assignment fails",
+    "Use string methods without changing the original",
+    "Build a new string with slicing"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "text = \"hello\"\nupper_text = text.upper()\nprint(text)\nprint(upper_text)",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Strings Are Immutable",
+    "instructions": "Create a string and store its uppercase version in a second variable. Then rebuild `ravi` as `Ravi` using a slice.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

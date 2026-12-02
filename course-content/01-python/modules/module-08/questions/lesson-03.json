@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "31-errors-and-exceptions",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which block holds code that might cause an error?",
+      "options": [
+        "try",
+        "finally",
+        "def"
+      ],
+      "answer": "try",
+      "hint": "Recall the main definition introduced in this lesson.",
+      "explanation": "try holds the code that might fail.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which block runs when an error is caught?",
+      "options": [
+        "except",
+        "with",
+        "elif"
+      ],
+      "answer": "except",
+      "hint": "Look at the syntax or symbol used in the worked example.",
+      "explanation": "except handles the error.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the message for 10 / 0?",
+      "options": [
+        "division by zero",
+        "NameError",
+        "Infinity"
+      ],
+      "answer": "division by zero",
+      "hint": "Trace the values one step at a time before choosing.",
+      "explanation": "Python reports division by zero.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "When does a finally block run?",
+      "options": [
+        "Only when an error happens",
+        "Always",
+        "Never"
+      ],
+      "answer": "Always",
+      "hint": "Compare the options with the rule explained in the lesson notes.",
+      "explanation": "finally always runs.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What error does int(\"abc\") cause?",
+      "options": [
+        "TypeError",
+        "ValueError",
+        "NameError"
+      ],
+      "answer": "ValueError",
+      "hint": "Apply the same idea to a small example of your own.",
+      "explanation": "int(\"abc\") raises a ValueError.",
+      "points": 1
+    }
+  ]
+}

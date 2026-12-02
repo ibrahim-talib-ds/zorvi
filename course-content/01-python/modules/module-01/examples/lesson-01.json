@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "01-what-is-python-and-how-to-install-it",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in what is python and how to install it. Run it and compare the output with the explanation in the lesson.",
+      "code": "print(2 + 3)",
+      "language": "python",
+      "expected_output": "5"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "print(\"Python is ready\")",
+      "language": "python",
+      "expected_output": "Python is ready"
+    }
+  ]
+}

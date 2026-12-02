@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "21-string-basics-and-slices",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in string basics and slices. Run it and compare the output with the explanation in the lesson.",
+      "code": "word = \"Python\"\nprint(word[0])\nprint(word[-1])\nprint(word[0:3])\nprint(len(word))",
+      "language": "python",
+      "expected_output": "P\nn\nPyt\n6"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "word = \"Programming\"\nprint(word[2:])\nprint(word[:4])\nprint(word[-3:])",
+      "language": "python",
+      "expected_output": "ogramming\nProg\ning"
+    }
+  ]
+}

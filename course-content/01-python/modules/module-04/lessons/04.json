@@ -1,0 +1,23 @@
+{
+  "lesson_number": 16,
+  "slug": "16-multiple-choices-if-elif-else",
+  "title": "Multiple Choices: if-elif-else",
+  "description": "Handle three or more possible outcomes in one decision structure.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Use elif for additional choices",
+    "Explain first-match behaviour",
+    "Order conditions correctly",
+    "Use else as a final fallback"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "score = 82\nif score >= 90:\n    print(\"Grade A\")\nelif score >= 75:\n    print(\"Grade B\")\nelif score >= 50:\n    print(\"Grade C\")\nelse:\n    print(\"Needs more practice\")",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Multiple Choices: if-elif-else",
+    "instructions": "Write a grading program with at least four score ranges. Test a value in every range and check that only one message is printed.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

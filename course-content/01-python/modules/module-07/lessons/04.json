@@ -1,0 +1,23 @@
+{
+  "lesson_number": 28,
+  "slug": "28-dictionaries-values-by-key",
+  "title": "Dictionaries: Values by Key",
+  "description": "Store information as key-value pairs and safely read or update dictionary values.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Create dictionaries",
+    "Read and update values by key",
+    "Use get() and items()",
+    "Build a dictionary comprehension"
+  ],
+  "practice_questions_target": 5,
+  "code_language": "python",
+  "code_example": "student = {\"name\": \"Amina\", \"age\": 19}\nprint(student[\"name\"])\nstudent[\"city\"] = \"Dushanbe\"\nprint(student.get(\"phone\", \"not given\"))",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Dictionaries: Values by Key",
+    "instructions": "Create a dictionary about yourself with name, age and city. Update the age, add a hobby, and loop through every key and value.",
+    "expected_answer": "A working Python 3 program that completes the task and produces the expected result. The learner should be able to explain the main lines."
+  }
+}

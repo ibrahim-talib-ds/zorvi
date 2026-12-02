@@ -1,0 +1,19 @@
+{
+  "lesson_slug": "02-your-first-program-and-comments",
+  "examples": [
+    {
+      "title": "Example 1: Core concept",
+      "explanation": "This short example demonstrates the main idea in your first program and comments. Run it and compare the output with the explanation in the lesson.",
+      "code": "print(\"Hello, World!\")\nprint(\"I am learning Python.\")\nprint(\"Age:\", 20)",
+      "language": "python",
+      "expected_output": "Hello, World!\nI am learning Python.\nAge: 20"
+    },
+    {
+      "title": "Example 2: A small variation",
+      "explanation": "This second example applies the same topic in a slightly different situation. Change one value and run it again.",
+      "code": "# This program displays a welcome message\nprint('Welcome to Python!')  # Show a message",
+      "language": "python",
+      "expected_output": "Welcome to Python!"
+    }
+  ]
+}
