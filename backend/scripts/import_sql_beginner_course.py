@@ -15,7 +15,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
-COURSE_ROOT = ROOT / "course-content" / "06-git-and-github"
+COURSE_ROOT = ROOT / "course-content" / "09-sql-for-beginners"
 MANIFEST = COURSE_ROOT / "build" / "course-import.json"
 
 def api(base, token, path, method="GET", payload=None):
