@@ -1,0 +1,36 @@
+name: Restore original SQL course content
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "backend/scripts/restore_original_sql_course.py"
+      - ".github/workflows/restore-original-sql-course.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  restore-original-course:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Download the pre-import SQL backup
+        uses: actions/download-artifact@v4
+        with:
+          name: ibrant-sql-course-pre-import-backup
+          repository: ibrahim-talib-ds/zorvi
+          run-id: 46907778517
+          github-token: ${{ github.token }}
+          path: original-sql-backup
+      - name: Restore original modules and lessons
+        env:
+          IBRANT_API_BASE: https://ibrant-api.onrender.com/api/v1
+          IBRANT_ADMIN_TOKEN: ${{ secrets.IBRANT_ADMIN_TOKEN }}
+          SQL_BACKUP_DIR: original-sql-backup
+        run: |
+          python -m py_compile backend/scripts/restore_original_sql_course.py
+          python backend/scripts/restore_original_sql_course.py
