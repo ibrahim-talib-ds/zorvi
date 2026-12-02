@@ -30,7 +30,8 @@ def api(base, token, path, method="GET", payload=None):
             return json.loads(raw.decode("utf-8")) if raw else None
     except HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"{method} {path} returned HTTP {exc.code}: {detail[:800]}") from exc
+        preview = detail[:500] + ("\n...[response body truncated]...\n" + detail[-2500:] if len(detail) > 3000 else "")
+        raise RuntimeError(f"{method} {path} returned HTTP {exc.code}: {preview}") from exc
     except URLError as exc:
         raise RuntimeError(f"Cannot reach configured API: {exc.reason}") from exc
 
