@@ -33,7 +33,7 @@ jobs:
         env:
           IBRANT_API_BASE: https://ibrant-api.onrender.com/api/v1
           IBRANT_ADMIN_TOKEN: ${{ secrets.IBRANT_ADMIN_TOKEN }}
-        run: python backend/scripts/import_cpp_course.py --apply --create-course --publish
+        run: python backend/scripts/import_cpp_course.py --apply --create-course --allow-published --publish
       - name: Preserve import backup
         if: always()
         uses: actions/upload-artifact@v4

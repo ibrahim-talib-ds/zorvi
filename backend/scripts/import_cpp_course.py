@@ -60,8 +60,8 @@ def main():
     course_spec = data["course"]
     if course_spec.get("slug") != "cpp-programming-from-beginner-to-problem-solver" or course_spec.get("title") != "C++ Programming — From Beginner to Problem Solver":
         raise SystemExit("Refusing import: C++ course identity mismatch.")
-    if len(data.get("modules", [])) != 8 or sum(len(m.get("lessons", [])) for m in data["modules"]) != 40:
-        raise SystemExit("Refusing import: expected 8 modules and 40 lessons.")
+    if len(data.get("modules", [])) != 10 or sum(len(m.get("lessons", [])) for m in data["modules"]) != 50:
+        raise SystemExit("Refusing import: expected 10 modules and 50 lessons.")
     base = os.getenv("IBRANT_API_BASE", "https://ibrant-api.onrender.com/api/v1").strip()
     token = os.getenv("IBRANT_ADMIN_TOKEN", "").strip()
     if not token:
@@ -167,7 +167,7 @@ def main():
 
     if args.publish and verified.get("status") != "published":
         verified = api(base, token, f"/admin/courses/{course['id']}", "PATCH", {"status": "published"})
-    print("SUCCESS — all 8 modules and 40 lessons verified from the API.")
+    print("SUCCESS — all 10 modules and 50 lessons verified from the API.")
     print(f"Course status: {verified.get('status')}")
     print("No existing modules or lessons were deleted.")
 
