@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "06-04-borders-backgrounds-shadows-and-states",
+  "title": "Borders, Backgrounds, Shadows, and States",
+  "description": "Visual details help users understand components. Use borders, backgrounds, and shadows with restraint and provide clear focus styles.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Visual details help users understand components. Use borders, backgrounds, and shadows with restraint and provide clear focus styles.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": ".button {\n  background: #2457a6;\n  color: white;\n  border: 0;\n  border-radius: 0.5rem;\n  padding: 0.75rem 1rem;\n}\n.button:focus-visible { outline: 3px solid orange; }",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Borders, Backgrounds, Shadows, and States",
+    "instructions": "Style a button with a clear hover and keyboard-focus state.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

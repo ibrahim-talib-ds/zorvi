@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "05-03-colors-units-and-measurements",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which statement best explains colors, units, and measurements?",
+      "options": [
+        "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
+        "It is a tool that replaces both HTML and CSS.",
+        "It only changes the browser window size.",
+        "It is not used when building websites."
+      ],
+      "answer": "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
+      "explanation": "Colors, Units, and Measurements: CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths. This is the central idea to remember.",
+      "hint": "Choose the option that describes the real purpose of this topic.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the best way to practise colors, units, and measurements?",
+      "options": [
+        "Build the small example, save it, and test it in a browser.",
+        "Memorise the code without running it.",
+        "Change many unrelated parts at the same time.",
+        "Skip the example and guess the result."
+      ],
+      "answer": "Build the small example, save it, and test it in a browser.",
+      "explanation": "Hands-on practice shows what the code does and helps you find mistakes.",
+      "hint": "Think about a repeatable way to see the result.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which mistake should you avoid while learning colors, units, and measurements?",
+      "options": [
+        "Using the correct element or property for its purpose.",
+        "Checking the spelling and file path.",
+        "Using unclear or incorrect syntax and not checking the result.",
+        "Testing one change at a time."
+      ],
+      "answer": "Using unclear or incorrect syntax and not checking the result.",
+      "explanation": "Incorrect spelling, syntax, and file paths are common causes of problems. Check them carefully.",
+      "hint": "Choose the action that makes errors harder to find.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How should you verify an example about colors, units, and measurements?",
+      "options": [
+        "Save the files, open or refresh the page, and inspect the result.",
+        "Assume it works because the code looks familiar.",
+        "Delete the browser and start again.",
+        "Only change the file name."
+      ],
+      "answer": "Save the files, open or refresh the page, and inspect the result.",
+      "explanation": "A browser check confirms whether the page behaves and appears as expected.",
+      "hint": "The browser is where you can see the web page.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "After completing colors, units, and measurements, what should you do next?",
+      "options": [
+        "Repeat the task with your own content and explain the result.",
+        "Forget the example immediately.",
+        "Copy a large project without understanding it.",
+        "Avoid testing on different content."
+      ],
+      "answer": "Repeat the task with your own content and explain the result.",
+      "explanation": "Changing the example and explaining it in your own words helps turn the idea into a practical skill.",
+      "hint": "Choose the step that proves you can use the idea independently.",
+      "points": 1
+    }
+  ]
+}

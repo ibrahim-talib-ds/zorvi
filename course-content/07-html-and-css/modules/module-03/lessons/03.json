@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "03-03-accessibility-basics-and-meaningful-html",
+  "title": "Accessibility Basics and Meaningful HTML",
+  "description": "Accessibility means making a website usable by people with different needs. Good headings, labels, alt text, and keyboard-friendly links are a strong start.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Accessibility means making a website usable by people with different needs. Good headings, labels, alt text, and keyboard-friendly links are a strong start.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Accessibility Basics and Meaningful HTML",
+    "instructions": "Review a page and improve its heading order, image alt text, and form labels.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

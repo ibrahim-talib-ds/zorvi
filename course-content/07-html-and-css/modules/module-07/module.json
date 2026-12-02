@@ -1,0 +1,61 @@
+{
+  "module_number": 7,
+  "title": "Flexbox and CSS Grid",
+  "description": "Create modern page layouts with flexible rows, columns, and grids.",
+  "learning_outcomes": [
+    "Explain the key ideas in flexbox and css grid.",
+    "Build and test a practical HTML or CSS example.",
+    "Find and correct common beginner mistakes."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "07-01-flexbox-main-axis-and-cross-axis",
+      "title": "Flexbox: Main Axis and Cross Axis",
+      "description": "Flexbox arranges items in one direction at a time: a row or a column. Justify-content works on the main axis; align-items works on the cross axis.",
+      "duration_minutes": 45,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "07-02-flexbox-wrapping-sizing-and-alignment",
+      "title": "Flexbox Wrapping, Sizing, and Alignment",
+      "description": "Flex items can grow, shrink, and wrap. Use gap for consistent space between items instead of adding margins everywhere.",
+      "duration_minutes": 45,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "07-03-css-grid-rows-columns-and-gaps",
+      "title": "CSS Grid: Rows, Columns, and Gaps",
+      "description": "Grid creates two-dimensional layouts with rows and columns. Use grid-template-columns to define the columns and gap to set spacing.",
+      "duration_minutes": 45,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "07-04-grid-areas-and-practical-page-layouts",
+      "title": "Grid Areas and Practical Page Layouts",
+      "description": "Grid areas give names to parts of a layout. They make complex page structure easier to read and adjust.",
+      "duration_minutes": 45,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

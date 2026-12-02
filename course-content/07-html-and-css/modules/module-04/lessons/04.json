@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "04-04-html-tables-for-real-data",
+  "title": "HTML Tables for Real Data",
+  "description": "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<table>\n  <caption>Course schedule</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr></thead>\n  <tbody><tr><td>Monday</td><td>HTML</td></tr></tbody>\n</table>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: HTML Tables for Real Data",
+    "instructions": "Create a timetable with a caption, column headings, and three data rows.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

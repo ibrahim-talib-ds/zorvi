@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "05-03-colors-units-and-measurements",
+  "title": "Colors, Units, and Measurements",
+  "description": "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": "body { color: #263238; }\n.card { width: 80%; padding: 1.5rem; }\nh1 { font-size: 2rem; }\nsmall { font-size: 0.875rem; }",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Colors, Units, and Measurements",
+    "instructions": "Try different color formats and compare px, rem, and percent values.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

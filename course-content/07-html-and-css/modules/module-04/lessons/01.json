@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "04-01-form-basics-and-labels",
+  "title": "Form Basics and Labels",
+  "description": "A form groups controls used to collect information. Every input should have a label so users know what to enter.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A form groups controls used to collect information. Every input should have a label so users know what to enter.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<form action=\"/contact\" method=\"post\">\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" name=\"name\" type=\"text\">\n  <button type=\"submit\">Send</button>\n</form>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Form Basics and Labels",
+    "instructions": "Create a contact form with name and email fields.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

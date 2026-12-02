@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "01-04-headings-paragraphs-and-text-meaning",
+  "title": "Headings, Paragraphs, and Text Meaning",
+  "description": "Headings describe the structure of a page. Paragraphs hold blocks of text. Choose tags for meaning, not for their default size.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Headings describe the structure of a page. Paragraphs hold blocks of text. Choose tags for meaning, not for their default size.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<h1>Learning HTML</h1>\n<h2>My First Topic</h2>\n<p>HTML gives a web page structure.</p>\n<p><strong>Important:</strong> practise every day.</p>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Headings, Paragraphs, and Text Meaning",
+    "instructions": "Write a page with one h1, two h2 headings, and three paragraphs.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

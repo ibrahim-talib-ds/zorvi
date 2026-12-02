@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "08-02-media-queries-and-mobile-first-css",
+  "title": "Media Queries and Mobile-First CSS",
+  "description": "A media query applies styles when a condition is true. Mobile-first CSS starts with small screens and adds layout changes for wider screens.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A media query applies styles when a condition is true. Mobile-first CSS starts with small screens and adds layout changes for wider screens.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": ".cards { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 700px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Media Queries and Mobile-First CSS",
+    "instructions": "Make a card layout use one column on phones and three columns on wide screens.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

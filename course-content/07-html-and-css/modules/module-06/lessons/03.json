@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "06-03-display-position-and-visibility",
+  "title": "Display, Position, and Visibility",
+  "description": "Display controls the layout behavior of an element. Position changes how an element is placed. Use these properties only when the layout needs them.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Display controls the layout behavior of an element. Position changes how an element is placed. Use these properties only when the layout needs them.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": ".block { display: block; }\n.inline { display: inline; }\n.badge { display: inline-block; }\n.sticky-note { position: sticky; top: 1rem; }",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Display, Position, and Visibility",
+    "instructions": "Compare block, inline, and inline-block using three elements.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

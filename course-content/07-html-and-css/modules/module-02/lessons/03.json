@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "02-03-ordered-lists-unordered-lists-and-description-lists",
+  "title": "Ordered Lists, Unordered Lists, and Description Lists",
+  "description": "Use ul for a list where order does not matter, ol for steps, and dl for terms with descriptions.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Use ul for a list where order does not matter, ol for steps, and dl for terms with descriptions.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<h2>Things to learn</h2>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>\n<h2>Steps</h2>\n<ol>\n  <li>Create a file</li>\n  <li>Write HTML</li>\n  <li>Open it in a browser</li>\n</ol>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Ordered Lists, Unordered Lists, and Description Lists",
+    "instructions": "Make a shopping list and a numbered set of instructions.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

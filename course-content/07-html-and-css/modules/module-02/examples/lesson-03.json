@@ -1,0 +1,40 @@
+{
+  "lesson_slug": "02-03-ordered-lists-unordered-lists-and-description-lists",
+  "examples": [
+    {
+      "title": "Start with the lesson pattern",
+      "explanation": "Use this short example as your starting point. Save it and test it.",
+      "code": "<h2>Things to learn</h2>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>\n<h2>Steps</h2>\n<ol>\n  <li>Create a file</li>\n  <li>Write HTML</li>\n  <li>Open it in a browser</li>\n</ol>",
+      "language": "html",
+      "expected_output": "A valid HTML fragment or page structure appears in the browser."
+    },
+    {
+      "title": "Add a stylesheet",
+      "explanation": "Connect a separate CSS file from the document head.",
+      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "language": "html",
+      "expected_output": "The browser loads styles.css when the path is correct."
+    },
+    {
+      "title": "Use a readable CSS rule",
+      "explanation": "A selector chooses an element and declarations set its style.",
+      "code": "body {\n  font-family: Arial, sans-serif;\n  color: #263238;\n}\n.card {\n  padding: 1rem;\n  border: 1px solid #d8dee8;\n  border-radius: 0.5rem;\n}",
+      "language": "css",
+      "expected_output": "The selected content receives the declared styles."
+    },
+    {
+      "title": "Keep a useful page title",
+      "explanation": "A title describes the page in the browser tab.",
+      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
+      "language": "html",
+      "expected_output": "The browser tab displays My Practice Page."
+    },
+    {
+      "title": "Practise and verify",
+      "explanation": "Make one small change, save, refresh, and compare the result.",
+      "code": "Make a shopping list and a numbered set of instructions.",
+      "language": "text",
+      "expected_output": "You can explain what you changed and what happened."
+    }
+  ]
+}

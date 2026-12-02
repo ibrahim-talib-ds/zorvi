@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "07-01-flexbox-main-axis-and-cross-axis",
+  "title": "Flexbox: Main Axis and Cross Axis",
+  "description": "Flexbox arranges items in one direction at a time: a row or a column. Justify-content works on the main axis; align-items works on the cross axis.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Flexbox arranges items in one direction at a time: a row or a column. Justify-content works on the main axis; align-items works on the cross axis.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": ".row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Flexbox: Main Axis and Cross Axis",
+    "instructions": "Build a navigation bar with a logo on the left and links on the right.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

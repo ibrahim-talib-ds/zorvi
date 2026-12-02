@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "05-02-css-selectors-and-declarations",
+  "title": "CSS Selectors and Declarations",
+  "description": "A selector chooses which HTML elements to style. A declaration is a property and its value inside curly braces.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A selector chooses which HTML elements to style. A declaration is a property and its value inside curly braces.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": "h1 {\n  color: navy;\n  font-size: 2rem;\n}\n.note {\n  background-color: lightyellow;\n}\n#main-title {\n  text-align: center;\n}",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: CSS Selectors and Declarations",
+    "instructions": "Style an h1, a class named note, and an element with an id.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "07-02-flexbox-wrapping-sizing-and-alignment",
+  "title": "Flexbox Wrapping, Sizing, and Alignment",
+  "description": "Flex items can grow, shrink, and wrap. Use gap for consistent space between items instead of adding margins everywhere.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Flex items can grow, shrink, and wrap. Use gap for consistent space between items instead of adding margins everywhere.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n.card {\n  flex: 1 1 220px;\n}",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Flexbox Wrapping, Sizing, and Alignment",
+    "instructions": "Create three cards that wrap onto new lines when the screen gets narrow.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

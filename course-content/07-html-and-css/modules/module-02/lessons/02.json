@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "02-02-images-and-accessible-alternative-text",
+  "title": "Images and Accessible Alternative Text",
+  "description": "The img element displays an image. The alt attribute gives a text alternative when the image cannot be seen or loaded.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "The img element displays an image. The alt attribute gives a text alternative when the image cannot be seen or loaded.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<img src=\"images/mountain.jpg\" alt=\"Snow-covered mountain above a lake\">",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Images and Accessible Alternative Text",
+    "instructions": "Add an image to your page and write useful alt text for it.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

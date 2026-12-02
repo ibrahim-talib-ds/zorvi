@@ -1,0 +1,41 @@
+name: Import standalone HTML and CSS course
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "course-content/07-html-and-css/**"
+      - "backend/scripts/import_html_css_course.py"
+      - ".github/workflows/import-html-css-course.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ibrant-html-css-course-import
+  cancel-in-progress: false
+
+jobs:
+  import-course:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and validate the standalone course
+        run: |
+          python course-content/07-html-and-css/scripts/build_course_import.py
+          python -m py_compile backend/scripts/import_html_css_course.py
+
+      - name: Create course as draft and verify every module and lesson
+        env:
+          IBRANT_API_BASE: https://ibrant-api.onrender.com/api/v1
+          IBRANT_ADMIN_TOKEN: ${{ secrets.IBRANT_ADMIN_TOKEN }}
+        run: python backend/scripts/import_html_css_course.py --apply --create-course

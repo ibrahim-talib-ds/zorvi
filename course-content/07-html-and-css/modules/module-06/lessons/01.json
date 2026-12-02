@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "06-01-the-css-box-model",
+  "title": "The CSS Box Model",
+  "description": "Every element is a box made of content, padding, border, and margin. These parts affect the space an element uses.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Every element is a box made of content, padding, border, and margin. These parts affect the space an element uses.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: The CSS Box Model",
+    "instructions": "Draw the four box-model layers for a card and change their values.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

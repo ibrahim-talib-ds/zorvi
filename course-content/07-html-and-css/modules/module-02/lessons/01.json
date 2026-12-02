@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "02-01-links-and-navigation",
+  "title": "Links and Navigation",
+  "description": "The a element creates a link. The href attribute tells the browser where the link goes. Use clear link text.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "The a element creates a link. The href attribute tells the browser where the link goes. Use clear link text.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<nav aria-label=\"Main navigation\">\n  <a href=\"index.html\">Home</a>\n  <a href=\"about.html\">About</a>\n  <a href=\"contact.html\">Contact</a>\n</nav>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Links and Navigation",
+    "instructions": "Create navigation links to three pages in a small website.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

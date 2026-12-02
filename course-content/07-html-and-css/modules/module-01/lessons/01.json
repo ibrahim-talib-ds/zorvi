@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "01-01-how-the-web-page-works",
+  "title": "How the Web Page Works",
+  "description": "A browser reads HTML to understand page content. HTML gives content structure; CSS controls its appearance.",
+  "duration_minutes": 45,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "A browser reads HTML to understand page content. HTML gives content structure; CSS controls its appearance.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello, world!</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: How the Web Page Works",
+    "instructions": "Create a page with a heading and a short paragraph.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "05-04-fonts-text-and-readability",
+  "title": "Fonts, Text, and Readability",
+  "description": "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": "body {\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}\nh1 { line-height: 1.2; }\np { max-width: 65ch; }",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Fonts, Text, and Readability",
+    "instructions": "Improve the readability of a page with font, line-height, and text-width rules.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

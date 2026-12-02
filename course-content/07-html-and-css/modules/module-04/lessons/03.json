@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "04-03-select-menus-textareas-and-buttons",
+  "title": "Select Menus, Textareas, and Buttons",
+  "description": "Use select for a choice list, textarea for longer text, and buttons for actions. Give each control a clear label.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Use select for a choice list, textarea for longer text, and buttons for actions. Give each control a clear label.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<label for=\"topic\">Choose a topic</label>\n<select id=\"topic\" name=\"topic\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n</select>\n<label for=\"message\">Message</label>\n<textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Select Menus, Textareas, and Buttons",
+    "instructions": "Create a feedback form with a select menu and message box.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "module_number": 2,
+  "title": "HTML Content and Media",
+  "description": "Add useful links, images, lists, and other content to a page.",
+  "learning_outcomes": [
+    "Explain the key ideas in html content and media.",
+    "Build and test a practical HTML or CSS example.",
+    "Find and correct common beginner mistakes."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "02-01-links-and-navigation",
+      "title": "Links and Navigation",
+      "description": "The a element creates a link. The href attribute tells the browser where the link goes. Use clear link text.",
+      "duration_minutes": 45,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "02-02-images-and-accessible-alternative-text",
+      "title": "Images and Accessible Alternative Text",
+      "description": "The img element displays an image. The alt attribute gives a text alternative when the image cannot be seen or loaded.",
+      "duration_minutes": 45,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "02-03-ordered-lists-unordered-lists-and-description-lists",
+      "title": "Ordered Lists, Unordered Lists, and Description Lists",
+      "description": "Use ul for a list where order does not matter, ol for steps, and dl for terms with descriptions.",
+      "duration_minutes": 45,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "02-04-file-paths-folders-and-page-links",
+      "title": "File Paths, Folders, and Page Links",
+      "description": "A path tells the browser where a file is. Relative paths start from the current file; absolute URLs include a full address.",
+      "duration_minutes": 45,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

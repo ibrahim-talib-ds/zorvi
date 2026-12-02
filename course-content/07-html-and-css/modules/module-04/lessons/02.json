@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "04-02-input-types-and-built-in-validation",
+  "title": "Input Types and Built-in Validation",
+  "description": "Input types describe the data expected. Required and type attributes provide basic browser validation.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Input types describe the data expected. Required and type attributes provide basic browser validation.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Input Types and Built-in Validation",
+    "instructions": "Add email, number, date, and telephone inputs to a form.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

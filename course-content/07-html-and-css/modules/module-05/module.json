@@ -1,0 +1,61 @@
+{
+  "module_number": 5,
+  "title": "CSS Foundations",
+  "description": "Connect CSS to HTML and control color, text, and basic visual design.",
+  "learning_outcomes": [
+    "Explain the key ideas in css foundations.",
+    "Build and test a practical HTML or CSS example.",
+    "Find and correct common beginner mistakes."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "05-01-what-css-does-and-how-to-add-it",
+      "title": "What CSS Does and How to Add It",
+      "description": "CSS means Cascading Style Sheets. It controls how HTML content looks. An external stylesheet keeps design rules separate from page content.",
+      "duration_minutes": 45,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "05-02-css-selectors-and-declarations",
+      "title": "CSS Selectors and Declarations",
+      "description": "A selector chooses which HTML elements to style. A declaration is a property and its value inside curly braces.",
+      "duration_minutes": 45,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "05-03-colors-units-and-measurements",
+      "title": "Colors, Units, and Measurements",
+      "description": "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
+      "duration_minutes": 45,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "05-04-fonts-text-and-readability",
+      "title": "Fonts, Text, and Readability",
+      "description": "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
+      "duration_minutes": 45,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "module_number": 3,
+  "title": "Semantic HTML and Page Structure",
+  "description": "Build pages with meaningful regions and accessible structure.",
+  "learning_outcomes": [
+    "Explain the key ideas in semantic html and page structure.",
+    "Build and test a practical HTML or CSS example.",
+    "Find and correct common beginner mistakes."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "03-01-semantic-elements-header-nav-main-and-footer",
+      "title": "Semantic Elements: header, nav, main, and footer",
+      "description": "Semantic elements explain the purpose of page regions. They help browsers, assistive technology, and developers understand the page.",
+      "duration_minutes": 45,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "03-02-sections-articles-and-content-grouping",
+      "title": "Sections, Articles, and Content Grouping",
+      "description": "Use section for a themed group of content. Use article for content that can stand on its own, such as a news story or blog post.",
+      "duration_minutes": 45,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "03-03-accessibility-basics-and-meaningful-html",
+      "title": "Accessibility Basics and Meaningful HTML",
+      "description": "Accessibility means making a website usable by people with different needs. Good headings, labels, alt text, and keyboard-friendly links are a strong start.",
+      "duration_minutes": 45,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "03-04-metadata-titles-and-search-friendly-pages",
+      "title": "Metadata, Titles, and Search-Friendly Pages",
+      "description": "Metadata describes a page. A useful title and description help people understand the page in browser tabs and search results.",
+      "duration_minutes": 45,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

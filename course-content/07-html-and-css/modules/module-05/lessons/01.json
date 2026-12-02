@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "05-01-what-css-does-and-how-to-add-it",
+  "title": "What CSS Does and How to Add It",
+  "description": "CSS means Cascading Style Sheets. It controls how HTML content looks. An external stylesheet keeps design rules separate from page content.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "CSS means Cascading Style Sheets. It controls how HTML content looks. An external stylesheet keeps design rules separate from page content.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": "/* styles.css */\nbody {\n  background-color: #f4f6f8;\n  color: #202733;\n  font-family: Arial, sans-serif;\n}",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: What CSS Does and How to Add It",
+    "instructions": "Create styles.css and connect it to an HTML page with a link element.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

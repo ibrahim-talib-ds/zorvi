@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "08-01-responsive-design-and-the-viewport",
+  "title": "Responsive Design and the Viewport",
+  "description": "Responsive design makes a page adapt to different screen sizes. The viewport meta tag tells mobile browsers how to size the page.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Responsive design makes a page adapt to different screen sizes. The viewport meta tag tells mobile browsers how to size the page.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Responsive Design and the Viewport",
+    "instructions": "Add the viewport meta tag and test the page at a narrow width.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

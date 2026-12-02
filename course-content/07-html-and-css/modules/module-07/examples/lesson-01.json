@@ -1,0 +1,40 @@
+{
+  "lesson_slug": "07-01-flexbox-main-axis-and-cross-axis",
+  "examples": [
+    {
+      "title": "Start with the lesson pattern",
+      "explanation": "Use this short example as your starting point. Save it and test it.",
+      "code": "<link rel=\"stylesheet\" href=\"styles.css\">\n<div class=\"card\">\n  <h1>Welcome</h1>\n  <p>Practise HTML and CSS.</p>\n</div>",
+      "language": "html",
+      "expected_output": "A valid HTML fragment or page structure appears in the browser."
+    },
+    {
+      "title": "Add a stylesheet",
+      "explanation": "Connect a separate CSS file from the document head.",
+      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "language": "html",
+      "expected_output": "The browser loads styles.css when the path is correct."
+    },
+    {
+      "title": "Use a readable CSS rule",
+      "explanation": "A selector chooses an element and declarations set its style.",
+      "code": ".row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}",
+      "language": "css",
+      "expected_output": "The selected content receives the declared styles."
+    },
+    {
+      "title": "Keep a useful page title",
+      "explanation": "A title describes the page in the browser tab.",
+      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
+      "language": "html",
+      "expected_output": "The browser tab displays My Practice Page."
+    },
+    {
+      "title": "Practise and verify",
+      "explanation": "Make one small change, save, refresh, and compare the result.",
+      "code": "Build a navigation bar with a logo on the left and links on the right.",
+      "language": "text",
+      "expected_output": "You can explain what you changed and what happened."
+    }
+  ]
+}

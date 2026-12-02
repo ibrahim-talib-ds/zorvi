@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "02-04-file-paths-folders-and-page-links",
+  "title": "File Paths, Folders, and Page Links",
+  "description": "A path tells the browser where a file is. Relative paths start from the current file; absolute URLs include a full address.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A path tells the browser where a file is. Relative paths start from the current file; absolute URLs include a full address.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<!-- Project files: index.html and images/logo.png -->\n<img src=\"images/logo.png\" alt=\"Site logo\">\n<a href=\"pages/about.html\">About us</a>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: File Paths, Folders, and Page Links",
+    "instructions": "Create a simple folder structure and link an image and another page.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

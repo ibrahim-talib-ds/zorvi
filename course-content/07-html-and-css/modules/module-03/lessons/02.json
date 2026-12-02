@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "03-02-sections-articles-and-content-grouping",
+  "title": "Sections, Articles, and Content Grouping",
+  "description": "Use section for a themed group of content. Use article for content that can stand on its own, such as a news story or blog post.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Use section for a themed group of content. Use article for content that can stand on its own, such as a news story or blog post.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<main>\n  <section aria-labelledby=\"news-title\">\n    <h2 id=\"news-title\">Latest News</h2>\n    <article>\n      <h3>New Library Opens</h3>\n      <p>The library opened on Monday.</p>\n    </article>\n  </section>\n</main>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Sections, Articles, and Content Grouping",
+    "instructions": "Create a news section with two independent article elements.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

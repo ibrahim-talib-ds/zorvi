@@ -1,0 +1,61 @@
+{
+  "module_number": 8,
+  "title": "Responsive Design and Complete Projects",
+  "description": "Make pages work on phones, tablets, and desktops, then build complete websites.",
+  "learning_outcomes": [
+    "Explain the key ideas in responsive design and complete projects.",
+    "Build and test a practical HTML or CSS example.",
+    "Find and correct common beginner mistakes."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "08-01-responsive-design-and-the-viewport",
+      "title": "Responsive Design and the Viewport",
+      "description": "Responsive design makes a page adapt to different screen sizes. The viewport meta tag tells mobile browsers how to size the page.",
+      "duration_minutes": 45,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "08-02-media-queries-and-mobile-first-css",
+      "title": "Media Queries and Mobile-First CSS",
+      "description": "A media query applies styles when a condition is true. Mobile-first CSS starts with small screens and adds layout changes for wider screens.",
+      "duration_minutes": 45,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "08-03-responsive-images-and-fluid-layouts",
+      "title": "Responsive Images and Fluid Layouts",
+      "description": "Flexible images should not overflow their containers. Fluid widths and max-width help content fit different screens.",
+      "duration_minutes": 45,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "08-04-build-and-review-a-responsive-website",
+      "title": "Build and Review a Responsive Website",
+      "description": "A complete website combines semantic HTML, consistent CSS, responsive layout, and accessibility checks. Test real content at multiple screen sizes.",
+      "duration_minutes": 45,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

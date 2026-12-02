@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "01-02-html-elements-tags-and-attributes",
+  "title": "HTML Elements, Tags, and Attributes",
+  "description": "An element is a complete piece of HTML. Tags mark its start and end. Attributes add information to an element.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "An element is a complete piece of HTML. Tags mark its start and end. Attributes add information to an element.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<a href=\"https://example.com\" target=\"_blank\">Visit Example</a>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: HTML Elements, Tags, and Attributes",
+    "instructions": "Create a link with an href attribute to a website you choose.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

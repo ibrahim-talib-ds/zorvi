@@ -1,0 +1,61 @@
+{
+  "module_number": 6,
+  "title": "CSS Box Model and Layout",
+  "description": "Understand element size and control how page parts are displayed.",
+  "learning_outcomes": [
+    "Explain the key ideas in css box model and layout.",
+    "Build and test a practical HTML or CSS example.",
+    "Find and correct common beginner mistakes."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "06-01-the-css-box-model",
+      "title": "The CSS Box Model",
+      "description": "Every element is a box made of content, padding, border, and margin. These parts affect the space an element uses.",
+      "duration_minutes": 45,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
+    },
+    {
+      "lesson_number": 2,
+      "slug": "06-02-box-sizing-width-and-overflow",
+      "title": "Box Sizing, Width, and Overflow",
+      "description": "With border-box, the declared width includes padding and border. Overflow controls content that does not fit inside its box.",
+      "duration_minutes": 45,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
+    },
+    {
+      "lesson_number": 3,
+      "slug": "06-03-display-position-and-visibility",
+      "title": "Display, Position, and Visibility",
+      "description": "Display controls the layout behavior of an element. Position changes how an element is placed. Use these properties only when the layout needs them.",
+      "duration_minutes": 45,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
+    },
+    {
+      "lesson_number": 4,
+      "slug": "06-04-borders-backgrounds-shadows-and-states",
+      "title": "Borders, Backgrounds, Shadows, and States",
+      "description": "Visual details help users understand components. Use borders, backgrounds, and shadows with restraint and provide clear focus styles.",
+      "duration_minutes": 45,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
+    }
+  ]
+}

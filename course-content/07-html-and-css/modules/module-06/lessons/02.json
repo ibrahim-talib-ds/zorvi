@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "06-02-box-sizing-width-and-overflow",
+  "title": "Box Sizing, Width, and Overflow",
+  "description": "With border-box, the declared width includes padding and border. Overflow controls content that does not fit inside its box.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "With border-box, the declared width includes padding and border. Overflow controls content that does not fit inside its box.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "css",
+  "code_example": "* { box-sizing: border-box; }\n.panel {\n  width: 300px;\n  max-width: 100%;\n  overflow: auto;\n}",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Box Sizing, Width, and Overflow",
+    "instructions": "Make a fixed-width panel fit on a narrow screen without horizontal page overflow.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}

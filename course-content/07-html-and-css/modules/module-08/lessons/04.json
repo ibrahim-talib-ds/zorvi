@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "08-04-build-and-review-a-responsive-website",
+  "title": "Build and Review a Responsive Website",
+  "description": "A complete website combines semantic HTML, consistent CSS, responsive layout, and accessibility checks. Test real content at multiple screen sizes.",
+  "duration_minutes": 45,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A complete website combines semantic HTML, consistent CSS, responsive layout, and accessibility checks. Test real content at multiple screen sizes.",
+    "Build and test the demonstrated example.",
+    "Complete the guided practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "html",
+  "code_example": "<header><h1>My Portfolio</h1></header>\n<main>\n  <section aria-labelledby=\"projects-title\">\n    <h2 id=\"projects-title\">Projects</h2>\n    <article><h3>Project One</h3><p>A short project summary.</p></article>\n  </section>\n</main>\n<footer><p>Contact: hello@example.com</p></footer>",
+  "exercise": {
+    "type": "written",
+    "title": "Practice: Build and Review a Responsive Website",
+    "instructions": "Build a responsive portfolio with navigation, an about section, project cards, and a contact section.",
+    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+  }
+}
