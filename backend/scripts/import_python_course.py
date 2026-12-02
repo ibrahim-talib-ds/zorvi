@@ -201,8 +201,11 @@ def main():
             payload["sort_order"] = lesson_index
             payload["is_free_preview"] = True
             if existing:
-                print(f"UPDATE lesson {spec['title']} #{lesson_index}: {lesson_spec['title']}", flush=True)
-                api(base, token, f"/admin/lessons/{existing['id']}", "PATCH", payload)
+                if all(existing.get(field) == value for field, value in payload.items()):
+                    print(f"SKIP unchanged lesson {spec['title']} #{lesson_index}: {lesson_spec['title']}", flush=True)
+                else:
+                    print(f"UPDATE lesson {spec['title']} #{lesson_index}: {lesson_spec['title']}", flush=True)
+                    api(base, token, f"/admin/lessons/{existing['id']}", "PATCH", payload)
             else:
                 print(f"CREATE lesson {spec['title']} #{lesson_index}: {lesson_spec['title']}", flush=True)
                 payload.update({"title": lesson_spec["title"], "is_free_preview": True})

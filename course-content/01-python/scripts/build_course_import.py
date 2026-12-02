@@ -255,10 +255,10 @@ LESSONS = [
  ["Recognise common exception types", "Use try and except", "Handle a specific exception", "Explain finally"]),
 (32, "Modules and Packages", "Import reusable code from Python modules and understand how packages are installed.",
  "A module is a Python file containing reusable code. The `import` statement makes that code available in your program. Python includes a standard library with modules for mathematics, dates, calendars, files and more. A package is a collection of modules that can be installed separately. The `pip` tool installs third-party packages from the terminal.",
- ["Use `import math` and call a function as `math.sqrt(16)`.", "Use `from math import factorial` to import one named item.", "The `datetime` module works with dates and times.", "The `calendar` module provides calendar-related functions.", "The `time` and `os` modules provide timing and operating-system utilities.", "Install third-party packages from the terminal with `python -m pip install package_name`.", "Do not type pip installation commands inside the Python `>>>` shell."],
+ ["Use `import math` and call a function as `math.sqrt(16)`.", "Use `from math import factorial` to import one named item.", "The `datetime` module works with dates and times.", "The `calendar` module provides calendar-related functions.", "The `time` and `os` modules provide timing and operating-system utilities.", "Use the pip tool from the terminal to manage third-party packages. Follow the official installation instructions for each package.", "Run package-management commands in the terminal, not inside the Python shell."],
  "import math\nprint(math.sqrt(16))\nprint(math.pi)\nprint(math.ceil(2.1))", "4.0\n3.141592653589793\n3", "from math import factorial\nprint(factorial(5))", "120",
  "Use `math.sqrt()` to calculate the square root of 49. Use `calendar.isleap()` to test 2100. Then write a short program that imports math and calculates the area of a circle with radius 3.",
- "Do not confuse a module included with Python and a third-party package. Install external packages with pip in the terminal, not inside the Python shell.",
+ "Do not confuse a module included with Python and a third-party package. Package-management commands belong in the terminal, not inside the Python shell.",
  ["Define a module and a package", "Import a complete module", "Import one named function", "Explain what pip does"])
 ]
 
