@@ -1,0 +1,43 @@
+{
+  "module_number": 6,
+  "title": "Database Relationships and Design",
+  "description": "Understand how relational databases organize information across multiple connected tables. Learn the different types of relationships, how foreign keys establish connections, and how junction tables support complex data relationships. Develop the ability to design structured databases for real applications.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Introduction to Database Relationships",
+      "description": "Understand why databases use relationships, how tables connect, and how relational structures represent real-world entities.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 2,
+      "title": "One-to-One Relationships",
+      "description": "Learn how one record in a table can be associated with one record in another table and explore practical use cases.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 3,
+      "title": "One-to-Many Relationships",
+      "description": "Understand how one record can be associated with multiple records in another table and implement relationships using foreign keys.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 4,
+      "title": "Many-to-Many Relationships",
+      "description": "Explore relationships where multiple records on both sides can be associated with one another.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 5,
+      "title": "Junction Tables and Associative Entities",
+      "description": "Learn how junction tables represent many-to-many relationships and how to design them using foreign keys and appropriate constraints.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 6,
+      "title": "Designing Relationships Between Tables",
+      "description": "Learn how to design relational database relationships using primary keys, foreign keys, one-to-one, one-to-many, and many-to-many relationships.",
+      "duration_minutes": 25
+    }
+  ]
+}

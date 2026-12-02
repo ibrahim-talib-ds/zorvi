@@ -1,0 +1,55 @@
+{
+  "module_number": 2,
+  "title": "Retrieving Data with SQL",
+  "description": "Learn how to retrieve information from relational databases using SQL queries. Understand how to select specific columns, access tables, assign meaningful column aliases, filter records, sort results, and control the number of returned rows.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Introduction to SQL Queries",
+      "description": "Understand what a query is, how SQL statements are structured, and how databases process data retrieval requests.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 2,
+      "title": "Retrieving Data with SELECT",
+      "description": "Learn to use SELECT to retrieve information from database tables and understand the basic structure of a retrieval query.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 3,
+      "title": "Understanding the FROM Clause",
+      "description": "Explore the FROM clause and learn how to specify the source tables used in SQL queries.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 4,
+      "title": "Selecting Specific Columns",
+      "description": "Retrieve only the required columns instead of entire records and understand when selecting specific fields is useful.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 5,
+      "title": "Using Column Aliases with AS",
+      "description": "Learn how to assign temporary, readable names to columns and calculated expressions using aliases.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 6,
+      "title": "Filtering Records with WHERE",
+      "description": "Learn how to filter database records using WHERE, comparison operators, logical operators, pattern matching, and range conditions.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 7,
+      "title": "Sorting Results with ORDER BY",
+      "description": "Organize query results using ascending and descending order and sort records using multiple columns.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 8,
+      "title": "Limiting Results with LIMIT and OFFSET",
+      "description": "Control the number of returned records and understand how pagination works in SQL, including differences between database systems.",
+      "duration_minutes": 18
+    }
+  ]
+}

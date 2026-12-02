@@ -1,0 +1,55 @@
+{
+  "module_number": 3,
+  "title": "Filtering and Searching Data",
+  "description": "Develop the ability to find precise information within large datasets. Learn how to combine multiple conditions, search for specific values, identify ranges, match text patterns, handle missing values, and eliminate duplicate results.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Combining Conditions with AND and OR",
+      "description": "Combine multiple conditions to retrieve records that satisfy one or more filtering requirements.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 2,
+      "title": "Negating Conditions with NOT",
+      "description": "Understand logical negation and use NOT to exclude records that match specified conditions.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 3,
+      "title": "Matching Multiple Values with IN",
+      "description": "Simplify queries by checking whether column values match any value in a specified list or subquery.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 4,
+      "title": "Filtering Value Ranges with BETWEEN",
+      "description": "Retrieve records whose values fall within specified ranges, including numerical, date, and other comparable values.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 5,
+      "title": "Pattern Matching with LIKE",
+      "description": "Search text values using pattern matching and understand the % and _ wildcard characters.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 6,
+      "title": "Understanding NULL Values",
+      "description": "Understand NULL values in SQL, why missing information is different from zero or an empty string, and how to identify and handle missing data.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 7,
+      "title": "Checking Missing Values with IS NULL",
+      "description": "Use IS NULL and IS NOT NULL to identify records with missing or unknown column values.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 8,
+      "title": "Removing Duplicate Results with DISTINCT",
+      "description": "Retrieve unique values and combinations of values while eliminating duplicate rows from query results.",
+      "duration_minutes": 12
+    }
+  ]
+}

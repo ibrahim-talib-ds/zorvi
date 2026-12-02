@@ -1,0 +1,37 @@
+{
+  "module_number": 4,
+  "title": "Inserting, Updating, and Deleting Data",
+  "description": "Learn how to manage records stored in relational databases. This module introduces the SQL statements used to insert new records, modify existing information, and delete unwanted data. You will also learn important practices for performing data modifications accurately and safely.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Inserting Records with INSERT INTO",
+      "description": "Learn how to add new records to database tables, specify column values, and understand how INSERT statements work.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 2,
+      "title": "Inserting Multiple Records",
+      "description": "Insert multiple records efficiently using multi-row INSERT statements and understand how to handle different sets of values.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 3,
+      "title": "Updating Records with UPDATE",
+      "description": "Modify existing database records, assign new column values, and use conditions to target the correct rows.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 4,
+      "title": "Deleting Records with DELETE",
+      "description": "Remove records from tables using DELETE and understand how conditions determine which records are affected.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 5,
+      "title": "Safe Data Modification and the Importance of WHERE",
+      "description": "Develop safe data modification practices, understand the risks of unrestricted UPDATE and DELETE statements, and verify affected records.",
+      "duration_minutes": 20
+    }
+  ]
+}

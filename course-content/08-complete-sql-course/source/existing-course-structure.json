@@ -1,0 +1,828 @@
+{
+  "id": "4abf3573-fb5a-42f4-b185-4cfc2073c47f",
+  "title": "Complete SQL Course",
+  "slug": "complete-sql-course",
+  "short_description": "Master SQL from scratch. Learn to query, filter, and manage data using practical, real-world exercises.",
+  "cover_image_url": "https://www.datawithbaraa.com/assets/wiki/products/sql-course.webp",
+  "thumbnail_url": null,
+  "difficulty": "intermediate",
+  "status": "published",
+  "technologies": [
+    "SQL",
+    "Databases",
+    "PostgreSQL"
+  ],
+  "learning_path": null,
+  "estimated_hours": 31,
+  "duration_weeks": 0,
+  "is_featured": true,
+  "published_at": "2026-11-23T06:11:43.888779Z",
+  "created_at": "2026-11-23T04:21:00.106489Z",
+  "long_description": "This course is designed for absolute beginners. We skip the academic jargon and teach SQL like you're talking to a friend. Using simple English, bite-sized lessons, and real code examples, you will go from knowing nothing about databases to writing complex queries with confidence.\n\nWhat you will learn:\n\nThe core building blocks of databases (Tables, Data Types, Keys).\n\nHow to retrieve and filter exact data using SELECT, WHERE, and ORDER BY.\n\nHow to modify data with INSERT, UPDATE, and DELETE.\n\nHow to combine tables using JOINs (INNER, LEFT, RIGHT).\n\nAdvanced techniques like Subqueries, CTEs, and Database Normalization.\n\nWhat projects will students build?\nThroughout the course, you will apply what you learn to three practical projects: a Student Database, a Blog System, and a full E-commerce Database. By the end, you will have real, usable SQL skills.",
+  "resources": [],
+  "prerequisites": [],
+  "category_id": null,
+  "instructor_id": "1bbbd134-91b6-41f5-9a52-e78c12b2b568",
+  "modules": [
+    {
+      "id": "febebc3a-d2f8-4f21-8f40-4867ee17f2a2",
+      "title": "Introduction to SQL and Relational Databases",
+      "description": "Develop a fundamental understanding of SQL and relational databases. Explore how databases organize information, how relational tables are structured, and how different data types and keys are used to maintain accurate and organized data. This module establishes the essential concepts required to work with SQL.",
+      "sort_order": 1,
+      "lessons": [
+        {
+          "id": "5963183e-08ef-4913-adf6-f1b407c87bc6",
+          "title": "Introduction to SQL",
+          "description": "Understand what SQL is, why it is important, where it is used, and how it allows applications to communicate with relational databases.",
+          "duration_minutes": 12,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "da5dc685-22b8-4d84-99a1-1d638ce3a1b1",
+          "title": "Understanding Databases and DBMS",
+          "description": "Explore databases, Database Management Systems (DBMS), their responsibilities, and the differences between database software and stored data.",
+          "duration_minutes": 15,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "54994cfa-d13b-4ac4-9e53-cf88e1f46609",
+          "title": "Relational Databases and Their Structure",
+          "description": "Learn how relational databases organize information into connected tables and understand the principles behind the relational model.",
+          "duration_minutes": 15,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "424ed33c-e4c7-432b-bf5d-66e845d32cb7",
+          "title": "Tables, Rows, Columns, and Fields",
+          "description": "Understand the structure of database tables, including records, attributes, fields, and how information is represented.",
+          "duration_minutes": 12,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "fc743629-bea5-4d3d-afa8-48fa69d728d3",
+          "title": "Understanding SQL Data Types",
+          "description": "Explore common SQL data types, including INTEGER, DECIMAL, VARCHAR, CHAR, DATE, TIME, TIMESTAMP, and BOOLEAN.",
+          "duration_minutes": 20,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "e060d383-c94e-4d3c-95d7-fe7032c72f87",
+          "title": "Primary Keys and Their Purpose",
+          "description": "Understand primary keys, uniqueness, entity identification, and how databases distinguish individual records.",
+          "duration_minutes": 15,
+          "sort_order": 6,
+          "is_free_preview": true
+        },
+        {
+          "id": "b4e7becd-d775-4b13-a6ff-50c69e029098",
+          "title": "Foreign Keys and Referential Relationships",
+          "description": "Learn how foreign keys connect related tables and how referential integrity protects relationships between records.",
+          "duration_minutes": 18,
+          "sort_order": 7,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "22f865d0-af9b-4cc7-8c6a-dd74ef765dbf",
+      "title": "Retrieving Data with SQL",
+      "description": "Learn how to retrieve information from relational databases using SQL queries. Understand how to select specific columns, access tables, assign meaningful column aliases, filter records, sort results, and control the number of returned rows.",
+      "sort_order": 2,
+      "lessons": [
+        {
+          "id": "394e64f3-b3b8-4e27-86c0-e0fec3cef08f",
+          "title": "Introduction to SQL Queries",
+          "description": "Understand what a query is, how SQL statements are structured, and how databases process data retrieval requests.",
+          "duration_minutes": 12,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "ae5194e8-aee2-40ac-95ed-36e580e87591",
+          "title": "Retrieving Data with SELECT",
+          "description": "Learn to use SELECT to retrieve information from database tables and understand the basic structure of a retrieval query.",
+          "duration_minutes": 15,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "66846eb0-07a3-43dd-9d65-819e2442013e",
+          "title": "Understanding the FROM Clause",
+          "description": "Explore the FROM clause and learn how to specify the source tables used in SQL queries.",
+          "duration_minutes": 12,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "1f125bea-33b0-42ab-9c7f-4f48c9343b9a",
+          "title": "Selecting Specific Columns",
+          "description": "Retrieve only the required columns instead of entire records and understand when selecting specific fields is useful.",
+          "duration_minutes": 12,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "8b5b0a05-127f-46ae-8bd6-f1a0d898ec5e",
+          "title": "Using Column Aliases with AS",
+          "description": "Learn how to assign temporary, readable names to columns and calculated expressions using aliases.",
+          "duration_minutes": 12,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "ca6b8518-8884-4353-8896-6203c5523cc5",
+          "title": "Filtering Records with WHERE",
+          "description": "Learn how to filter database records using WHERE, comparison operators, logical operators, pattern matching, and range conditions.",
+          "duration_minutes": 18,
+          "sort_order": 6,
+          "is_free_preview": true
+        },
+        {
+          "id": "68e3ef80-3e45-4be1-9d33-54e8ef3604ec",
+          "title": "Sorting Results with ORDER BY",
+          "description": "Organize query results using ascending and descending order and sort records using multiple columns.",
+          "duration_minutes": 15,
+          "sort_order": 7,
+          "is_free_preview": true
+        },
+        {
+          "id": "f83f205c-5249-4b44-b890-56b25be2b447",
+          "title": "Limiting Results with LIMIT and OFFSET",
+          "description": "Control the number of returned records and understand how pagination works in SQL, including differences between database systems.",
+          "duration_minutes": 18,
+          "sort_order": 8,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "ad536701-bcc4-4b6e-a7fc-750265106781",
+      "title": "Filtering and Searching Data",
+      "description": "Develop the ability to find precise information within large datasets. Learn how to combine multiple conditions, search for specific values, identify ranges, match text patterns, handle missing values, and eliminate duplicate results.",
+      "sort_order": 3,
+      "lessons": [
+        {
+          "id": "8f6b57c6-c497-4841-bfaa-b06eb82cbd0c",
+          "title": "Combining Conditions with AND and OR",
+          "description": "Combine multiple conditions to retrieve records that satisfy one or more filtering requirements.",
+          "duration_minutes": 15,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "b41715eb-26f5-495b-960d-ca9a2c6af902",
+          "title": "Negating Conditions with NOT",
+          "description": "Understand logical negation and use NOT to exclude records that match specified conditions.",
+          "duration_minutes": 12,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "a7e9ce7e-e29e-41b0-b681-d7e65527f3ec",
+          "title": "Matching Multiple Values with IN",
+          "description": "Simplify queries by checking whether column values match any value in a specified list or subquery.",
+          "duration_minutes": 12,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "86ef12f7-bd66-4948-84a2-ef3154083552",
+          "title": "Filtering Value Ranges with BETWEEN",
+          "description": "Retrieve records whose values fall within specified ranges, including numerical, date, and other comparable values.",
+          "duration_minutes": 12,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "586c8b22-0f95-412c-bbd6-76b966d5b4eb",
+          "title": "Pattern Matching with LIKE",
+          "description": "Search text values using pattern matching and understand the % and _ wildcard characters.",
+          "duration_minutes": 15,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "7dd71512-d075-4b93-bf3f-c2f7330da9c8",
+          "title": "Understanding NULL Values",
+          "description": "Understand NULL values in SQL, why missing information is different from zero or an empty string, and how to identify and handle missing data.",
+          "duration_minutes": 15,
+          "sort_order": 6,
+          "is_free_preview": true
+        },
+        {
+          "id": "fb27772f-5213-482c-a23a-1df231a20d30",
+          "title": "Checking Missing Values with IS NULL",
+          "description": "Use IS NULL and IS NOT NULL to identify records with missing or unknown column values.",
+          "duration_minutes": 12,
+          "sort_order": 7,
+          "is_free_preview": true
+        },
+        {
+          "id": "af2260fc-4dbe-4666-a565-1284ad9641b4",
+          "title": "Removing Duplicate Results with DISTINCT",
+          "description": "Retrieve unique values and combinations of values while eliminating duplicate rows from query results.",
+          "duration_minutes": 12,
+          "sort_order": 8,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "6e1b52da-5dda-4514-ad31-9696a3fc85e2",
+      "title": "Inserting, Updating, and Deleting Data",
+      "description": "Learn how to manage records stored in relational databases. This module introduces the SQL statements used to insert new records, modify existing information, and delete unwanted data. You will also learn important practices for performing data modifications accurately and safely.",
+      "sort_order": 4,
+      "lessons": [
+        {
+          "id": "96b13ce3-dd4d-4a96-a4bc-b07280d3c5b4",
+          "title": "Inserting Records with INSERT INTO",
+          "description": "Learn how to add new records to database tables, specify column values, and understand how INSERT statements work.",
+          "duration_minutes": 18,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "13e38cbc-228c-4b78-abd8-0e8249b71196",
+          "title": "Inserting Multiple Records",
+          "description": "Insert multiple records efficiently using multi-row INSERT statements and understand how to handle different sets of values.",
+          "duration_minutes": 15,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "4f84db16-7325-4182-a617-35781cdbcdbd",
+          "title": "Updating Records with UPDATE",
+          "description": "Modify existing database records, assign new column values, and use conditions to target the correct rows.",
+          "duration_minutes": 20,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "75081d2a-6698-4efa-91de-e1e623b70236",
+          "title": "Deleting Records with DELETE",
+          "description": "Remove records from tables using DELETE and understand how conditions determine which records are affected.",
+          "duration_minutes": 18,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "2011f3ef-d37b-4189-9d47-02e46d9e2a59",
+          "title": "Safe Data Modification and the Importance of WHERE",
+          "description": "Develop safe data modification practices, understand the risks of unrestricted UPDATE and DELETE statements, and verify affected records.",
+          "duration_minutes": 20,
+          "sort_order": 5,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "1d72dfc7-447a-4838-975b-3f4b0cb59b78",
+      "title": "Creating and Managing Database Structures",
+      "description": "Learn how to create and modify database structures using SQL Data Definition Language (DDL). Explore table creation, column definitions, constraints, and schema modifications. Understand how database rules help maintain data integrity and consistency.",
+      "sort_order": 5,
+      "lessons": [
+        {
+          "id": "714e5cf2-a35e-4a78-b7be-a3c80b85d058",
+          "title": "Introduction to Data Definition Language (DDL)",
+          "description": "Understand DDL and its role in defining and managing database structures through statements such as CREATE, ALTER, and DROP.",
+          "duration_minutes": 12,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "973b0ca0-4ab7-4d01-955b-7158a56d915c",
+          "title": "Creating Tables with CREATE TABLE",
+          "description": "Learn how to create database tables, define their structures, and specify columns and data types.",
+          "duration_minutes": 20,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "b0ed7138-9f24-4627-ae42-71684acdcd85",
+          "title": "Defining Columns and Data Types",
+          "description": "Explore how to select appropriate data types, define column properties, and design table structures for different kinds of information.",
+          "duration_minutes": 18,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "2e61e6b4-3336-45ea-853e-7b97bb6a2b78",
+          "title": "Enforcing Rules with NOT NULL and DEFAULT",
+          "description": "Use NOT NULL and DEFAULT constraints to control missing values and automatically provide default column values.",
+          "duration_minutes": 15,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "9a51645c-c174-4027-af90-98d0b4c033bf",
+          "title": "Ensuring Uniqueness with UNIQUE",
+          "description": "Understand unique constraints and prevent duplicate values in columns that require distinct information.",
+          "duration_minutes": 15,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "927bc5ad-3d46-491a-9f2d-b0a5550c5d09",
+          "title": "Defining Primary Key Constraints",
+          "description": "Learn how to define, enforce, inspect, and manage primary key constraints to guarantee unique row identification in relational databases.",
+          "duration_minutes": 15,
+          "sort_order": 6,
+          "is_free_preview": true
+        },
+        {
+          "id": "7eee7718-45cf-4d0a-a7b5-5e1f39de4797",
+          "title": "Defining Foreign Key Constraints",
+          "description": "Create foreign key constraints to establish valid relationships and enforce referential integrity between tables.",
+          "duration_minutes": 20,
+          "sort_order": 7,
+          "is_free_preview": true
+        },
+        {
+          "id": "88e7b55a-7f0c-4ae3-a95d-211b3e37b81c",
+          "title": "Validating Data with CHECK Constraints",
+          "description": "Use CHECK constraints to enforce conditions on column values and prevent records containing invalid information.",
+          "duration_minutes": 15,
+          "sort_order": 8,
+          "is_free_preview": true
+        },
+        {
+          "id": "69c91646-33ab-411c-b98a-41e2b7938aaf",
+          "title": "Modifying Tables with ALTER TABLE",
+          "description": "Modify existing database structures by adding, changing, and removing columns and constraints where supported.",
+          "duration_minutes": 20,
+          "sort_order": 9,
+          "is_free_preview": true
+        },
+        {
+          "id": "1b4f820a-cf6b-41fa-ac04-36b934006948",
+          "title": "Removing Tables with DROP TABLE",
+          "description": "Understand how DROP TABLE removes database structures, the consequences of dropping tables, and how it differs from DELETE.",
+          "duration_minutes": 12,
+          "sort_order": 10,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "9e34ac48-198e-4e35-b3eb-0acf40f751da",
+      "title": "Database Relationships and Design",
+      "description": "Understand how relational databases organize information across multiple connected tables. Learn the different types of relationships, how foreign keys establish connections, and how junction tables support complex data relationships. Develop the ability to design structured databases for real applications.",
+      "sort_order": 6,
+      "lessons": [
+        {
+          "id": "39ae5778-cda5-4514-b78d-565402a2c0bf",
+          "title": "Introduction to Database Relationships",
+          "description": "Understand why databases use relationships, how tables connect, and how relational structures represent real-world entities.",
+          "duration_minutes": 15,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "98c29378-befd-4ebb-877e-6f9115fcfd2d",
+          "title": "One-to-One Relationships",
+          "description": "Learn how one record in a table can be associated with one record in another table and explore practical use cases.",
+          "duration_minutes": 18,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "3389926d-b5f1-4d84-8a7f-2671fcc9a104",
+          "title": "One-to-Many Relationships",
+          "description": "Understand how one record can be associated with multiple records in another table and implement relationships using foreign keys.",
+          "duration_minutes": 20,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "e0ee3b6c-2b67-442a-95bf-133b12c82fbd",
+          "title": "Many-to-Many Relationships",
+          "description": "Explore relationships where multiple records on both sides can be associated with one another.",
+          "duration_minutes": 20,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "7dc91c50-5e67-4a5f-bcc9-82d012ca59b7",
+          "title": "Junction Tables and Associative Entities",
+          "description": "Learn how junction tables represent many-to-many relationships and how to design them using foreign keys and appropriate constraints.",
+          "duration_minutes": 20,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "05c9ef92-328d-46fd-b1cc-6892c98ec704",
+          "title": "Designing Relationships Between Tables",
+          "description": "Learn how to design relational database relationships using primary keys, foreign keys, one-to-one, one-to-many, and many-to-many relationships.",
+          "duration_minutes": 25,
+          "sort_order": 6,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "c815f551-6f12-4e68-96b9-59db7e37a324",
+      "title": "Combining Data with SQL JOINs",
+      "description": "Learn how to retrieve related information from multiple tables using SQL JOIN operations. Understand how different join types work, when to use them, and how to construct queries that combine information from related database tables.",
+      "sort_order": 7,
+      "lessons": [
+        {
+          "id": "1e80e831-8d54-4bfb-b5b7-2202ec60927e",
+          "title": "Introduction to SQL JOINs",
+          "description": "Understand why JOINs are necessary, how related tables are combined, and how join conditions determine matching records.",
+          "duration_minutes": 15,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "15b26f2d-5c4c-4f06-9fbb-b1c6fa92f829",
+          "title": "INNER JOIN",
+          "description": "Retrieve records with matching values in both tables and understand how INNER JOIN works with related database records.",
+          "duration_minutes": 20,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "a84aac2f-9fff-4b44-9abf-420525da593c",
+          "title": "LEFT JOIN",
+          "description": "Retrieve all records from the left table alongside matching records from the right table, including unmatched records.",
+          "duration_minutes": 20,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "0d02d7fe-0b6e-49b4-adaf-d7cc2a1dcb87",
+          "title": "RIGHT JOIN",
+          "description": "Understand how RIGHT JOIN retrieves all records from the right table and includes matching records from the left table.",
+          "duration_minutes": 15,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "c9999fc4-9c2f-433c-bd60-ffc62d7cee21",
+          "title": "FULL OUTER JOIN",
+          "description": "Retrieve matching and unmatched records from both tables and understand the complete behavior of FULL OUTER JOIN.",
+          "duration_minutes": 18,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "d93a8365-3424-41fc-8c04-99ca0760489f",
+          "title": "Joining Multiple Tables",
+          "description": "Combine information from three or more related tables to retrieve data from complex relational structures.",
+          "duration_minutes": 25,
+          "sort_order": 6,
+          "is_free_preview": true
+        },
+        {
+          "id": "50f0954b-bd70-4c44-9adf-700e844f00c0",
+          "title": "Self JOIN",
+          "description": "Join a table to itself to explore hierarchical relationships and compare records within the same table.",
+          "duration_minutes": 18,
+          "sort_order": 7,
+          "is_free_preview": true
+        },
+        {
+          "id": "a1da4bcf-c533-4199-a851-db5160e14135",
+          "title": "Understanding Table Aliases in JOIN Queries",
+          "description": "Use table aliases to improve query readability, distinguish tables, and simplify complex join expressions.",
+          "duration_minutes": 15,
+          "sort_order": 8,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "83793d3a-60c0-4ce5-bda9-626ff265552c",
+      "title": "Aggregate Functions and Data Grouping",
+      "description": "Learn how to summarize, calculate, and analyze information stored in databases. Explore aggregate functions for counting records, calculating totals and averages, identifying minimum and maximum values, and grouping records to produce meaningful results.",
+      "sort_order": 8,
+      "lessons": [
+        {
+          "id": "76690247-ca4c-4ad0-91e9-a86de9abc884",
+          "title": "Introduction to Aggregate Functions",
+          "description": "Understand how aggregate functions summarize multiple records into calculated results and explore their role in data analysis.",
+          "duration_minutes": 15,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "4c0b7b03-0cef-4b59-9ddf-8543a60ce26d",
+          "title": "Counting Records with COUNT",
+          "description": "Use COUNT to calculate the number of records or non-NULL values and understand the differences between COUNT(*) and COUNT(column).",
+          "duration_minutes": 18,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "c75fdaa5-452b-48d7-9be1-b05b9109d377",
+          "title": "Calculating Totals with SUM",
+          "description": "Apply SUM to calculate numerical totals, such as total revenue, product quantities, and transaction values.",
+          "duration_minutes": 15,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "b0f09c08-4365-4ea6-aad4-e613c7d1e73e",
+          "title": "Calculating Averages with AVG",
+          "description": "Calculate average values across datasets and understand how NULL values affect average calculations.",
+          "duration_minutes": 15,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "b64c6d87-4f01-43ed-81fb-7783ea1b9dcd",
+          "title": "Finding Minimum and Maximum Values with MIN and MAX",
+          "description": "Identify the smallest and largest values in datasets using aggregate functions.",
+          "duration_minutes": 15,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "d774fe22-82db-4df6-a00a-20deece6e7a7",
+          "title": "Grouping Records with GROUP BY",
+          "description": "Organize records into groups based on shared column values and perform aggregate calculations for each group.",
+          "duration_minutes": 22,
+          "sort_order": 6,
+          "is_free_preview": true
+        },
+        {
+          "id": "4c294dcb-562c-4a1f-b532-3ea9445c4289",
+          "title": "Filtering Grouped Results with HAVING",
+          "description": "Filter aggregated groups using HAVING and understand how it differs from the WHERE clause.",
+          "duration_minutes": 20,
+          "sort_order": 7,
+          "is_free_preview": true
+        },
+        {
+          "id": "09a3ba0a-1e29-45e6-a947-7d054e7157cf",
+          "title": "Combining Aggregate Functions with JOINs",
+          "description": "Analyze related information across multiple tables by combining JOIN operations, grouping, and aggregate calculations.",
+          "duration_minutes": 25,
+          "sort_order": 8,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "a15ce898-cebb-4f50-8707-b238b2bc25d4",
+      "title": "Advanced SQL Queries",
+      "description": "Develop advanced SQL querying skills by working with conditional expressions, nested queries, common table expressions, and set operations. Learn how to structure complex queries, test for the existence of records, and solve more demanding data retrieval problems.",
+      "sort_order": 9,
+      "lessons": [
+        {
+          "id": "a5b0f20b-44d2-4631-b146-faa3d3f1059e",
+          "title": "Conditional Expressions with CASE",
+          "description": "Implement conditional logic inside SQL queries to categorize records, generate calculated values, and create dynamic results.",
+          "duration_minutes": 20,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "bc541c57-528f-4b83-a6e2-97af078cd7cb",
+          "title": "Introduction to Subqueries",
+          "description": "Understand nested SQL queries, how subqueries work, and how they can be used inside larger SQL statements.",
+          "duration_minutes": 20,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "ddc92eb9-c65d-4355-92c0-a05b150abc25",
+          "title": "Single-Row and Multiple-Row Subqueries",
+          "description": "Use subqueries that return individual values or multiple values and combine them with appropriate comparison operators.",
+          "duration_minutes": 25,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "3d942486-90c8-47c7-b6e5-c97d3656e2a7",
+          "title": "Correlated Subqueries",
+          "description": "Explore subqueries that reference columns from an outer query and understand how correlated query execution works.",
+          "duration_minutes": 25,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "1a880b61-3202-46b4-82a5-ad4ea9bdf73f",
+          "title": "Common Table Expressions (CTEs)",
+          "description": "Use the WITH clause to create named temporary query results that improve the organization and readability of complex SQL statements.",
+          "duration_minutes": 25,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "4a760dc8-ab60-4d1e-b4e1-d21adf269807",
+          "title": "Combining Results with UNION and UNION ALL",
+          "description": "Combine compatible result sets from multiple SELECT statements and understand how duplicate rows are handled.",
+          "duration_minutes": 18,
+          "sort_order": 6,
+          "is_free_preview": true
+        },
+        {
+          "id": "0afe6d31-795c-4406-92e5-671474003db9",
+          "title": "Set Operations with INTERSECT and EXCEPT",
+          "description": "Compare result sets and retrieve rows that appear in both queries or only in the first query.",
+          "duration_minutes": 20,
+          "sort_order": 7,
+          "is_free_preview": true
+        },
+        {
+          "id": "4230a88d-8e6d-4e5a-b11f-4ec795e2e1e7",
+          "title": "Checking Record Existence with EXISTS",
+          "description": "Use EXISTS to determine whether a subquery returns records and apply it to practical relational data problems.",
+          "duration_minutes": 18,
+          "sort_order": 8,
+          "is_free_preview": true
+        },
+        {
+          "id": "97123030-47c1-4ea5-9b54-e8e8dfdcf514",
+          "title": "Understanding NOT EXISTS",
+          "description": "Identify records without corresponding matches and solve problems involving missing relationships using NOT EXISTS.",
+          "duration_minutes": 18,
+          "sort_order": 9,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "7f4ff9ce-5862-478a-815a-7c6cae12de16",
+      "title": "Database Normalization and Data Integrity",
+      "description": "Learn the principles of relational database normalization and why they are important for building reliable database structures. Explore how normalization reduces unnecessary data duplication, prevents common data anomalies, and improves consistency. Apply the concepts of first, second, and third normal forms to practical database designs.",
+      "sort_order": 10,
+      "lessons": [
+        {
+          "id": "8c02f5ee-c637-46fd-a5f2-d29ce85a0a0c",
+          "title": "Introduction to Database Normalization",
+          "description": "Understand normalization, why it matters, and how organized relational structures improve data consistency and maintainability.",
+          "duration_minutes": 18,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "239dd784-1711-4f03-a994-5a7b02c65dda",
+          "title": "Understanding Data Redundancy and Database Anomalies",
+          "description": "Explore unnecessary duplication and the insertion, update, and deletion anomalies that can occur in poorly designed databases.",
+          "duration_minutes": 20,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "13c933ac-67ca-4f39-8b9f-7a38859dea93",
+          "title": "First Normal Form (1NF)",
+          "description": "Learn the principles of first normal form, including atomic column values and properly structured relational records.",
+          "duration_minutes": 20,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "8ee7e561-6fa0-4442-b641-228ba1ab4a76",
+          "title": "Second Normal Form (2NF)",
+          "description": "Understand partial dependencies and learn how second normal form improves table structure when composite candidate keys are involved.",
+          "duration_minutes": 22,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "7381a080-7556-4f0c-8859-99c788d883b9",
+          "title": "Third Normal Form (3NF)",
+          "description": "Understand transitive dependencies and apply third normal form to create more consistent relational database structures.",
+          "duration_minutes": 22,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "a8f7311a-135f-49b6-b69b-f50eac464c79",
+          "title": "Applying Normalization to Database Design",
+          "description": "Transform an unnormalized dataset into a structured relational schema by applying normalization principles to a practical scenario.",
+          "duration_minutes": 30,
+          "sort_order": 6,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "6ffd78be-0471-4017-8a43-b8719e53df2d",
+      "title": "Transactions, Indexes, and Query Performance",
+      "description": "Explore essential concepts for maintaining reliable and efficient relational databases. Learn how transactions protect data consistency, how COMMIT and ROLLBACK control database changes, how indexes improve data retrieval, and how query execution plans help identify performance problems.",
+      "sort_order": 11,
+      "lessons": [
+        {
+          "id": "99355efc-dd08-4b43-bdf7-775946bc0983",
+          "title": "Introduction to Database Transactions",
+          "description": "Understand transactions, why they are necessary, and how multiple database operations can be treated as one logical unit of work.",
+          "duration_minutes": 18,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "530ac9a7-40fd-4c4b-9956-703546d15207",
+          "title": "Understanding COMMIT and ROLLBACK",
+          "description": "Learn how COMMIT permanently confirms transaction changes and how ROLLBACK reverses uncommitted changes.",
+          "duration_minutes": 20,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "ad535329-e48f-467c-b171-29dea6367100",
+          "title": "Transaction Properties: ACID",
+          "description": "Explore Atomicity, Consistency, Isolation, and Durability and understand their importance in reliable database systems.",
+          "duration_minutes": 22,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "9d13b421-b3c9-446f-af93-38ed912f57ed",
+          "title": "Introduction to Database Indexes",
+          "description": "Understand database indexes, how they organize information, and why they are used to improve data retrieval.",
+          "duration_minutes": 18,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "775bd104-6a44-4a07-b3ae-cc0fb2c7c67e",
+          "title": "How Indexes Improve Query Performance",
+          "description": "Explore index behavior, common index use cases, and the trade-offs involving storage, maintenance, and data modification.",
+          "duration_minutes": 22,
+          "sort_order": 5,
+          "is_free_preview": true
+        },
+        {
+          "id": "71852f0a-c8de-4349-b79f-f8ddbb1f2313",
+          "title": "Understanding Query Execution Plans",
+          "description": "Learn how database systems plan and execute queries and identify the operations involved in retrieving data.",
+          "duration_minutes": 20,
+          "sort_order": 6,
+          "is_free_preview": true
+        },
+        {
+          "id": "5d3dbbbd-7f4c-4800-914b-153a0a8a4daf",
+          "title": "Analyzing Queries with EXPLAIN",
+          "description": "Use EXPLAIN to inspect query plans and understand how to interpret common execution plan information.",
+          "duration_minutes": 22,
+          "sort_order": 7,
+          "is_free_preview": true
+        },
+        {
+          "id": "210320d3-717f-4ad3-8886-f56a3af945d9",
+          "title": "Common SQL Performance Considerations",
+          "description": "Explore practical approaches to writing efficient queries and identify common causes of unnecessary database workload.",
+          "duration_minutes": 25,
+          "sort_order": 8,
+          "is_free_preview": true
+        }
+      ]
+    },
+    {
+      "id": "1a935b63-d384-4c29-8dbd-477ea4607b47",
+      "title": "Practical SQL Database Projects",
+      "description": "Apply the knowledge and techniques developed throughout the course to practical database projects. Each project introduces a realistic application scenario and guides you through designing database structures, defining relationships, inserting records, and writing queries to retrieve and analyze information. By completing these projects, you will demonstrate your ability to use SQL to solve practical database problems.",
+      "sort_order": 12,
+      "lessons": [
+        {
+          "id": "799072fb-9e4c-4619-b82e-f6665b872569",
+          "title": "Project Overview: Planning and Designing a Database",
+          "description": "Learn how to analyze project requirements, identify entities and relationships, plan database structures, and translate application requirements into a relational schema.",
+          "duration_minutes": 30,
+          "sort_order": 1,
+          "is_free_preview": true
+        },
+        {
+          "id": "83a1dab9-10d2-45ad-a7e0-bc3e170f95c6",
+          "title": "Project 1: Student Management Database",
+          "description": "Design and build a student management database with students, courses, enrollments, and related records. Practice table creation, constraints, data insertion, JOINs, and queries.",
+          "duration_minutes": 75,
+          "sort_order": 2,
+          "is_free_preview": true
+        },
+        {
+          "id": "19714adc-8684-464d-b888-a5948b7a3dc2",
+          "title": "Project 2: Blog Management Database",
+          "description": "Build a blog database containing users, posts, categories, comments, and related information. Apply relational design, data management, and advanced SQL queries.",
+          "duration_minutes": 90,
+          "sort_order": 3,
+          "is_free_preview": true
+        },
+        {
+          "id": "d6715510-19e6-40b6-bdf9-ad20a02d1138",
+          "title": "Project 3: E-commerce Database",
+          "description": "Design a complete e-commerce database with customers, products, orders, order items, and payments. Implement relationships and write queries for common business operations and reporting.",
+          "duration_minutes": 120,
+          "sort_order": 4,
+          "is_free_preview": true
+        },
+        {
+          "id": "040cc984-ffb2-4169-8b94-bfa2b4afa237",
+          "title": "Final Project: Designing and Querying a Complete Relational Database",
+          "description": "Complete an end-to-end database project by analyzing requirements, designing a relational schema, creating tables, enforcing constraints, inserting records, and solving practical problems using SQL.",
+          "duration_minutes": 120,
+          "sort_order": 5,
+          "is_free_preview": true
+        }
+      ]
+    }
+  ]
+}

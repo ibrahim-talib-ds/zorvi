@@ -1,0 +1,26 @@
+{
+  "lesson_slug": "filtering-grouped-results-with-having",
+  "examples": [
+    {
+      "title": "Main worked example",
+      "explanation": "Run the query and inspect the returned rows.",
+      "code": "SELECT city, COUNT(*) AS student_count FROM students GROUP BY city HAVING COUNT(*) >= 2;",
+      "language": "sql",
+      "expected_output": "A result set matching the query and the lesson explanation."
+    },
+    {
+      "title": "Read the student records",
+      "explanation": "Use a simple query to inspect the sample table.",
+      "code": "SELECT student_id, first_name, last_name, age FROM students;",
+      "language": "sql",
+      "expected_output": "Student identifiers, names, and ages."
+    },
+    {
+      "title": "Filter active students",
+      "explanation": "Compare the rows before and after a condition is applied.",
+      "code": "SELECT first_name, city FROM students WHERE active = TRUE ORDER BY first_name;",
+      "language": "sql",
+      "expected_output": "Active students listed alphabetically."
+    }
+  ]
+}

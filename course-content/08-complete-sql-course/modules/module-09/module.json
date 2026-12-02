@@ -1,0 +1,61 @@
+{
+  "module_number": 9,
+  "title": "Advanced SQL Queries",
+  "description": "Develop advanced SQL querying skills by working with conditional expressions, nested queries, common table expressions, and set operations. Learn how to structure complex queries, test for the existence of records, and solve more demanding data retrieval problems.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Conditional Expressions with CASE",
+      "description": "Implement conditional logic inside SQL queries to categorize records, generate calculated values, and create dynamic results.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 2,
+      "title": "Introduction to Subqueries",
+      "description": "Understand nested SQL queries, how subqueries work, and how they can be used inside larger SQL statements.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 3,
+      "title": "Single-Row and Multiple-Row Subqueries",
+      "description": "Use subqueries that return individual values or multiple values and combine them with appropriate comparison operators.",
+      "duration_minutes": 25
+    },
+    {
+      "lesson_number": 4,
+      "title": "Correlated Subqueries",
+      "description": "Explore subqueries that reference columns from an outer query and understand how correlated query execution works.",
+      "duration_minutes": 25
+    },
+    {
+      "lesson_number": 5,
+      "title": "Common Table Expressions (CTEs)",
+      "description": "Use the WITH clause to create named temporary query results that improve the organization and readability of complex SQL statements.",
+      "duration_minutes": 25
+    },
+    {
+      "lesson_number": 6,
+      "title": "Combining Results with UNION and UNION ALL",
+      "description": "Combine compatible result sets from multiple SELECT statements and understand how duplicate rows are handled.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 7,
+      "title": "Set Operations with INTERSECT and EXCEPT",
+      "description": "Compare result sets and retrieve rows that appear in both queries or only in the first query.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 8,
+      "title": "Checking Record Existence with EXISTS",
+      "description": "Use EXISTS to determine whether a subquery returns records and apply it to practical relational data problems.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 9,
+      "title": "Understanding NOT EXISTS",
+      "description": "Identify records without corresponding matches and solve problems involving missing relationships using NOT EXISTS.",
+      "duration_minutes": 18
+    }
+  ]
+}

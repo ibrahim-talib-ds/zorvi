@@ -1,0 +1,16 @@
+{
+  "title": "Complete SQL Course",
+  "slug": "complete-sql-course",
+  "short_description": "Learn SQL from your first SELECT query to joins, subqueries, data changes, database design, transactions, and practical projects.",
+  "long_description": "A beginner-first practical SQL course. Learn relational tables, retrieve and filter records, combine information, calculate summaries, modify data safely, define database structures, and build complete database projects. Lessons use plain English, consistent sample tables, SQL examples, Markdown result tables, practice tasks, and worked solutions. Database-product administration is taught separately.",
+  "difficulty": "beginner",
+  "technologies": [
+    "SQL",
+    "Relational Databases"
+  ],
+  "learning_path": "Data and Database Fundamentals",
+  "estimated_hours": 32,
+  "duration_weeks": 8,
+  "status": "published",
+  "author": "Ibrahim Talib"
+}

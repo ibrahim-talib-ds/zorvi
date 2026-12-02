@@ -1,0 +1,55 @@
+{
+  "module_number": 8,
+  "title": "Aggregate Functions and Data Grouping",
+  "description": "Learn how to summarize, calculate, and analyze information stored in databases. Explore aggregate functions for counting records, calculating totals and averages, identifying minimum and maximum values, and grouping records to produce meaningful results.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Introduction to Aggregate Functions",
+      "description": "Understand how aggregate functions summarize multiple records into calculated results and explore their role in data analysis.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 2,
+      "title": "Counting Records with COUNT",
+      "description": "Use COUNT to calculate the number of records or non-NULL values and understand the differences between COUNT(*) and COUNT(column).",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 3,
+      "title": "Calculating Totals with SUM",
+      "description": "Apply SUM to calculate numerical totals, such as total revenue, product quantities, and transaction values.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 4,
+      "title": "Calculating Averages with AVG",
+      "description": "Calculate average values across datasets and understand how NULL values affect average calculations.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 5,
+      "title": "Finding Minimum and Maximum Values with MIN and MAX",
+      "description": "Identify the smallest and largest values in datasets using aggregate functions.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 6,
+      "title": "Grouping Records with GROUP BY",
+      "description": "Organize records into groups based on shared column values and perform aggregate calculations for each group.",
+      "duration_minutes": 22
+    },
+    {
+      "lesson_number": 7,
+      "title": "Filtering Grouped Results with HAVING",
+      "description": "Filter aggregated groups using HAVING and understand how it differs from the WHERE clause.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 8,
+      "title": "Combining Aggregate Functions with JOINs",
+      "description": "Analyze related information across multiple tables by combining JOIN operations, grouping, and aggregate calculations.",
+      "duration_minutes": 25
+    }
+  ]
+}

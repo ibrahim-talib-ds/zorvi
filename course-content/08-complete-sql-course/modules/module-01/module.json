@@ -1,0 +1,49 @@
+{
+  "module_number": 1,
+  "title": "Introduction to SQL and Relational Databases",
+  "description": "Develop a fundamental understanding of SQL and relational databases. Explore how databases organize information, how relational tables are structured, and how different data types and keys are used to maintain accurate and organized data. This module establishes the essential concepts required to work with SQL.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Introduction to SQL",
+      "description": "Understand what SQL is, why it is important, where it is used, and how it allows applications to communicate with relational databases.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 2,
+      "title": "Understanding Databases and DBMS",
+      "description": "Explore databases, Database Management Systems (DBMS), their responsibilities, and the differences between database software and stored data.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 3,
+      "title": "Relational Databases and Their Structure",
+      "description": "Learn how relational databases organize information into connected tables and understand the principles behind the relational model.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 4,
+      "title": "Tables, Rows, Columns, and Fields",
+      "description": "Understand the structure of database tables, including records, attributes, fields, and how information is represented.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 5,
+      "title": "Understanding SQL Data Types",
+      "description": "Explore common SQL data types, including INTEGER, DECIMAL, VARCHAR, CHAR, DATE, TIME, TIMESTAMP, and BOOLEAN.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 6,
+      "title": "Primary Keys and Their Purpose",
+      "description": "Understand primary keys, uniqueness, entity identification, and how databases distinguish individual records.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 7,
+      "title": "Foreign Keys and Referential Relationships",
+      "description": "Learn how foreign keys connect related tables and how referential integrity protects relationships between records.",
+      "duration_minutes": 18
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "lesson_slug": "creating-tables-with-create-table",
+  "examples": [
+    {
+      "title": "Main worked example",
+      "explanation": "Run the query and inspect the returned rows.",
+      "code": "```sql\nCREATE TABLE students (\n  student_id INTEGER PRIMARY KEY,\n  first_name VARCHAR(50) NOT NULL,\n  last_name VARCHAR(50) NOT NULL,\n  email VARCHAR(120) UNIQUE,\n  city VARCHAR(60),\n  age INTEGER,\n  active BOOLEAN DEFAULT TRUE\n);\nCREATE TABLE courses (\n  course_id INTEGER PRIMARY KEY,\n  course_name VARCHAR(100) NOT NULL,\n  fee DECIMAL(8,2) NOT NULL\n);\nCREATE TABLE enrollments (\n  enrollment_id INTEGER PRIMARY KEY,\n  student_id INTEGER NOT NULL REFERENCES students(student_id),\n  course_id INTEGER NOT NULL REFERENCES courses(course_id),\n  enrolled_on DATE NOT NULL,\n  grade DECIMAL(5,2)\n);\n```",
+      "language": "sql",
+      "expected_output": "A result set matching the query and the lesson explanation."
+    },
+    {
+      "title": "Read the student records",
+      "explanation": "Use a simple query to inspect the sample table.",
+      "code": "SELECT student_id, first_name, last_name, age FROM students;",
+      "language": "sql",
+      "expected_output": "Student identifiers, names, and ages."
+    },
+    {
+      "title": "Filter active students",
+      "explanation": "Compare the rows before and after a condition is applied.",
+      "code": "SELECT first_name, city FROM students WHERE active = TRUE ORDER BY first_name;",
+      "language": "sql",
+      "expected_output": "Active students listed alphabetically."
+    }
+  ]
+}

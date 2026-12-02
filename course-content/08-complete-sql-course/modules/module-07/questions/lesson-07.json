@@ -1,0 +1,70 @@
+{
+  "lesson_slug": "self-join",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of Self JOIN?",
+      "options": [
+        "To perform the SQL task described by Self JOIN",
+        "To shut down the database",
+        "To change the operating system"
+      ],
+      "answer": "To perform the SQL task described by Self JOIN",
+      "hint": "Connect the feature to the lesson objective.",
+      "explanation": "Self JOIN is used for the database operation explained in this lesson.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which clause identifies the source table?",
+      "options": [
+        "FROM",
+        "ORDER BY",
+        "AS"
+      ],
+      "answer": "FROM",
+      "hint": "Look for the clause that names the table.",
+      "explanation": "FROM identifies the table or tables from which rows are read.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you do before a statement that changes or removes rows?",
+      "options": [
+        "Preview target rows with SELECT",
+        "Remove all conditions",
+        "Run it twice"
+      ],
+      "answer": "Preview target rows with SELECT",
+      "hint": "Check which records match your condition.",
+      "explanation": "A SELECT preview helps confirm that only intended records are targeted.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which clause makes row order predictable?",
+      "options": [
+        "ORDER BY",
+        "DISTINCT",
+        "AS"
+      ],
+      "answer": "ORDER BY",
+      "hint": "Think about sorting.",
+      "explanation": "ORDER BY explicitly defines the result order.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How are text values normally written in SQL?",
+      "options": [
+        "Inside single quotes",
+        "Inside square brackets",
+        "Without quotes"
+      ],
+      "answer": "Inside single quotes",
+      "hint": "A text literal needs quotation marks.",
+      "explanation": "Single quotes mark text values in standard SQL.",
+      "points": 1
+    }
+  ]
+}

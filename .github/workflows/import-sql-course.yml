@@ -1,0 +1,44 @@
+name: Import complete SQL course into ibrant
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "course-content/08-complete-sql-course/**"
+      - "backend/scripts/import_sql_course.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ibrant-sql-course-import
+  cancel-in-progress: false
+
+jobs:
+  import-course:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate and validate all lesson content
+        run: |
+          python course-content/08-complete-sql-course/scripts/generate_sql_course.py
+          python -m py_compile backend/scripts/import_sql_course.py
+      - name: Import and verify existing published course
+        env:
+          IBRANT_API_BASE: https://ibrant-api.onrender.com/api/v1
+          IBRANT_ADMIN_TOKEN: ${{ secrets.IBRANT_ADMIN_TOKEN }}
+        run: python backend/scripts/import_sql_course.py --apply --allow-published
+      - name: Preserve pre-import backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibrant-sql-course-pre-import-backup
+          path: course-content/08-complete-sql-course/build/backups/
+          if-no-files-found: ignore
+          retention-days: 30

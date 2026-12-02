@@ -1,0 +1,26 @@
+{
+  "lesson_slug": "project-1-student-management-database",
+  "examples": [
+    {
+      "title": "Main worked example",
+      "explanation": "Run the query and inspect the returned rows.",
+      "code": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, full_name VARCHAR(100) NOT NULL, email VARCHAR(120) UNIQUE);\nCREATE TABLE courses (course_id INTEGER PRIMARY KEY, course_name VARCHAR(100) NOT NULL);\nCREATE TABLE enrollments (student_id INTEGER REFERENCES students(student_id), course_id INTEGER REFERENCES courses(course_id), PRIMARY KEY (student_id, course_id));",
+      "language": "sql",
+      "expected_output": "A result set matching the query and the lesson explanation."
+    },
+    {
+      "title": "Read the student records",
+      "explanation": "Use a simple query to inspect the sample table.",
+      "code": "SELECT student_id, first_name, last_name, age FROM students;",
+      "language": "sql",
+      "expected_output": "Student identifiers, names, and ages."
+    },
+    {
+      "title": "Filter active students",
+      "explanation": "Compare the rows before and after a condition is applied.",
+      "code": "SELECT first_name, city FROM students WHERE active = TRUE ORDER BY first_name;",
+      "language": "sql",
+      "expected_output": "Active students listed alphabetically."
+    }
+  ]
+}

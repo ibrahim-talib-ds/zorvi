@@ -1,0 +1,55 @@
+{
+  "module_number": 11,
+  "title": "Transactions, Indexes, and Query Performance",
+  "description": "Explore essential concepts for maintaining reliable and efficient relational databases. Learn how transactions protect data consistency, how COMMIT and ROLLBACK control database changes, how indexes improve data retrieval, and how query execution plans help identify performance problems.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Introduction to Database Transactions",
+      "description": "Understand transactions, why they are necessary, and how multiple database operations can be treated as one logical unit of work.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 2,
+      "title": "Understanding COMMIT and ROLLBACK",
+      "description": "Learn how COMMIT permanently confirms transaction changes and how ROLLBACK reverses uncommitted changes.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 3,
+      "title": "Transaction Properties: ACID",
+      "description": "Explore Atomicity, Consistency, Isolation, and Durability and understand their importance in reliable database systems.",
+      "duration_minutes": 22
+    },
+    {
+      "lesson_number": 4,
+      "title": "Introduction to Database Indexes",
+      "description": "Understand database indexes, how they organize information, and why they are used to improve data retrieval.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 5,
+      "title": "How Indexes Improve Query Performance",
+      "description": "Explore index behavior, common index use cases, and the trade-offs involving storage, maintenance, and data modification.",
+      "duration_minutes": 22
+    },
+    {
+      "lesson_number": 6,
+      "title": "Understanding Query Execution Plans",
+      "description": "Learn how database systems plan and execute queries and identify the operations involved in retrieving data.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 7,
+      "title": "Analyzing Queries with EXPLAIN",
+      "description": "Use EXPLAIN to inspect query plans and understand how to interpret common execution plan information.",
+      "duration_minutes": 22
+    },
+    {
+      "lesson_number": 8,
+      "title": "Common SQL Performance Considerations",
+      "description": "Explore practical approaches to writing efficient queries and identify common causes of unnecessary database workload.",
+      "duration_minutes": 25
+    }
+  ]
+}

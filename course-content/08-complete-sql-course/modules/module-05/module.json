@@ -1,0 +1,67 @@
+{
+  "module_number": 5,
+  "title": "Creating and Managing Database Structures",
+  "description": "Learn how to create and modify database structures using SQL Data Definition Language (DDL). Explore table creation, column definitions, constraints, and schema modifications. Understand how database rules help maintain data integrity and consistency.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Introduction to Data Definition Language (DDL)",
+      "description": "Understand DDL and its role in defining and managing database structures through statements such as CREATE, ALTER, and DROP.",
+      "duration_minutes": 12
+    },
+    {
+      "lesson_number": 2,
+      "title": "Creating Tables with CREATE TABLE",
+      "description": "Learn how to create database tables, define their structures, and specify columns and data types.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 3,
+      "title": "Defining Columns and Data Types",
+      "description": "Explore how to select appropriate data types, define column properties, and design table structures for different kinds of information.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 4,
+      "title": "Enforcing Rules with NOT NULL and DEFAULT",
+      "description": "Use NOT NULL and DEFAULT constraints to control missing values and automatically provide default column values.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 5,
+      "title": "Ensuring Uniqueness with UNIQUE",
+      "description": "Understand unique constraints and prevent duplicate values in columns that require distinct information.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 6,
+      "title": "Defining Primary Key Constraints",
+      "description": "Learn how to define, enforce, inspect, and manage primary key constraints to guarantee unique row identification in relational databases.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 7,
+      "title": "Defining Foreign Key Constraints",
+      "description": "Create foreign key constraints to establish valid relationships and enforce referential integrity between tables.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 8,
+      "title": "Validating Data with CHECK Constraints",
+      "description": "Use CHECK constraints to enforce conditions on column values and prevent records containing invalid information.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 9,
+      "title": "Modifying Tables with ALTER TABLE",
+      "description": "Modify existing database structures by adding, changing, and removing columns and constraints where supported.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 10,
+      "title": "Removing Tables with DROP TABLE",
+      "description": "Understand how DROP TABLE removes database structures, the consequences of dropping tables, and how it differs from DELETE.",
+      "duration_minutes": 12
+    }
+  ]
+}

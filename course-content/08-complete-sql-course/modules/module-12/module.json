@@ -1,0 +1,37 @@
+{
+  "module_number": 12,
+  "title": "Practical SQL Database Projects",
+  "description": "Apply the knowledge and techniques developed throughout the course to practical database projects. Each project introduces a realistic application scenario and guides you through designing database structures, defining relationships, inserting records, and writing queries to retrieve and analyze information. By completing these projects, you will demonstrate your ability to use SQL to solve practical database problems.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Project Overview: Planning and Designing a Database",
+      "description": "Learn how to analyze project requirements, identify entities and relationships, plan database structures, and translate application requirements into a relational schema.",
+      "duration_minutes": 30
+    },
+    {
+      "lesson_number": 2,
+      "title": "Project 1: Student Management Database",
+      "description": "Design and build a student management database with students, courses, enrollments, and related records. Practice table creation, constraints, data insertion, JOINs, and queries.",
+      "duration_minutes": 75
+    },
+    {
+      "lesson_number": 3,
+      "title": "Project 2: Blog Management Database",
+      "description": "Build a blog database containing users, posts, categories, comments, and related information. Apply relational design, data management, and advanced SQL queries.",
+      "duration_minutes": 90
+    },
+    {
+      "lesson_number": 4,
+      "title": "Project 3: E-commerce Database",
+      "description": "Design a complete e-commerce database with customers, products, orders, order items, and payments. Implement relationships and write queries for common business operations and reporting.",
+      "duration_minutes": 120
+    },
+    {
+      "lesson_number": 5,
+      "title": "Final Project: Designing and Querying a Complete Relational Database",
+      "description": "Complete an end-to-end database project by analyzing requirements, designing a relational schema, creating tables, enforcing constraints, inserting records, and solving practical problems using SQL.",
+      "duration_minutes": 120
+    }
+  ]
+}

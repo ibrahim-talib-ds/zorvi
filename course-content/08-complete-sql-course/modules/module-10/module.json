@@ -1,0 +1,43 @@
+{
+  "module_number": 10,
+  "title": "Database Normalization and Data Integrity",
+  "description": "Learn the principles of relational database normalization and why they are important for building reliable database structures. Explore how normalization reduces unnecessary data duplication, prevents common data anomalies, and improves consistency. Apply the concepts of first, second, and third normal forms to practical database designs.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Introduction to Database Normalization",
+      "description": "Understand normalization, why it matters, and how organized relational structures improve data consistency and maintainability.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 2,
+      "title": "Understanding Data Redundancy and Database Anomalies",
+      "description": "Explore unnecessary duplication and the insertion, update, and deletion anomalies that can occur in poorly designed databases.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 3,
+      "title": "First Normal Form (1NF)",
+      "description": "Learn the principles of first normal form, including atomic column values and properly structured relational records.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 4,
+      "title": "Second Normal Form (2NF)",
+      "description": "Understand partial dependencies and learn how second normal form improves table structure when composite candidate keys are involved.",
+      "duration_minutes": 22
+    },
+    {
+      "lesson_number": 5,
+      "title": "Third Normal Form (3NF)",
+      "description": "Understand transitive dependencies and apply third normal form to create more consistent relational database structures.",
+      "duration_minutes": 22
+    },
+    {
+      "lesson_number": 6,
+      "title": "Applying Normalization to Database Design",
+      "description": "Transform an unnormalized dataset into a structured relational schema by applying normalization principles to a practical scenario.",
+      "duration_minutes": 30
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "module_number": 7,
+  "title": "Combining Data with SQL JOINs",
+  "description": "Learn how to retrieve related information from multiple tables using SQL JOIN operations. Understand how different join types work, when to use them, and how to construct queries that combine information from related database tables.",
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Introduction to SQL JOINs",
+      "description": "Understand why JOINs are necessary, how related tables are combined, and how join conditions determine matching records.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 2,
+      "title": "INNER JOIN",
+      "description": "Retrieve records with matching values in both tables and understand how INNER JOIN works with related database records.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 3,
+      "title": "LEFT JOIN",
+      "description": "Retrieve all records from the left table alongside matching records from the right table, including unmatched records.",
+      "duration_minutes": 20
+    },
+    {
+      "lesson_number": 4,
+      "title": "RIGHT JOIN",
+      "description": "Understand how RIGHT JOIN retrieves all records from the right table and includes matching records from the left table.",
+      "duration_minutes": 15
+    },
+    {
+      "lesson_number": 5,
+      "title": "FULL OUTER JOIN",
+      "description": "Retrieve matching and unmatched records from both tables and understand the complete behavior of FULL OUTER JOIN.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 6,
+      "title": "Joining Multiple Tables",
+      "description": "Combine information from three or more related tables to retrieve data from complex relational structures.",
+      "duration_minutes": 25
+    },
+    {
+      "lesson_number": 7,
+      "title": "Self JOIN",
+      "description": "Join a table to itself to explore hierarchical relationships and compare records within the same table.",
+      "duration_minutes": 18
+    },
+    {
+      "lesson_number": 8,
+      "title": "Understanding Table Aliases in JOIN Queries",
+      "description": "Use table aliases to improve query readability, distinguish tables, and simplify complex join expressions.",
+      "duration_minutes": 15
+    }
+  ]
+}
