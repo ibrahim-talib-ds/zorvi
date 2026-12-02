@@ -52,6 +52,7 @@ def main():
     parser.add_argument("--create-course", action="store_true", help="Create the course as a draft if it does not exist.")
     parser.add_argument("--publish", action="store_true", help="Publish after all content passes read-back verification.")
     parser.add_argument("--allow-published", action="store_true", help="Allow updating an already-published course.")
+    parser.add_argument("--cleanup-identical-duplicates", action="store_true", help="Remove only exact duplicate lesson rows sharing the same module position.")
     args = parser.parse_args()
 
     if not MANIFEST.is_file():
@@ -110,6 +111,7 @@ def main():
 
     modules = unique(course.get("modules") or [], "module")
     plan = []
+    duplicate_lesson_ids = []
     creates = updates = 0
     for index, spec in enumerate(data["modules"], start=1):
         existing = modules.get(key(spec["title"]))
@@ -121,31 +123,31 @@ def main():
         existing_lessons = {}
         for existing_lesson in existing_list:
             existing_lessons.setdefault(key(existing_lesson.get("title", "")), existing_lesson)
-        duplicate_titles = {}
-        for item in existing_list:
-            duplicate_titles.setdefault(key(item.get("title", "")), []).append(item)
-        for title_key, items in duplicate_titles.items():
-            if len(items) > 1:
-                print(f"WARNING duplicate existing lesson title in {spec['title']}: {title_key}")
-                for item in items:
-                    content=item.get("content_markdown") or ""
-                    print(f"  existing id={item.get('id')} sort_order={item.get('sort_order')} created_at={item.get('created_at')} content_chars={len(content)} title={item.get('title')}")
-                    print(f"    content_start={content[:180]!r}")
-        if len(existing_list) != 4:
-            print(f"WARNING existing lesson record count in {spec['title']}: {len(existing_list)}")
-            for item in existing_list:
-                content=item.get("content_markdown") or ""
-                print(f"  existing id={item.get('id')} sort_order={item.get('sort_order')} created_at={item.get('created_at')} content_chars={len(content)} title={item.get('title')}")
-                print(f"    content_start={content[:180]!r}")
         lessons = []
         for lesson_index, lesson in enumerate(spec["lessons"], start=1):
             # Match by position first. Some new titles intentionally reuse an old
             # title from a different position (for example, Links and Navigation
             # moved from lesson 1 to lesson 3). Title-first matching can patch the
             # same database row twice and leave another lesson unchanged.
-            match = next((item for item in existing_list if str(item.get("sort_order", "")) == str(lesson_index)), None)
-            if match is None:
-                match = existing_lessons.get(key(lesson["title"]))
+            position_matches = [item for item in existing_list if str(item.get("sort_order", "")) == str(lesson_index)]
+            if len(position_matches) > 1:
+                signatures = {
+                    (item.get("title"), item.get("description"), item.get("content_markdown"), item.get("sort_order"))
+                    for item in position_matches
+                }
+                if len(signatures) != 1 or not args.cleanup_identical_duplicates:
+                    raise RuntimeError(
+                        f"Conflicting duplicate lessons at {spec['title']} position {lesson_index}; "
+                        "refusing to delete unless they are identical and cleanup is explicitly enabled."
+                    )
+                position_matches.sort(key=lambda item: item.get("created_at") or "")
+                match = position_matches[0]
+                for duplicate in position_matches[1:]:
+                    duplicate_lesson_ids.append((duplicate["id"], spec["title"], lesson_index))
+                    print(f"CLEANUP identical duplicate: module={spec['title']} position={lesson_index} "
+                          f"keep={match['id']} remove={duplicate['id']}")
+            else:
+                match = position_matches[0] if position_matches else existing_lessons.get(key(lesson["title"]))
             lessons.append((lesson_index, lesson, match))
             if match:
                 updates += 1
@@ -198,6 +200,10 @@ def main():
             else:
                 payload.update({"title": lesson_spec["title"], "is_free_preview": False})
                 api(base, token, f"/admin/modules/{module['id']}/lessons", "POST", payload)
+
+    for duplicate_id, module_title, lesson_position in duplicate_lesson_ids:
+        print(f"Deleting identical duplicate lesson from {module_title}, position {lesson_position}: {duplicate_id}")
+        api(base, token, f"/admin/lessons/{duplicate_id}", "DELETE")
 
     verified = api(base, token, f"/admin/courses/{course['id']}")
     verified_modules = unique(verified.get("modules") or [], "module")

@@ -38,4 +38,4 @@ jobs:
         env:
           IBRANT_API_BASE: https://ibrant-api.onrender.com/api/v1
           IBRANT_ADMIN_TOKEN: ${{ secrets.IBRANT_ADMIN_TOKEN }}
-        run: python backend/scripts/import_html_css_course.py --apply --create-course
+        run: python backend/scripts/import_html_css_course.py --apply --create-course --cleanup-identical-duplicates
