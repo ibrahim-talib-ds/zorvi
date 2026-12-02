@@ -71,14 +71,29 @@ async function fetchEnrollmentProgress(slug: string): Promise<MyCourseProgress |
     const token = cookieStore.get("ibrant_access_token")?.value;
     if (!token) return null;
 
-    const res = await fetch(`${API_BASE}/my-courses`, {
-      headers: { Authorization: `Bearer ${token}` },
+    const headers = { Authorization: `Bearer ${token}` };
+    const listMyCourses = async (): Promise<MyCourseProgress[] | null> => {
+      const response = await fetch(`${API_BASE}/my-courses`, { headers, cache: "no-store" });
+      if (!response.ok) return null;
+      const data: unknown = await response.json();
+      return Array.isArray(data) ? data as MyCourseProgress[] : null;
+    };
+
+    let courses = await listMyCourses();
+    if (!courses) return null;
+    const existing = courses.find((item) => item.course_slug === slug);
+    if (existing) return existing;
+
+    // Opening a course while signed in enrolls the student before the page is rendered.
+    const enrollResponse = await fetch(`${API_BASE}/courses/${slug}/enroll`, {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
       cache: "no-store",
     });
-    if (!res.ok) return null;
+    if (!enrollResponse.ok) return null;
 
-    const courses: MyCourseProgress[] = await res.json();
-    return courses.find((item) => item.course_slug === slug) ?? null;
+    courses = await listMyCourses();
+    return courses?.find((item) => item.course_slug === slug) ?? null;
   } catch {
     return null;
   }

@@ -9,6 +9,7 @@ import { API_BASE } from "@/lib/api/client";
 import { TechnologyStrip } from "@/components/courses/TechnologyStrip";
 import { CoursesFilterProvider, useCoursesFilter } from "@/lib/context/CoursesFilterContext";
 import { cn } from "@/lib/design-system/cn";
+import { normalizeTechnology } from "@/lib/courses/technology-catalog";
 
 interface EnrolledCourse {
   id: string | number;
@@ -100,7 +101,7 @@ function AccountCoursesContent() {
   const filteredCourses = activeTech
     ? filteredByTab.filter((c) =>
         (c.course_technologies || []).some(
-          (t: string) => t.toLowerCase() === activeTech.toLowerCase()
+          (t: string) => normalizeTechnology(t) === normalizeTechnology(activeTech)
         )
       )
     : filteredByTab;

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import { TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
+import { canonicalTechnology, normalizeTechnology, TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
 
 interface TechnologyMultiSelectProps {
   value: string[];
@@ -17,22 +17,23 @@ export default function TechnologyMultiSelect({
 }: TechnologyMultiSelectProps) {
   const [query, setQuery] = useState("");
   const [customValue, setCustomValue] = useState("");
-  const selected = useMemo(() => new Set(value.map((item) => item.trim().toLowerCase())), [value]);
+  const selected = useMemo(() => new Set(value.map(normalizeTechnology)), [value]);
   const filtered = useMemo(
     () => TECHNOLOGY_CATALOG.filter((item) => item.toLowerCase().includes(query.trim().toLowerCase())),
     [query],
   );
 
   const toggle = (technology: string) => {
-    const exists = selected.has(technology.toLowerCase());
+    const key = normalizeTechnology(technology);
+    const exists = selected.has(key);
     onChange(exists
-      ? value.filter((item) => item.toLowerCase() !== technology.toLowerCase())
-      : [...value, technology]);
+      ? value.filter((item) => normalizeTechnology(item) !== key)
+      : [...value.filter((item) => normalizeTechnology(item) !== key), canonicalTechnology(technology)]);
   };
 
   const addCustom = () => {
-    const next = customValue.trim();
-    if (!next || selected.has(next.toLowerCase())) return;
+    const next = canonicalTechnology(customValue);
+    if (!next || selected.has(normalizeTechnology(next))) return;
     onChange([...value, next]);
     setCustomValue("");
   };
@@ -60,7 +61,7 @@ export default function TechnologyMultiSelect({
         {filtered.length > 0 ? (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {filtered.map((technology) => {
-              const checked = selected.has(technology.toLowerCase());
+              const checked = selected.has(normalizeTechnology(technology));
               return (
                 <label
                   key={technology}
@@ -101,7 +102,7 @@ export default function TechnologyMultiSelect({
         <button
           type="button"
           onClick={addCustom}
-          disabled={!customValue.trim() || selected.has(customValue.trim().toLowerCase())}
+          disabled={!customValue.trim() || selected.has(normalizeTechnology(customValue))}
           className="rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Add technology
@@ -116,11 +117,11 @@ export default function TechnologyMultiSelect({
         {value.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {value.map((technology) => (
-              <span key={technology.toLowerCase()} className="inline-flex items-center gap-1.5 rounded-full border border-[#7559E8]/30 bg-[#7559E8]/15 py-1 pl-3 pr-1.5 text-xs font-medium text-[#C4B5FD]">
+              <span key={normalizeTechnology(technology)} className="inline-flex items-center gap-1.5 rounded-full border border-[#7559E8]/30 bg-[#7559E8]/15 py-1 pl-3 pr-1.5 text-xs font-medium text-[#C4B5FD]">
                 {technology}
                 <button
                   type="button"
-                  onClick={() => onChange(value.filter((item) => item.toLowerCase() !== technology.toLowerCase()))}
+                  onClick={() => onChange(value.filter((item) => normalizeTechnology(item) !== normalizeTechnology(technology)))}
                   aria-label={`Remove ${technology}`}
                   className="rounded-full p-0.5 text-[#A78BFA] transition hover:bg-white/10 hover:text-white"
                 >

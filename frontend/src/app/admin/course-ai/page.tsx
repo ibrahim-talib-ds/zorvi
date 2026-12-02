@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { fetchWithAuth, useAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
-import { TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
+import TechnologyMultiSelect from "@/components/admin/TechnologyMultiSelect";
 import { COURSE_LEVEL_OPTIONS } from "@/lib/courses/course-level";
 import { LessonMarkdown } from "@/components/courses/LessonMarkdown";
 import { CodeBlock } from "@/components/courses/CodeBlock";
@@ -103,13 +103,7 @@ export default function AdminCourseAIImporterPage() {
     setJson(JSON.stringify(next, null, 2));
   }
 
-  function toggleTechnology(value: string) {
-    setTechnologies((current) =>
-      current.some((item) => item.toLowerCase() === value.toLowerCase())
-        ? current.filter((item) => item.toLowerCase() !== value.toLowerCase())
-        : [...current, value],
-    );
-  }
+
 
   async function waitForCourseJob(jobId: string) {
     for (let attempt = 0; attempt < 1800; attempt += 1) {
@@ -443,15 +437,9 @@ Write the complete lesson in Markdown..."/> : lesson.content_markdown ? <article
         <div className="rounded-2xl border border-white/10 bg-[#111827] p-5 sm:p-6">
           <h2 className="font-bold text-white">3. Connect this course to student discovery</h2>
           <p className="mt-1 text-sm text-[#9299AE]">Choose the exact technologies this course teaches. Git and GitHub courses are automatically tagged with both when detected; verify the selected tags before creating the course.</p>
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-            {TECHNOLOGY_CATALOG.map((technology) => {
-              const active = technologies.includes(technology);
-              return <button key={technology} type="button" onClick={() => toggleTechnology(technology)} className={`rounded-lg border px-3 py-2 text-left text-sm transition ${active ? "border-violet-400/60 bg-violet-500/15 text-violet-200" : "border-white/10 bg-[#0B0F1D] text-[#B7BDD0] hover:border-white/25"}`}>
-                <span className="mr-2">{active ? "✓" : "+"}</span>{technology}
-              </button>;
-            })}
+          <div className="mt-4">
+            <TechnologyMultiSelect value={technologies} onChange={setTechnologies} />
           </div>
-          <p className="mt-2 text-xs text-[#7A8199]">{technologies.length} technologies selected</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <label className="block"><span className="mb-2 block text-sm font-medium text-[#B7BDD0]">Course category</span><select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="w-full rounded-lg border border-white/10 bg-[#0B0F1D] px-3 py-3 text-sm text-white focus:border-violet-400 focus:outline-none"><option value="">No category selected</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
             <label className="block"><span className="mb-2 block text-sm font-medium text-[#B7BDD0]">Course level</span><select value={difficulty} onChange={(e) => setDifficulty(e.target.value)} className="w-full rounded-lg border border-white/10 bg-[#0B0F1D] px-3 py-3 text-sm text-white focus:border-violet-400 focus:outline-none">{COURSE_LEVEL_OPTIONS.map((level) => <option key={level.value} value={level.value}>{level.label}</option>)}</select></label>

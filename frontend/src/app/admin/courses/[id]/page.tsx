@@ -12,6 +12,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { fetchWithAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { COURSE_LEVEL_OPTIONS } from "@/lib/courses/course-level";
+import { normalizeTechnologies } from "@/lib/courses/technology-catalog";
 import CourseAbout from "@/components/courses/CourseAbout";
 import AdminAiFillButton from "@/components/admin/AdminAiFillButton";
 import TechnologyMultiSelect from "@/components/admin/TechnologyMultiSelect";
@@ -136,7 +137,7 @@ export default function AdminCourseEditPage() {
       setCategoryId(data.category_id || "");
       setLearningPath(data.learning_path || "");
       setPrerequisites(data.prerequisites || []);
-      setTechnologies(Array.isArray(data.technologies) ? data.technologies : []);
+      setTechnologies(normalizeTechnologies(data.technologies));
       setDurationWeeks(String(data.duration_weeks || 0));
       setEstimatedHours(String(data.estimated_hours));
     } catch (e) {
