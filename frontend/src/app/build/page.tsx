@@ -175,7 +175,7 @@ export default function BuildPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <section className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,112,255,0.28),transparent_45%),linear-gradient(135deg,#1a1d3a,#0d1224_65%)] p-6 sm:p-9 lg:p-11">
+      <section className="build-workspace-hero relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,112,255,0.28),transparent_45%),linear-gradient(135deg,#1a1d3a,#0d1224_65%)] p-6 sm:p-9 lg:p-11">
         <div className="relative z-10 max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 bg-[#7559E8]/15 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#C4B5FD]"><Rocket size={13} /> ibrant Build Studio</span>
           <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">From lesson to working project.</h1>

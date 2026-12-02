@@ -1251,3 +1251,96 @@ html.light main button[class*="bg-brand"] {
   box-shadow: 0 3px 10px rgba(86, 48, 181, 0.18);
 }
 /* ===== End refined light theme ===== */
+
+/* ===== ibrant light canvas: warm ivory drafting-paper finish ===== */
+html.light {
+  --bg-deep: #F7F5EC;
+  --bg-base: #F9F7F0;
+  --bg-surface: #FFFEFA;
+  --bg-elevated: #F3F0E7;
+  --bg-border: #DED9C9;
+  --text-primary: #252132;
+  --text-secondary: #514B5D;
+  --text-muted: #777184;
+  --brand: #5528B8;
+  --brand-bright: #6840D2;
+  --brand-subtle: #8060E6;
+}
+html.light body {
+  background-color: #F8F6EE !important;
+  background-image:
+    linear-gradient(rgba(112, 91, 143, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 91, 143, 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse at 14% 0%, rgba(225, 210, 167, 0.16), transparent 42%),
+    radial-gradient(ellipse at 88% 12%, rgba(119, 83, 190, 0.055), transparent 36%),
+    linear-gradient(145deg, #FBF9F2 0%, #F6F4EB 55%, #F9F7F0 100%) !important;
+  background-size: 28px 28px, 28px 28px, auto, auto, auto !important;
+  background-attachment: fixed !important;
+}
+html.light .bg-bg-deep {
+  background-color: #F7F5EC !important;
+  background-image:
+    linear-gradient(rgba(112, 91, 143, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 91, 143, 0.03) 1px, transparent 1px),
+    linear-gradient(145deg, #FBF9F2, #F4F1E7) !important;
+  background-size: 28px 28px, 28px 28px, auto !important;
+}
+/* Shared app surfaces: light, readable, and separated from the canvas. */
+html.light main .bg-white\/\[0\.025\],
+html.light main .bg-white\/\[0\.03\],
+html.light main .bg-white\/\[0\.04\],
+html.light main .bg-white\/\[0\.045\],
+html.light main .bg-white\/\[0\.05\] {
+  background-color: rgba(255, 254, 250, 0.94) !important;
+}
+html.light main [class*="border-white/"] { border-color: #DED9C9 !important; }
+html.light main [class~="text-white"] { color: #292438 !important; }
+html.light main [class*="text-[#929CBD]"],
+html.light main [class*="text-[#7A8199]"],
+html.light main [class*="text-[#B7BDD0]"],
+html.light main [class*="text-[#C2C8DC]"],
+html.light main [class*="text-[#C3C8DA]"] { color: #686174 !important; }
+html.light main [class*="text-[#A78BFA]"],
+html.light main [class*="text-[#B7A6FF]"],
+html.light main [class*="text-[#C4B5FD]"] { color: #5930B9 !important; }
+html.light main button[class*="bg-[#7559E8]"],
+html.light main a[class*="bg-[#7559E8]"],
+html.light main [class*="bg-[#7559E8]"] [class~="text-white"] {
+  color: #FFFFFF !important;
+}
+html.light main input:not([type="checkbox"]),
+html.light main textarea,
+html.light main select {
+  color: #292438 !important;
+  background-color: #FFFEFA !important;
+  border-color: #D8D1C2 !important;
+}
+html.light main input::placeholder,
+html.light main textarea::placeholder { color: #827B8C !important; }
+html.light main .border-dashed { border-color: #CFC5B0 !important; }
+html.light main .build-workspace-hero {
+  color: #292438 !important;
+  border-color: #D8CBEA !important;
+  background-image:
+    linear-gradient(rgba(104, 64, 210, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(104, 64, 210, 0.045) 1px, transparent 1px),
+    radial-gradient(ellipse at 82% 4%, rgba(133, 94, 207, 0.18), transparent 42%),
+    linear-gradient(130deg, #FFFEFA 0%, #F2ECF9 100%) !important;
+  background-size: 26px 26px, 26px 26px, auto, auto !important;
+  box-shadow: 0 14px 34px rgba(67, 48, 91, 0.07) !important;
+}
+html.light main .build-workspace-hero h1 { color: #292438 !important; }
+html.light main .build-workspace-hero p { color: #625A70 !important; }
+html.light main .build-workspace-hero .text-[#929CBD] { color: #777083 !important; }
+html.light main .build-workspace-hero .text-[#C4B5FD] { color: #5930B9 !important; }
+html.light main .build-workspace-hero .border-white\/15 { border-color: #D3C6E4 !important; }
+html.light main .build-workspace-hero .bg-white\/\[0\.04\] { background: rgba(255,255,255,0.72) !important; }
+html.light main .build-workspace-hero button,
+html.light main .build-workspace-hero a { color: #4F2AA6; }
+html.light main .build-workspace-hero a.bg-\[\#7559E8\] { color: #FFFFFF !important; }
+/* Keep code editors, previews and syntax panels in their intended dark palette. */
+html.light main .monaco-editor,
+html.light main .cm-editor,
+html.light main pre,
+html.light main iframe { color-scheme: dark; }
+/* ===== End warm light canvas ===== */
