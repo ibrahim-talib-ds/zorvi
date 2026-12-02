@@ -1,0 +1,77 @@
+{
+  "module_number": 8,
+  "title": "Professional Workflows and Final Project",
+  "description": "Apply a repeatable team workflow and demonstrate Git/GitHub competence in a portfolio project.",
+  "learning_outcomes": [
+    "Explain the key concepts covered in professional workflows and final project.",
+    "Perform the relevant Git or GitHub workflow from the terminal or website.",
+    "Verify the result and diagnose at least one common mistake."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "08-01-a-complete-feature-branch-workflow",
+      "title": "A Complete Feature Branch Workflow",
+      "description": "Plan a task, branch, commit incrementally, push, open a pull request, and merge.",
+      "duration_minutes": 50,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Plan a task, branch, commit incrementally, push, open a pull request, and merge.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/08-01.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 2,
+      "slug": "08-02-tags-releases-and-versioning",
+      "title": "Tags, Releases, and Versioning",
+      "description": "Create annotated tags, understand semantic versioning, and publish a release.",
+      "duration_minutes": 40,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Create annotated tags, understand semantic versioning, and publish a release.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/08-02.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 3,
+      "slug": "08-03-github-actions-introduction-to-automation",
+      "title": "GitHub Actions: Introduction to Automation",
+      "description": "Understand workflows, events, jobs, steps, and a simple validation workflow.",
+      "duration_minutes": 45,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Understand workflows, events, jobs, steps, and a simple validation workflow.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/08-03.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 4,
+      "slug": "08-04-final-project-publish-and-collaborate-on-a-repository",
+      "title": "Final Project: Publish and Collaborate on a Repository",
+      "description": "Build a documented project, use branches and pull requests, resolve a conflict, tag a release, and submit evidence.",
+      "duration_minutes": 90,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Build a documented project, use branches and pull requests, resolve a conflict, tag a release, and submit evidence.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/08-04.md",
+      "practice_questions_target": 5
+    }
+  ]
+}

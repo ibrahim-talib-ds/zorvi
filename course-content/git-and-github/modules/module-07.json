@@ -1,0 +1,77 @@
+{
+  "module_number": 7,
+  "title": "Collaboration, Pull Requests, and Open Source",
+  "description": "Contribute through issues, branches, pull requests, code review, and safe collaboration practices.",
+  "learning_outcomes": [
+    "Explain the key concepts covered in collaboration, pull requests, and open source.",
+    "Perform the relevant Git or GitHub workflow from the terminal or website.",
+    "Verify the result and diagnose at least one common mistake."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "07-01-readme-issues-and-repository-documentation",
+      "title": "README, Issues, and Repository Documentation",
+      "description": "Write useful project documentation and use issues to describe work clearly.",
+      "duration_minutes": 35,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Write useful project documentation and use issues to describe work clearly.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/07-01.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 2,
+      "slug": "07-02-forking-and-contributing-to-projects",
+      "title": "Forking and Contributing to Projects",
+      "description": "Understand forks, upstream remotes, contribution branches, and synchronization.",
+      "duration_minutes": 45,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Understand forks, upstream remotes, contribution branches, and synchronization.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/07-02.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 3,
+      "slug": "07-03-create-and-review-pull-requests",
+      "title": "Create and Review Pull Requests",
+      "description": "Open a pull request, describe changes, review diffs, respond to feedback, and merge responsibly.",
+      "duration_minutes": 50,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Open a pull request, describe changes, review diffs, respond to feedback, and merge responsibly.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/07-03.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 4,
+      "slug": "07-04-github-collaboration-and-security",
+      "title": "GitHub Collaboration and Security",
+      "description": "Use branch protection concepts, least-privilege access, secret scanning, and safe credential practices.",
+      "duration_minutes": 45,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Use branch protection concepts, least-privilege access, secret scanning, and safe credential practices.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/07-04.md",
+      "practice_questions_target": 5
+    }
+  ]
+}

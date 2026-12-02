@@ -1,0 +1,77 @@
+{
+  "module_number": 2,
+  "title": "Installing and Configuring Git",
+  "description": "Set up a reliable Git environment and configure identity, editor, line endings, and command-line basics.",
+  "learning_outcomes": [
+    "Explain the key concepts covered in installing and configuring git.",
+    "Perform the relevant Git or GitHub workflow from the terminal or website.",
+    "Verify the result and diagnose at least one common mistake."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "02-01-install-git-on-your-operating-system",
+      "title": "Install Git on Your Operating System",
+      "description": "Install Git for Windows, macOS, or Linux and verify the installation.",
+      "duration_minutes": 35,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Install Git for Windows, macOS, or Linux and verify the installation.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/02-01.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 2,
+      "slug": "02-02-terminal-and-essential-shell-commands",
+      "title": "Terminal and Essential Shell Commands",
+      "description": "Navigate folders, list files, create directories, and understand paths safely.",
+      "duration_minutes": 40,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Navigate folders, list files, create directories, and understand paths safely.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/02-02.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 3,
+      "slug": "02-03-configure-your-git-identity",
+      "title": "Configure Your Git Identity",
+      "description": "Set and inspect user.name and user.email; understand commit attribution.",
+      "duration_minutes": 30,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Set and inspect user.name and user.email; understand commit attribution.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/02-03.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 4,
+      "slug": "02-04-git-configuration-and-help",
+      "title": "Git Configuration and Help",
+      "description": "Inspect configuration scopes, use git help, and choose safe defaults for a new machine.",
+      "duration_minutes": 35,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Inspect configuration scopes, use git help, and choose safe defaults for a new machine.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/02-04.md",
+      "practice_questions_target": 5
+    }
+  ]
+}

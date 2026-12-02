@@ -1,0 +1,77 @@
+{
+  "module_number": 4,
+  "title": "History, Undoing Changes, and .gitignore",
+  "description": "Read repository history and recover from common mistakes without losing work.",
+  "learning_outcomes": [
+    "Explain the key concepts covered in history, undoing changes, and .gitignore.",
+    "Perform the relevant Git or GitHub workflow from the terminal or website.",
+    "Verify the result and diagnose at least one common mistake."
+  ],
+  "assessment": {
+    "type": "module_quiz",
+    "question_count": 10,
+    "pass_mark_percent": 70
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "slug": "04-01-explore-history-with-git-log",
+      "title": "Explore History with git log",
+      "description": "Read commit history and use concise, graph, and formatted log views.",
+      "duration_minutes": 35,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Read commit history and use concise, graph, and formatted log views.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/04-01.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 2,
+      "slug": "04-02-understand-head-and-commit-references",
+      "title": "Understand HEAD and Commit References",
+      "description": "Understand HEAD, branches as references, parent commits, and commit hashes.",
+      "duration_minutes": 40,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Understand HEAD, branches as references, parent commits, and commit hashes.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/04-02.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 3,
+      "slug": "04-03-undo-changes-safely",
+      "title": "Undo Changes Safely",
+      "description": "Choose between restore, revert, and reset; understand the risks of rewriting history.",
+      "duration_minutes": 50,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Choose between restore, revert, and reset; understand the risks of rewriting history.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/04-03.md",
+      "practice_questions_target": 5
+    },
+    {
+      "lesson_number": 4,
+      "slug": "04-04-ignore-files-with-gitignore",
+      "title": "Ignore Files with .gitignore",
+      "description": "Exclude generated files, dependencies, local configuration, and secrets from tracking.",
+      "duration_minutes": 40,
+      "free_preview_candidate": false,
+      "learning_objectives": [
+        "Exclude generated files, dependencies, local configuration, and secrets from tracking.",
+        "Run the demonstrated commands and interpret their output.",
+        "Complete the independent practice task."
+      ],
+      "content_file": "lessons/04-04.md",
+      "practice_questions_target": 5
+    }
+  ]
+}

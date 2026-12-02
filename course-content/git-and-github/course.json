@@ -1,0 +1,26 @@
+{
+  "title": "Git and GitHub: From Beginner to Collaborative Developer",
+  "slug": "git-and-github-from-beginner-to-collaborative-developer",
+  "short_description": "Learn version control, Git commands, branching, GitHub collaboration, pull requests, and professional workflows through practical terminal exercises.",
+  "long_description": "A hands-on beginner-to-intermediate course that teaches learners to track changes with Git, manage remote repositories on GitHub, collaborate safely through branches and pull requests, resolve conflicts, and complete a professional portfolio workflow. Lessons use terminal commands, expected output, practical tasks, and knowledge checks.",
+  "difficulty": "beginner_to_intermediate",
+  "technologies": [
+    "Git",
+    "GitHub",
+    "Git Bash",
+    "Terminal",
+    "Markdown",
+    "GitHub CLI"
+  ],
+  "learning_path": "Software Engineering",
+  "estimated_hours": 18,
+  "duration_weeks": 4,
+  "status": "draft",
+  "curriculum_version": 1,
+  "authoring_status": "outline",
+  "assessment_policy": {
+    "lesson_questions": 5,
+    "module_assessment_questions": 10,
+    "final_assessment_questions": 20
+  }
+}
