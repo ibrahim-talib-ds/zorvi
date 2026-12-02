@@ -182,8 +182,8 @@ function GridError({ onRetry }: { onRetry: () => void }) {
 }
 function CardSkeleton() {
   return (
-    <div className="animate-pulse rounded-2xl border border-white/5 bg-white/[0.03] p-3" aria-busy="true">
-      <div className="h-28 rounded-xl bg-white/[0.04]" />
+    <div className="ibrant-compact-card animate-pulse rounded-2xl border border-white/5 bg-white/[0.03] p-3" aria-busy="true">
+      <div className="aspect-[4/3] rounded-xl bg-white/[0.04]" />
       <div className="mt-4 h-4 w-3/4 rounded bg-white/[0.04]" />
       <div className="mt-2 h-3 w-2/3 rounded bg-white/[0.04]" />
       <div className="mt-4 h-9 rounded-lg bg-white/[0.04]" />
@@ -212,8 +212,8 @@ function ItemCard({ x, href, ctaLabel }: { x: Item; href: string; ctaLabel: stri
   const initial = title.trim().charAt(0).toUpperCase();
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[.08] bg-white/[.025] transition duration-300 hover:-translate-y-1 hover:border-[#8B70FF]/40 hover:bg-white/[.045] hover:shadow-xl hover:shadow-black/20">
-      <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br from-[#202951] via-[#171D39] to-[#10162E]">
+    <div className="ibrant-compact-card group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[.08] bg-white/[.025] transition duration-300 hover:-translate-y-1 hover:border-[#8B70FF]/40 hover:bg-white/[.045] hover:shadow-xl hover:shadow-black/20">
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-[#202951] via-[#171D39] to-[#10162E]">
         <span className="font-display text-3xl font-extrabold text-[#A78BFA]/50">{initial}</span>
         {cover && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -557,7 +557,7 @@ export default function HomePage() {
         viewAllLabel="View all projects"
       >
         {projectsState === "loading" ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+          <div className="ibrant-compact-grid">
             {Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)}
           </div>
         ) : projectsState === "error" ? (
@@ -565,7 +565,7 @@ export default function HomePage() {
         ) : projects.length === 0 ? (
           <EmptyStrip label="No projects published yet — check back soon." />
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+          <div className="ibrant-compact-grid">
             {[...projects].sort((a, b) => Number(isFeatured(b)) - Number(isFeatured(a))).slice(0, 6).map((p) => (
               <ItemCard key={str(p.id) || titleOf(p)} x={p} href={`${MARKET_BASE}/${str(p.slug) || str(p.id) || ""}`} ctaLabel="View Details" />
             ))}
@@ -582,7 +582,7 @@ export default function HomePage() {
         viewAllLabel="View all courses"
       >
         {coursesState === "loading" ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+          <div className="ibrant-compact-grid">
             {Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)}
           </div>
         ) : coursesState === "error" ? (
@@ -590,7 +590,7 @@ export default function HomePage() {
         ) : courses.length === 0 ? (
           <EmptyStrip label="No courses published yet — check back soon." />
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+          <div className="ibrant-compact-grid">
             {[...courses].sort((a, b) => Number(isFeatured(b)) - Number(isFeatured(a))).slice(0, 6).map((c) => (
               <ItemCard key={str(c.id) || titleOf(c)} x={c} href={`${COURSES_BASE}/${str(c.slug) || str(c.course_slug) || str(c.id) || ""}`} ctaLabel="View Course" />
             ))}

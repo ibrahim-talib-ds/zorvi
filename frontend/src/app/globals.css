@@ -1344,3 +1344,30 @@ html.light main .cm-editor,
 html.light main pre,
 html.light main iframe { color-scheme: dark; }
 /* ===== End warm light canvas ===== */
+
+
+/* ===== Compact catalogue cards: DII Library V2 sizing reference ===== */
+.ibrant-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 175px), 175px));
+  align-items: stretch;
+  justify-content: start;
+  gap: 16px;
+}
+
+.ibrant-compact-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 320px;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .ibrant-compact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ibrant-compact-card {
+    min-height: 300px;
+  }
+}

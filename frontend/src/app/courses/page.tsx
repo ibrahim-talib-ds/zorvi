@@ -184,8 +184,8 @@ function ErrorBox({ onRetry }: { onRetry: () => void }) {
 }
 function CardSkeleton() {
   return (
-    <div className="animate-pulse rounded-2xl border border-white/5 bg-white/[0.03] p-3" aria-busy="true">
-      <div className="h-28 rounded-xl bg-white/[0.04] sm:h-32 xl:h-36" />
+    <div className="ibrant-compact-card animate-pulse rounded-2xl border border-white/5 bg-white/[0.03] p-3" aria-busy="true">
+      <div className="aspect-[4/3] rounded-xl bg-white/[0.04]" />
       <div className="mt-4 h-4 w-3/4 rounded bg-white/[0.04]" />
       <div className="mt-2 h-3 w-full rounded bg-white/[0.04]" />
       <div className="mt-1 h-3 w-2/3 rounded bg-white/[0.04]" />
@@ -351,8 +351,8 @@ function CourseCard({ c }: { c: Course }) {
   const initial = title.trim().charAt(0).toUpperCase();
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-white/[0.03] transition hover:border-[#7559E8]/40 hover:bg-white/[0.05]">
-      <div className="relative flex h-28 sm:h-32 xl:h-36 items-center justify-center overflow-hidden bg-gradient-to-br from-[#1B2347] to-[#10162E]">
+    <div className="ibrant-compact-card group flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-white/[0.03] transition hover:border-[#7559E8]/40 hover:bg-white/[0.05]">
+      <div className="relative aspect-[4/3] w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#1B2347] to-[#10162E]">
         <span className="font-display text-3xl font-extrabold text-[#A78BFA]/50">{initial}</span>
         {cover && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -624,11 +624,11 @@ export default function AcademyPage() {
           )}
         </p>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+        <div className="ibrant-compact-grid">
           {state === "loading" &&
             Array.from({ length: 8 }).map((_, i) => <CardSkeleton key={i} />)}
           {state === "error" && (
-            <div className="col-span-2 md:col-span-3 xl:col-span-4">
+            <div className="col-span-full">
               <ErrorBox onRetry={load} />
             </div>
           )}

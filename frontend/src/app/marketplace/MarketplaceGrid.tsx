@@ -166,7 +166,7 @@ export function MarketplaceGrid({ products, categories }: Props) {
           <p className="text-sm text-[#7A8199]">Try a different search or clear the filters.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+        <div className="ibrant-compact-grid">
           {filtered.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -181,7 +181,7 @@ export function MarketplaceGrid({ products, categories }: Props) {
 /* ─────────────────────────────────────────────── */
 function ProductCard({ product }: { product: Product }) {
   return (
-    <div className="group flex flex-col rounded-xl border border-white/5 bg-white/[0.02] overflow-hidden hover:border-[#7559E8]/40 hover:bg-white/[0.04] transition">
+    <div className="ibrant-compact-card group flex flex-col rounded-xl border border-white/5 bg-white/[0.02] overflow-hidden hover:border-[#7559E8]/40 hover:bg-white/[0.04] transition">
       {/* Cover image + demo overlay */}
       <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#171B33] to-[#0B0F1D]">
         <Link href={`/marketplace/${product.slug}`}>
