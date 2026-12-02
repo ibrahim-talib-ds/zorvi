@@ -1,0 +1,40 @@
+{
+  "lesson_slug": "08-04-capstone-build-and-share-a-team-ready-repository",
+  "examples": [
+    {
+      "title": "Inspect before acting",
+      "explanation": "Start by checking the current repository state. This is a safe inspection step.",
+      "code": "git status --short --branch",
+      "language": "bash",
+      "expected_output": "The current branch and changed or untracked files are listed."
+    },
+    {
+      "title": "Run the core operation",
+      "explanation": "Use the main command from this lesson. Replace placeholders with values from your practice repository.",
+      "code": "git init\ngit add README.md .gitignore\ngit commit -m \"Create project foundation\"\ngit switch -c feature/first-feature\n# Build, test, commit, push, and open a pull request",
+      "language": "bash",
+      "expected_output": "A reviewer can clone the project, understand its purpose, run it, and inspect clear commit and PR history."
+    },
+    {
+      "title": "Review the result",
+      "explanation": "Check repository state after the operation instead of assuming it succeeded.",
+      "code": "git status\ngit log --oneline -5",
+      "language": "bash",
+      "expected_output": "Git displays the updated working-tree state and recent commit history."
+    },
+    {
+      "title": "Inspect differences",
+      "explanation": "Use diff to inspect staged and unstaged file changes. No output can be correct when no content differs.",
+      "code": "git diff\ngit diff --staged",
+      "language": "bash",
+      "expected_output": "Relevant unstaged and staged differences are displayed, or Git reports no differences."
+    },
+    {
+      "title": "Record what you learned",
+      "explanation": "Write a short note about what the command did and how you verified it.",
+      "code": "printf 'Task: Capstone: Build and Share a Team-Ready Repository\\nVerified: yes\\n' > practice-notes.txt\ncat practice-notes.txt",
+      "language": "bash",
+      "expected_output": "Task: Capstone: Build and Share a Team-Ready Repository\nVerified: yes"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "03-04-stage-and-commit-changes",
+  "title": "Stage and Commit Changes",
+  "description": "Select intended files and record a clear, reviewable commit.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A commit records the staged snapshot, not every unsaved or unstaged edit. Use git add to stage one file or a deliberate group of files. Review the staged patch with git diff --staged. Then create a commit with a message that explains the change. A commit is local until you push it to a remote repository.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git add README.md\ngit diff --staged\ngit commit -m \"Add project setup instructions\"\ngit status",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Stage and Commit Changes",
+    "instructions": "Stage only README.md, inspect the staged patch, commit it with a meaningful message, and verify the result.",
+    "expected_answer": "Git confirms the commit and status shows whether the working tree is clean."
+  }
+}

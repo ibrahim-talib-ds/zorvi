@@ -1,11 +1,11 @@
 {
   "module_number": 6,
-  "title": "GitHub and Remote Repository Synchronization",
-  "description": "Create GitHub repositories and connect local repositories to remotes securely.",
+  "title": "Pull Requests and Team Collaboration",
+  "description": "Use issues, pull requests, reviews, and branch protection to coordinate team development.",
   "learning_outcomes": [
-    "Explain the key concepts covered in github and remote repository synchronization.",
-    "Perform the relevant Git or GitHub workflow from the terminal or website.",
-    "Verify the result and diagnose at least one common mistake."
+    "Explain the purpose of pull requests and team collaboration.",
+    "Complete the demonstrated Git and GitHub workflow safely.",
+    "Inspect the result and diagnose a common beginner mistake."
   ],
   "assessment": {
     "type": "module_quiz",
@@ -15,63 +15,47 @@
   "lessons": [
     {
       "lesson_number": 1,
-      "slug": "06-01-create-a-github-account-and-repository",
-      "title": "Create a GitHub Account and Repository",
-      "description": "Understand repository visibility, README initialization, licensing, and repository settings.",
+      "slug": "06-01-create-a-focused-pull-request",
+      "title": "Create a Focused Pull Request",
+      "description": "Open a pull request that explains the problem, solution, testing, and scope of a change.",
       "duration_minutes": 35,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Understand repository visibility, README initialization, licensing, and repository settings.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/06-01.md",
-      "practice_questions_target": 5
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
     },
     {
       "lesson_number": 2,
-      "slug": "06-02-connect-a-local-repository-to-github",
-      "title": "Connect a Local Repository to GitHub",
-      "description": "Add and inspect remotes with git remote; understand origin and remote URLs.",
-      "duration_minutes": 40,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Add and inspect remotes with git remote; understand origin and remote URLs.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/06-02.md",
-      "practice_questions_target": 5
+      "slug": "06-02-review-code-and-respond-to-feedback",
+      "title": "Review Code and Respond to Feedback",
+      "description": "Review diffs constructively, leave actionable comments, and update a pull request.",
+      "duration_minutes": 35,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
     },
     {
       "lesson_number": 3,
-      "slug": "06-03-push-local-commits-to-github",
-      "title": "Push Local Commits to GitHub",
-      "description": "Publish branches with git push and understand upstream tracking.",
-      "duration_minutes": 40,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Publish branches with git push and understand upstream tracking.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/06-03.md",
-      "practice_questions_target": 5
+      "slug": "06-03-use-issues-labels-and-milestones",
+      "title": "Use Issues, Labels, and Milestones",
+      "description": "Track bugs and work with reproducible reports and clear acceptance criteria.",
+      "duration_minutes": 35,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
     },
     {
       "lesson_number": 4,
-      "slug": "06-04-clone-fetch-pull-and-synchronize",
-      "title": "Clone, Fetch, Pull, and Synchronize",
-      "description": "Clone repositories and distinguish fetch, pull, and push in team workflows.",
-      "duration_minutes": 50,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Clone repositories and distinguish fetch, pull, and push in team workflows.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/06-04.md",
-      "practice_questions_target": 5
+      "slug": "06-04-protect-main-and-collaborate-safely",
+      "title": "Protect Main and Collaborate Safely",
+      "description": "Use branch protection, required reviews, and status checks to protect important branches.",
+      "duration_minutes": 35,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "02-01-install-git-on-your-operating-system",
+  "title": "Install Git on Your Operating System",
+  "description": "Install Git from the official distribution for Windows, macOS, or Linux and verify the installation.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Git is the version-control program. On Windows, Git for Windows includes Git Bash. On macOS, Git may be available through the command-line developer tools or a package manager. On Linux, use the package manager for your distribution. Download software only from trusted official sources.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git --version",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Install Git on Your Operating System",
+    "instructions": "Install Git, open a new terminal, run git --version, and record the version displayed.",
+    "expected_answer": "Git prints the installed version, such as git version 2.x.x."
+  }
+}

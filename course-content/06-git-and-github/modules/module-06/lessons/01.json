@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "06-01-create-a-focused-pull-request",
+  "title": "Create a Focused Pull Request",
+  "description": "Open a pull request that explains the problem, solution, testing, and scope of a change.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A pull request proposes integrating one branch into another. A useful PR is small enough to review and includes context: what problem is solved, what changed, how it was tested, and any risks. Push the feature branch, open GitHub, choose the base and compare branches, and inspect the diff before requesting review. A PR is a discussion and review process, not just a merge button.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git push -u origin feature/profile-card\n# Then open GitHub and select Compare & pull request",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Create a Focused Pull Request",
+    "instructions": "Push a feature branch, open a pull request into main, and write a short summary with test steps.",
+    "expected_answer": "GitHub displays proposed changes, base branch, compare branch, and review controls."
+  }
+}

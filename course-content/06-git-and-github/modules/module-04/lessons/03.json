@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "04-03-merge-a-feature-branch",
+  "title": "Merge a Feature Branch",
+  "description": "Bring completed branch work into another branch and verify the merge result.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A merge combines histories. A common workflow is to update main, create a feature branch, commit the feature, switch back to main, and merge the feature branch. Git may create a merge commit or fast-forward when histories allow it. Inspect the result with a commit graph and run the project's tests after merging.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git switch main\ngit merge feature/profile-card\ngit log --oneline --graph --decorate",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Merge a Feature Branch",
+    "instructions": "Create two branches with a small change, merge the feature into main, and inspect the history graph.",
+    "expected_answer": "The history graph shows the integrated commits and possibly a merge commit."
+  }
+}

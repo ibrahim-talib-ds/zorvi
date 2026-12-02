@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "08-04-capstone-build-and-share-a-team-ready-repository",
+  "title": "Capstone: Build and Share a Team-Ready Repository",
+  "description": "Apply the complete workflow to a small project and present it clearly on GitHub.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Your capstone is a small project such as a community data dashboard, study tracker, or personal portfolio. Include a README with purpose, setup instructions, usage, and screenshots where appropriate. Add a .gitignore, create meaningful commits, work on a feature branch, open a pull request, review the diff, and tag a release. Ask a peer to clone the repository and follow your instructions. Their experience tests documentation quality.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git init\ngit add README.md .gitignore\ngit commit -m \"Create project foundation\"\ngit switch -c feature/first-feature\n# Build, test, commit, push, and open a pull request",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Capstone: Build and Share a Team-Ready Repository",
+    "instructions": "Build a small repository from scratch, complete a feature through a pull request, and tag the finished version.",
+    "expected_answer": "A reviewer can clone the project, understand its purpose, run it, and inspect clear commit and PR history."
+  }
+}

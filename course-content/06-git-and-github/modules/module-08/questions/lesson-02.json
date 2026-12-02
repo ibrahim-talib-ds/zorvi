@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "08-02-tags-releases-and-version-numbers",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of tags, releases, and version numbers?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A tag is a named reference to a specific commit. Lightweight tags are simple pointers; annotated tags include metadata and a message and are commonly used for releases. Semantic versioning often uses MAJOR.MINOR.PATCH: major for incompatible changes, minor for compatible features, and patch for compatible fixes. A GitHub Release can attach notes and downloadable assets to a tag.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A tag is a named reference to a specific commit. Lightweight tags are simple pointers; annotated tags include metadata and a message and are commonly used for releases. Semantic versioning often uses MAJOR.MINOR.PATCH: major for incompatible changes, minor for compatible features, and patch for compatible fixes. A GitHub Release can attach notes and downloadable assets to a tag.",
+      "explanation": "A tag is a named reference to a specific commit. Lightweight tags are simple pointers; annotated tags include metadata and a message and are commonly used for releases. Semantic versioning often uses MAJOR.MINOR.PATCH: major for incompatible changes, minor for compatible features, and patch for compatible fixes. A GitHub Release can attach notes and downloadable assets to a tag.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git tag -a v1.0.0 -m \"First stable release\"\ngit show v1.0.0\ngit push origin v1.0.0",
+        "git --paginate"
+      ],
+      "answer": "git tag -a v1.0.0 -m \"First stable release\"\ngit show v1.0.0\ngit push origin v1.0.0",
+      "explanation": "git tag -a v1.0.0 -m \"First stable release\"\ngit show v1.0.0\ngit push origin v1.0.0 is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Tagging the wrong commit; inspect the current branch and commit before creating a release tag.",
+        "Using descriptive names"
+      ],
+      "answer": "Tagging the wrong commit; inspect the current branch and commit before creating a release tag.",
+      "explanation": "The lesson explains why this mistake causes risk: Tagging the wrong commit; inspect the current branch and commit before creating a release tag.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The tag points to the intended commit and is published to the remote.",
+        "Skip inspection"
+      ],
+      "answer": "The tag points to the intended commit and is published to the remote.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Import the complete Git and GitHub curriculum into ibrant through the admin API.
+
+Dry-run is the default. --apply performs writes. --create-course creates a draft
+when needed. --publish publishes only after all modules and lessons verify.
+"""
+from __future__ import annotations
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+COURSE_ROOT = ROOT / "course-content" / "06-git-and-github"
+MANIFEST = COURSE_ROOT / "build" / "course-import.json"
+
+def api(base, token, path, method="GET", payload=None):
+    body = None if payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    request = Request(base.rstrip("/") + path, data=body, headers=headers, method=method)
+    try:
+        with urlopen(request, timeout=35) as response:
+            raw = response.read()
+            return json.loads(raw.decode("utf-8")) if raw else None
+    except HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"{method} {path} returned HTTP {exc.code}: {detail[:800]}") from exc
+    except URLError as exc:
+        raise RuntimeError(f"Cannot reach configured API: {exc.reason}") from exc
+
+def key(value):
+    return " ".join(str(value).split()).casefold()
+
+def unique(items, label):
+    result = {}
+    for item in items:
+        name = key(item["title"])
+        if name in result:
+            raise RuntimeError(f"Duplicate {label} title: {item['title']}")
+        result[name] = item
+    return result
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true", help="Write to the live ibrant database.")
+    parser.add_argument("--create-course", action="store_true", help="Create the course as a draft if it does not exist.")
+    parser.add_argument("--publish", action="store_true", help="Publish after all content passes read-back verification.")
+    parser.add_argument("--allow-published", action="store_true", help="Allow updating an already-published course.")
+    args = parser.parse_args()
+
+    if not MANIFEST.is_file():
+        raise SystemExit("Build the manifest first with scripts/build_module_import.py.")
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    course_spec = data["course"]
+    base = os.getenv("IBRANT_API_BASE", "https://ibrant-api.onrender.com/api/v1").strip()
+    token = os.getenv("IBRANT_ADMIN_TOKEN", "").strip()
+    if not token:
+        raise SystemExit("Set IBRANT_ADMIN_TOKEN in your shell before running this import. No API request was made.")
+
+    courses = api(base, token, "/admin/courses")
+    matches = [c for c in courses if c.get("slug") == course_spec["slug"]]
+    if len(matches) > 1:
+        raise SystemExit(f"Found multiple courses with slug {course_spec['slug']!r}; refusing to continue.")
+    created = False
+    if not matches:
+        if not args.create_course:
+            raise SystemExit(f"Course {course_spec['slug']!r} does not exist. Re-run with --create-course.")
+        payload = {field: course_spec[field] for field in (
+            "title", "slug", "short_description", "long_description", "difficulty",
+            "technologies", "learning_path", "estimated_hours", "duration_weeks",
+        ) if field in course_spec}
+        course = api(base, token, "/admin/courses", "POST", payload)
+        created = True
+    else:
+        course = api(base, token, f"/admin/courses/{matches[0]['id']}")
+
+    if course.get("status") == "archived":
+        raise SystemExit("Course is archived; no changes made.")
+    if course.get("status") == "published" and not args.allow_published and not created:
+        raise SystemExit("Course is published. Add --allow-published only when you approve a live content update.")
+
+    modules = unique(course.get("modules") or [], "module")
+    plan = []
+    creates = updates = 0
+    for index, spec in enumerate(data["modules"], start=1):
+        existing = modules.get(key(spec["title"]))
+        existing_lessons = unique((existing or {}).get("lessons") or [], "lesson")
+        lessons = []
+        for lesson_index, lesson in enumerate(spec["lessons"], start=1):
+            match = existing_lessons.get(key(lesson["title"]))
+            lessons.append((lesson_index, lesson, match))
+            if match:
+                updates += 1
+            else:
+                creates += 1
+        plan.append((index, spec, existing, lessons))
+
+    print(f"Course: {course_spec['title']} ({course_spec['slug']})")
+    print(f"Current status: {course.get('status')}")
+    print(f"Modules: {len(plan)} | Lessons: {creates + updates} ({creates} create, {updates} update)")
+    for index, spec, existing, lessons in plan:
+        print(f"  {'USE' if existing else 'CREATE'} module {index}: {spec['title']} — {len(lessons)} lessons")
+    if not args.apply:
+        print("DRY RUN — no database changes made. Add --apply to import.")
+        return 0
+
+    backup_dir = COURSE_ROOT / "build" / "backups"
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    backup_path = backup_dir / f"git-course-before-import-{stamp}.json"
+    backup_path.write_text(json.dumps(course, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Pre-import backup: {backup_path.relative_to(COURSE_ROOT)}")
+
+    for index, spec, module, lessons in plan:
+        if module is None:
+            module = api(base, token, f"/admin/courses/{course['id']}/modules", "POST", {
+                "title": spec["title"], "description": spec.get("description", ""),
+                "sort_order": spec.get("sort_order", index),
+            })
+        else:
+            patch = {}
+            if module.get("description") != spec.get("description", ""):
+                patch["description"] = spec.get("description", "")
+            if module.get("sort_order") != spec.get("sort_order", index):
+                patch["sort_order"] = spec.get("sort_order", index)
+            if patch:
+                api(base, token, f"/admin/modules/{module['id']}", "PATCH", patch)
+
+        for lesson_index, lesson_spec, existing in lessons:
+            payload = {field: lesson_spec[field] for field in (
+                "description", "content_markdown", "code_example", "code_language",
+                "exercise", "practical_examples", "practice_questions", "duration_minutes",
+            ) if field in lesson_spec}
+            payload["sort_order"] = lesson_index
+            if existing:
+                api(base, token, f"/admin/lessons/{existing['id']}", "PATCH", payload)
+            else:
+                payload.update({"title": lesson_spec["title"], "is_free_preview": False})
+                api(base, token, f"/admin/modules/{module['id']}/lessons", "POST", payload)
+
+    verified = api(base, token, f"/admin/courses/{course['id']}")
+    verified_modules = unique(verified.get("modules") or [], "module")
+    failures = []
+    for _, spec, _, lessons in plan:
+        actual = verified_modules.get(key(spec["title"]))
+        if actual is None:
+            failures.append(f"Missing module: {spec['title']}")
+            continue
+        actual_lessons = unique(actual.get("lessons") or [], "lesson")
+        for _, lesson_spec, _ in lessons:
+            if key(lesson_spec["title"]) not in actual_lessons:
+                failures.append(f"Missing lesson: {lesson_spec['title']}")
+    if failures:
+        raise SystemExit("Read-back verification failed:\n- " + "\n- ".join(failures))
+
+    if args.publish and verified.get("status") != "published":
+        verified = api(base, token, f"/admin/courses/{course['id']}", "PATCH", {"status": "published"})
+    print("SUCCESS — all 8 modules and 32 lessons verified from the API.")
+    print(f"Course status: {verified.get('status')}")
+    print("No existing modules or lessons were deleted.")
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (RuntimeError, ValueError, KeyError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(1)

@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "05-02-connect-and-inspect-remotes",
+  "title": "Connect and Inspect Remotes",
+  "description": "Add, rename, inspect, and remove remote references without confusing them with branches.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A remote is a named reference to another repository. origin is a common default name, but it is only a label. git remote -v displays URLs. git remote add creates a remote; git remote set-url changes its URL. A remote-tracking branch such as origin/main records your last fetched view of that remote branch. Fetching updates these references without automatically changing your local branch.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git remote -v\ngit remote add upstream https://github.com/ORIGINAL/PROJECT.git\ngit remote show origin",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Connect and Inspect Remotes",
+    "instructions": "Inspect origin, add an upstream remote to a forked practice project, and compare the URLs.",
+    "expected_answer": "Git lists configured remotes and their tracked branches when available."
+  }
+}

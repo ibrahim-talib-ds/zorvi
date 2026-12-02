@@ -1,0 +1,148 @@
+{
+  "module_number": 2,
+  "title": "Installing and Configuring Git — Module Assessment",
+  "question_count": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of install git on your operating system?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "Git is the version-control program. On Windows, Git for Windows includes Git Bash. On macOS, Git may be available through the command-line developer tools or a package manager. On Linux, use the package manager for your distribution. Download software only from trusted official sources.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "Git is the version-control program. On Windows, Git for Windows includes Git Bash. On macOS, Git may be available through the command-line developer tools or a package manager. On Linux, use the package manager for your distribution. Download software only from trusted official sources.",
+      "explanation": "Git is the version-control program. On Windows, Git for Windows includes Git Bash. On macOS, Git may be available through the command-line developer tools or a package manager. On Linux, use the package manager for your distribution. Download software only from trusted official sources.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git --version",
+        "git --paginate"
+      ],
+      "answer": "git --version",
+      "explanation": "git --version is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Using an old terminal window after installation; open a new terminal if the command is not found.",
+        "Using descriptive names"
+      ],
+      "answer": "Using an old terminal window after installation; open a new terminal if the command is not found.",
+      "explanation": "The lesson explains why this mistake causes risk: Using an old terminal window after installation; open a new terminal if the command is not found.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Git prints the installed version, such as git version 2.x.x.",
+        "Skip inspection"
+      ],
+      "answer": "Git prints the installed version, such as git version 2.x.x.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of terminal and essential shell commands?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A terminal accepts text commands and runs programs. Start with commands that help you locate a project and inspect files. Git Bash, macOS Terminal, and Linux terminals share many commands; Windows PowerShell uses some different syntax. Check your current directory before running file-changing commands.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A terminal accepts text commands and runs programs. Start with commands that help you locate a project and inspect files. Git Bash, macOS Terminal, and Linux terminals share many commands; Windows PowerShell uses some different syntax. Check your current directory before running file-changing commands.",
+      "explanation": "A terminal accepts text commands and runs programs. Start with commands that help you locate a project and inspect files. Git Bash, macOS Terminal, and Linux terminals share many commands; Windows PowerShell uses some different syntax. Check your current directory before running file-changing commands.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "pwd\nls\nmkdir git-practice\ncd git-practice\n touch README.md",
+        "git --paginate"
+      ],
+      "answer": "pwd\nls\nmkdir git-practice\ncd git-practice\n touch README.md",
+      "explanation": "pwd\nls\nmkdir git-practice\ncd git-practice\n touch README.md is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Running commands from the wrong directory; use pwd and ls before creating, moving, or deleting files.",
+        "Using descriptive names"
+      ],
+      "answer": "Running commands from the wrong directory; use pwd and ls before creating, moving, or deleting files.",
+      "explanation": "The lesson explains why this mistake causes risk: Running commands from the wrong directory; use pwd and ls before creating, moving, or deleting files.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The terminal shows the current path and creates the practice folder and file.",
+        "Skip inspection"
+      ],
+      "answer": "The terminal shows the current path and creates the practice folder and file.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

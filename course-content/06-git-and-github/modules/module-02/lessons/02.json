@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "02-02-terminal-and-essential-shell-commands",
+  "title": "Terminal and Essential Shell Commands",
+  "description": "Navigate folders, list files, create directories, and understand paths safely.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A terminal accepts text commands and runs programs. Start with commands that help you locate a project and inspect files. Git Bash, macOS Terminal, and Linux terminals share many commands; Windows PowerShell uses some different syntax. Check your current directory before running file-changing commands.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "pwd\nls\nmkdir git-practice\ncd git-practice\n touch README.md",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Terminal and Essential Shell Commands",
+    "instructions": "Create a folder named git-practice, enter it, create README.md, and list the folder contents.",
+    "expected_answer": "The terminal shows the current path and creates the practice folder and file."
+  }
+}

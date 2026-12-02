@@ -1,0 +1,148 @@
+{
+  "module_number": 3,
+  "title": "Creating Repositories and Recording Changes — Module Assessment",
+  "question_count": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of create a repository with git init?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A repository is a project folder whose history is managed by Git. Run git init from the project directory to create the hidden .git directory. Your source files remain ordinary files. Git does not automatically track every file: you choose which changes to stage and commit. Do not initialize Git in your home directory or a parent folder containing unrelated projects.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A repository is a project folder whose history is managed by Git. Run git init from the project directory to create the hidden .git directory. Your source files remain ordinary files. Git does not automatically track every file: you choose which changes to stage and commit. Do not initialize Git in your home directory or a parent folder containing unrelated projects.",
+      "explanation": "A repository is a project folder whose history is managed by Git. Run git init from the project directory to create the hidden .git directory. Your source files remain ordinary files. Git does not automatically track every file: you choose which changes to stage and commit. Do not initialize Git in your home directory or a parent folder containing unrelated projects.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "mkdir community-dashboard\ncd community-dashboard\ngit init\ngit status",
+        "git --paginate"
+      ],
+      "answer": "mkdir community-dashboard\ncd community-dashboard\ngit init\ngit status",
+      "explanation": "mkdir community-dashboard\ncd community-dashboard\ngit init\ngit status is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Initializing the wrong folder; run pwd and ls first, then initialize only the intended project directory.",
+        "Using descriptive names"
+      ],
+      "answer": "Initializing the wrong folder; run pwd and ls first, then initialize only the intended project directory.",
+      "explanation": "The lesson explains why this mistake causes risk: Initializing the wrong folder; run pwd and ls first, then initialize only the intended project directory.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Git reports an empty repository and shows the current branch.",
+        "Skip inspection"
+      ],
+      "answer": "Git reports an empty repository and shows the current branch.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of clone an existing repository?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "Cloning is the usual starting point when a project already exists on GitHub. git clone downloads the repository and its available history, creates a working directory, and normally configures a remote named origin. After cloning, enter the new folder and inspect its status. You need network access and permission to read the repository.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "Cloning is the usual starting point when a project already exists on GitHub. git clone downloads the repository and its available history, creates a working directory, and normally configures a remote named origin. After cloning, enter the new folder and inspect its status. You need network access and permission to read the repository.",
+      "explanation": "Cloning is the usual starting point when a project already exists on GitHub. git clone downloads the repository and its available history, creates a working directory, and normally configures a remote named origin. After cloning, enter the new folder and inspect its status. You need network access and permission to read the repository.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git clone https://github.com/octocat/Hello-World.git\ncd Hello-World\ngit remote -v\ngit status",
+        "git --paginate"
+      ],
+      "answer": "git clone https://github.com/octocat/Hello-World.git\ncd Hello-World\ngit remote -v\ngit status",
+      "explanation": "git clone https://github.com/octocat/Hello-World.git\ncd Hello-World\ngit remote -v\ngit status is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Cloning into an unrelated existing folder; choose a clear parent directory and inspect the resulting folder name.",
+        "Using descriptive names"
+      ],
+      "answer": "Cloning into an unrelated existing folder; choose a clear parent directory and inspect the resulting folder name.",
+      "explanation": "The lesson explains why this mistake causes risk: Cloning into an unrelated existing folder; choose a clear parent directory and inspect the resulting folder name.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The clone command creates a local folder; remote -v shows origin fetch and push URLs.",
+        "Skip inspection"
+      ],
+      "answer": "The clone command creates a local folder; remote -v shows origin fetch and push URLs.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

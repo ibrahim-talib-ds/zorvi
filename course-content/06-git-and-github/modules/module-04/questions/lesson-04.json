@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "04-04-rebase-basics-and-when-to-use-it",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of rebase basics and when to use it?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "Rebase replays a series of commits onto a new base. It can create a linear history, but replayed commits receive new identifiers. Use it to update a private feature branch when your team workflow allows it. Avoid rebasing commits that other people already rely on unless the team coordinates the rewrite. Merge and rebase are different integration strategies; both require testing.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "Rebase replays a series of commits onto a new base. It can create a linear history, but replayed commits receive new identifiers. Use it to update a private feature branch when your team workflow allows it. Avoid rebasing commits that other people already rely on unless the team coordinates the rewrite. Merge and rebase are different integration strategies; both require testing.",
+      "explanation": "Rebase replays a series of commits onto a new base. It can create a linear history, but replayed commits receive new identifiers. Use it to update a private feature branch when your team workflow allows it. Avoid rebasing commits that other people already rely on unless the team coordinates the rewrite. Merge and rebase are different integration strategies; both require testing.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git switch feature/profile-card\ngit fetch origin\ngit rebase origin/main\ngit status",
+        "git --paginate"
+      ],
+      "answer": "git switch feature/profile-card\ngit fetch origin\ngit rebase origin/main\ngit status",
+      "explanation": "git switch feature/profile-card\ngit fetch origin\ngit rebase origin/main\ngit status is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Rebasing a shared public branch without agreement; understand the effect on commit identifiers first.",
+        "Using descriptive names"
+      ],
+      "answer": "Rebasing a shared public branch without agreement; understand the effect on commit identifiers first.",
+      "explanation": "The lesson explains why this mistake causes risk: Rebasing a shared public branch without agreement; understand the effect on commit identifiers first.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Git replays feature commits on top of the fetched main branch, or pauses if conflicts need attention.",
+        "Skip inspection"
+      ],
+      "answer": "Git replays feature commits on top of the fetched main branch, or pauses if conflicts need attention.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

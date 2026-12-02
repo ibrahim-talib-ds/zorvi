@@ -1,0 +1,148 @@
+{
+  "module_number": 5,
+  "title": "Working with GitHub Remotes — Module Assessment",
+  "question_count": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of create a github repository?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "GitHub hosts Git repositories and adds collaboration features. Create a repository under your account or organization. Choose public or private visibility deliberately. If you already have a local project, creating an empty remote avoids unrelated initial commits. Copy the HTTPS or SSH URL from GitHub and keep credentials private. A repository URL is not a password.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "GitHub hosts Git repositories and adds collaboration features. Create a repository under your account or organization. Choose public or private visibility deliberately. If you already have a local project, creating an empty remote avoids unrelated initial commits. Copy the HTTPS or SSH URL from GitHub and keep credentials private. A repository URL is not a password.",
+      "explanation": "GitHub hosts Git repositories and adds collaboration features. Create a repository under your account or organization. Choose public or private visibility deliberately. If you already have a local project, creating an empty remote avoids unrelated initial commits. Copy the HTTPS or SSH URL from GitHub and keep credentials private. A repository URL is not a password.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git remote add origin https://github.com/USERNAME/community-dashboard.git\ngit remote -v",
+        "git --paginate"
+      ],
+      "answer": "git remote add origin https://github.com/USERNAME/community-dashboard.git\ngit remote -v",
+      "explanation": "git remote add origin https://github.com/USERNAME/community-dashboard.git\ngit remote -v is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Adding a README on GitHub and also committing a different initial README locally can create unrelated histories; choose one initialization path.",
+        "Using descriptive names"
+      ],
+      "answer": "Adding a README on GitHub and also committing a different initial README locally can create unrelated histories; choose one initialization path.",
+      "explanation": "The lesson explains why this mistake causes risk: Adding a README on GitHub and also committing a different initial README locally can create unrelated histories; choose one initialization path.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The remote list displays origin with fetch and push addresses.",
+        "Skip inspection"
+      ],
+      "answer": "The remote list displays origin with fetch and push addresses.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of connect and inspect remotes?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A remote is a named reference to another repository. origin is a common default name, but it is only a label. git remote -v displays URLs. git remote add creates a remote; git remote set-url changes its URL. A remote-tracking branch such as origin/main records your last fetched view of that remote branch. Fetching updates these references without automatically changing your local branch.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A remote is a named reference to another repository. origin is a common default name, but it is only a label. git remote -v displays URLs. git remote add creates a remote; git remote set-url changes its URL. A remote-tracking branch such as origin/main records your last fetched view of that remote branch. Fetching updates these references without automatically changing your local branch.",
+      "explanation": "A remote is a named reference to another repository. origin is a common default name, but it is only a label. git remote -v displays URLs. git remote add creates a remote; git remote set-url changes its URL. A remote-tracking branch such as origin/main records your last fetched view of that remote branch. Fetching updates these references without automatically changing your local branch.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git remote -v\ngit remote add upstream https://github.com/ORIGINAL/PROJECT.git\ngit remote show origin",
+        "git --paginate"
+      ],
+      "answer": "git remote -v\ngit remote add upstream https://github.com/ORIGINAL/PROJECT.git\ngit remote show origin",
+      "explanation": "git remote -v\ngit remote add upstream https://github.com/ORIGINAL/PROJECT.git\ngit remote show origin is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Treating origin/main as the same thing as local main; they are separate references.",
+        "Using descriptive names"
+      ],
+      "answer": "Treating origin/main as the same thing as local main; they are separate references.",
+      "explanation": "The lesson explains why this mistake causes risk: Treating origin/main as the same thing as local main; they are separate references.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Git lists configured remotes and their tracked branches when available.",
+        "Skip inspection"
+      ],
+      "answer": "Git lists configured remotes and their tracked branches when available.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

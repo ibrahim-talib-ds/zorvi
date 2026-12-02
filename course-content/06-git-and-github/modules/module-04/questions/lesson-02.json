@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "04-02-switch-rename-and-delete-branches",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of switch, rename, and delete branches?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "Use git switch to move between branches. Git may refuse to switch if doing so would overwrite uncommitted changes. Commit, stash, or safely discard those changes before switching. Rename a branch with git branch -m. Delete a local branch after its work has been merged or is no longer needed. Prefer safe deletion over force deletion.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "Use git switch to move between branches. Git may refuse to switch if doing so would overwrite uncommitted changes. Commit, stash, or safely discard those changes before switching. Rename a branch with git branch -m. Delete a local branch after its work has been merged or is no longer needed. Prefer safe deletion over force deletion.",
+      "explanation": "Use git switch to move between branches. Git may refuse to switch if doing so would overwrite uncommitted changes. Commit, stash, or safely discard those changes before switching. Rename a branch with git branch -m. Delete a local branch after its work has been merged or is no longer needed. Prefer safe deletion over force deletion.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git switch main\ngit branch -m feature/profile-page feature/profile-card\ngit branch --merged\ngit branch -d feature/profile-card",
+        "git --paginate"
+      ],
+      "answer": "git switch main\ngit branch -m feature/profile-page feature/profile-card\ngit branch --merged\ngit branch -d feature/profile-card",
+      "explanation": "git switch main\ngit branch -m feature/profile-page feature/profile-card\ngit branch --merged\ngit branch -d feature/profile-card is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Using -D as a shortcut; prefer -d because Git checks whether the branch is merged.",
+        "Using descriptive names"
+      ],
+      "answer": "Using -D as a shortcut; prefer -d because Git checks whether the branch is merged.",
+      "explanation": "The lesson explains why this mistake causes risk: Using -D as a shortcut; prefer -d because Git checks whether the branch is merged.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The branch list shows available local branches and which are merged.",
+        "Skip inspection"
+      ],
+      "answer": "The branch list shows available local branches and which are merged.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

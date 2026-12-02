@@ -1,11 +1,11 @@
 {
   "module_number": 8,
-  "title": "Professional Workflows and Final Project",
-  "description": "Apply a repeatable team workflow and demonstrate Git/GitHub competence in a portfolio project.",
+  "title": "Professional Git Workflow and Capstone",
+  "description": "Apply a repeatable team workflow, use tags and releases, automate checks, and publish a portfolio project.",
   "learning_outcomes": [
-    "Explain the key concepts covered in professional workflows and final project.",
-    "Perform the relevant Git or GitHub workflow from the terminal or website.",
-    "Verify the result and diagnose at least one common mistake."
+    "Explain the purpose of professional git workflow and capstone.",
+    "Complete the demonstrated Git and GitHub workflow safely.",
+    "Inspect the result and diagnose a common beginner mistake."
   ],
   "assessment": {
     "type": "module_quiz",
@@ -15,63 +15,47 @@
   "lessons": [
     {
       "lesson_number": 1,
-      "slug": "08-01-a-complete-feature-branch-workflow",
-      "title": "A Complete Feature Branch Workflow",
-      "description": "Plan a task, branch, commit incrementally, push, open a pull request, and merge.",
-      "duration_minutes": 50,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Plan a task, branch, commit incrementally, push, open a pull request, and merge.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/08-01.md",
-      "practice_questions_target": 5
+      "slug": "08-01-use-a-professional-daily-git-workflow",
+      "title": "Use a Professional Daily Git Workflow",
+      "description": "Combine status checks, small commits, branches, synchronization, and testing into a repeatable routine.",
+      "duration_minutes": 35,
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
     },
     {
       "lesson_number": 2,
-      "slug": "08-02-tags-releases-and-versioning",
-      "title": "Tags, Releases, and Versioning",
-      "description": "Create annotated tags, understand semantic versioning, and publish a release.",
-      "duration_minutes": 40,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Create annotated tags, understand semantic versioning, and publish a release.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/08-02.md",
-      "practice_questions_target": 5
+      "slug": "08-02-tags-releases-and-version-numbers",
+      "title": "Tags, Releases, and Version Numbers",
+      "description": "Mark important commits with tags and communicate stable project releases.",
+      "duration_minutes": 35,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
     },
     {
       "lesson_number": 3,
-      "slug": "08-03-github-actions-introduction-to-automation",
-      "title": "GitHub Actions: Introduction to Automation",
-      "description": "Understand workflows, events, jobs, steps, and a simple validation workflow.",
-      "duration_minutes": 45,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Understand workflows, events, jobs, steps, and a simple validation workflow.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/08-03.md",
-      "practice_questions_target": 5
+      "slug": "08-03-automate-quality-checks-with-github-actions",
+      "title": "Automate Quality Checks with GitHub Actions",
+      "description": "Understand a simple workflow that runs tests when code is pushed or a pull request is opened.",
+      "duration_minutes": 35,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
     },
     {
       "lesson_number": 4,
-      "slug": "08-04-final-project-publish-and-collaborate-on-a-repository",
-      "title": "Final Project: Publish and Collaborate on a Repository",
-      "description": "Build a documented project, use branches and pull requests, resolve a conflict, tag a release, and submit evidence.",
-      "duration_minutes": 90,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Build a documented project, use branches and pull requests, resolve a conflict, tag a release, and submit evidence.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/08-04.md",
-      "practice_questions_target": 5
+      "slug": "08-04-capstone-build-and-share-a-team-ready-repository",
+      "title": "Capstone: Build and Share a Team-Ready Repository",
+      "description": "Apply the complete workflow to a small project and present it clearly on GitHub.",
+      "duration_minutes": 35,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
     }
   ]
 }

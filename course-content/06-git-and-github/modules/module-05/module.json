@@ -1,11 +1,11 @@
 {
   "module_number": 5,
-  "title": "Branches, Merging, and Conflict Resolution",
-  "description": "Use branches to isolate work, merge changes, and resolve conflicts systematically.",
+  "title": "Working with GitHub Remotes",
+  "description": "Connect local repositories to GitHub, push and pull safely, and collaborate through remote branches.",
   "learning_outcomes": [
-    "Explain the key concepts covered in branches, merging, and conflict resolution.",
-    "Perform the relevant Git or GitHub workflow from the terminal or website.",
-    "Verify the result and diagnose at least one common mistake."
+    "Explain the purpose of working with github remotes.",
+    "Complete the demonstrated Git and GitHub workflow safely.",
+    "Inspect the result and diagnose a common beginner mistake."
   ],
   "assessment": {
     "type": "module_quiz",
@@ -15,63 +15,47 @@
   "lessons": [
     {
       "lesson_number": 1,
-      "slug": "05-01-why-branches-matter",
-      "title": "Why Branches Matter",
-      "description": "Explain parallel development and create, list, and switch branches.",
+      "slug": "05-01-create-a-github-repository",
+      "title": "Create a GitHub Repository",
+      "description": "Create an empty hosted repository and choose visibility and initialization options carefully.",
       "duration_minutes": 35,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Explain parallel development and create, list, and switch branches.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/05-01.md",
-      "practice_questions_target": 5
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
     },
     {
       "lesson_number": 2,
-      "slug": "05-02-create-and-manage-feature-branches",
-      "title": "Create and Manage Feature Branches",
-      "description": "Use git switch, branch naming, and branch status to organize work.",
-      "duration_minutes": 40,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Use git switch, branch naming, and branch status to organize work.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/05-02.md",
-      "practice_questions_target": 5
+      "slug": "05-02-connect-and-inspect-remotes",
+      "title": "Connect and Inspect Remotes",
+      "description": "Add, rename, inspect, and remove remote references without confusing them with branches.",
+      "duration_minutes": 35,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
     },
     {
       "lesson_number": 3,
-      "slug": "05-03-merge-branches",
-      "title": "Merge Branches",
-      "description": "Merge a feature branch, understand fast-forward and merge commits, and inspect results.",
-      "duration_minutes": 45,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Merge a feature branch, understand fast-forward and merge commits, and inspect results.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/05-03.md",
-      "practice_questions_target": 5
+      "slug": "05-03-push-local-commits-to-github",
+      "title": "Push Local Commits to GitHub",
+      "description": "Publish local commits to a remote branch and set upstream tracking.",
+      "duration_minutes": 35,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
     },
     {
       "lesson_number": 4,
-      "slug": "05-04-resolve-merge-conflicts",
-      "title": "Resolve Merge Conflicts",
-      "description": "Identify conflict markers, make an intentional resolution, test it, and complete the merge.",
-      "duration_minutes": 55,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Identify conflict markers, make an intentional resolution, test it, and complete the merge.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/05-04.md",
-      "practice_questions_target": 5
+      "slug": "05-04-fetch-pull-and-synchronize",
+      "title": "Fetch, Pull, and Synchronize",
+      "description": "Download remote updates and decide how to integrate them into local work.",
+      "duration_minutes": 35,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
     }
   ]
 }

@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "02-04-git-configuration-and-built-in-help",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of git configuration and built-in help?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "Git configuration controls identity, editor selection, default branch naming, and line-ending behavior. Settings can come from system, global, and local files. Local settings take precedence over global settings, which take precedence over system settings. Use built-in help when command options are unfamiliar.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "Git configuration controls identity, editor selection, default branch naming, and line-ending behavior. Settings can come from system, global, and local files. Local settings take precedence over global settings, which take precedence over system settings. Use built-in help when command options are unfamiliar.",
+      "explanation": "Git configuration controls identity, editor selection, default branch naming, and line-ending behavior. Settings can come from system, global, and local files. Local settings take precedence over global settings, which take precedence over system settings. Use built-in help when command options are unfamiliar.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git config --global init.defaultBranch main\ngit config --show-origin --list\ngit help config\ngit status --help",
+        "git --paginate"
+      ],
+      "answer": "git config --global init.defaultBranch main\ngit config --show-origin --list\ngit help config\ngit status --help",
+      "explanation": "git config --global init.defaultBranch main\ngit config --show-origin --list\ngit help config\ngit status --help is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Changing a setting without knowing its scope; inspect --show-origin and use --local only in the intended repository.",
+        "Using descriptive names"
+      ],
+      "answer": "Changing a setting without knowing its scope; inspect --show-origin and use --local only in the intended repository.",
+      "explanation": "The lesson explains why this mistake causes risk: Changing a setting without knowing its scope; inspect --show-origin and use --local only in the intended repository.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Git displays configuration values and opens help for the requested topic.",
+        "Skip inspection"
+      ],
+      "answer": "Git displays configuration values and opens help for the requested topic.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

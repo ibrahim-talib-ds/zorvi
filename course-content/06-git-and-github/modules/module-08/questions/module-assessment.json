@@ -1,0 +1,148 @@
+{
+  "module_number": 8,
+  "title": "Professional Git Workflow and Capstone — Module Assessment",
+  "question_count": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of use a professional daily git workflow?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A professional workflow reduces surprises. Start by checking the current branch and working-tree status. Update your base branch, create a focused feature branch, make one logical change at a time, run tests, inspect the diff, and commit with a clear message. Push the branch and open a pull request. After merge, update local main and remove obsolete branches. Adapt the exact steps to your team's policy.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A professional workflow reduces surprises. Start by checking the current branch and working-tree status. Update your base branch, create a focused feature branch, make one logical change at a time, run tests, inspect the diff, and commit with a clear message. Push the branch and open a pull request. After merge, update local main and remove obsolete branches. Adapt the exact steps to your team's policy.",
+      "explanation": "A professional workflow reduces surprises. Start by checking the current branch and working-tree status. Update your base branch, create a focused feature branch, make one logical change at a time, run tests, inspect the diff, and commit with a clear message. Push the branch and open a pull request. After merge, update local main and remove obsolete branches. Adapt the exact steps to your team's policy.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git status --short --branch\ngit switch main\ngit pull --ff-only origin main\ngit switch -c feature/clear-name",
+        "git --paginate"
+      ],
+      "answer": "git status --short --branch\ngit switch main\ngit pull --ff-only origin main\ngit switch -c feature/clear-name",
+      "explanation": "git status --short --branch\ngit switch main\ngit pull --ff-only origin main\ngit switch -c feature/clear-name is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Starting a new feature with unrelated uncommitted changes; finish or safely save existing work first.",
+        "Using descriptive names"
+      ],
+      "answer": "Starting a new feature with unrelated uncommitted changes; finish or safely save existing work first.",
+      "explanation": "The lesson explains why this mistake causes risk: Starting a new feature with unrelated uncommitted changes; finish or safely save existing work first.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The sequence confirms current state, updates main, and creates a focused branch.",
+        "Skip inspection"
+      ],
+      "answer": "The sequence confirms current state, updates main, and creates a focused branch.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of tags, releases, and version numbers?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A tag is a named reference to a specific commit. Lightweight tags are simple pointers; annotated tags include metadata and a message and are commonly used for releases. Semantic versioning often uses MAJOR.MINOR.PATCH: major for incompatible changes, minor for compatible features, and patch for compatible fixes. A GitHub Release can attach notes and downloadable assets to a tag.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A tag is a named reference to a specific commit. Lightweight tags are simple pointers; annotated tags include metadata and a message and are commonly used for releases. Semantic versioning often uses MAJOR.MINOR.PATCH: major for incompatible changes, minor for compatible features, and patch for compatible fixes. A GitHub Release can attach notes and downloadable assets to a tag.",
+      "explanation": "A tag is a named reference to a specific commit. Lightweight tags are simple pointers; annotated tags include metadata and a message and are commonly used for releases. Semantic versioning often uses MAJOR.MINOR.PATCH: major for incompatible changes, minor for compatible features, and patch for compatible fixes. A GitHub Release can attach notes and downloadable assets to a tag.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git tag -a v1.0.0 -m \"First stable release\"\ngit show v1.0.0\ngit push origin v1.0.0",
+        "git --paginate"
+      ],
+      "answer": "git tag -a v1.0.0 -m \"First stable release\"\ngit show v1.0.0\ngit push origin v1.0.0",
+      "explanation": "git tag -a v1.0.0 -m \"First stable release\"\ngit show v1.0.0\ngit push origin v1.0.0 is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Tagging the wrong commit; inspect the current branch and commit before creating a release tag.",
+        "Using descriptive names"
+      ],
+      "answer": "Tagging the wrong commit; inspect the current branch and commit before creating a release tag.",
+      "explanation": "The lesson explains why this mistake causes risk: Tagging the wrong commit; inspect the current branch and commit before creating a release tag.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The tag points to the intended commit and is published to the remote.",
+        "Skip inspection"
+      ],
+      "answer": "The tag points to the intended commit and is published to the remote.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

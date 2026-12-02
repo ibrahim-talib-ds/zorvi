@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "08-01-use-a-professional-daily-git-workflow",
+  "title": "Use a Professional Daily Git Workflow",
+  "description": "Combine status checks, small commits, branches, synchronization, and testing into a repeatable routine.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A professional workflow reduces surprises. Start by checking the current branch and working-tree status. Update your base branch, create a focused feature branch, make one logical change at a time, run tests, inspect the diff, and commit with a clear message. Push the branch and open a pull request. After merge, update local main and remove obsolete branches. Adapt the exact steps to your team's policy.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git status --short --branch\ngit switch main\ngit pull --ff-only origin main\ngit switch -c feature/clear-name",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Use a Professional Daily Git Workflow",
+    "instructions": "Practice the daily workflow on a small feature, from checking status to opening a pull request.",
+    "expected_answer": "The sequence confirms current state, updates main, and creates a focused branch."
+  }
+}

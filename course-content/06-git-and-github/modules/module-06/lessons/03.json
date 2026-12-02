@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "06-03-use-issues-labels-and-milestones",
+  "title": "Use Issues, Labels, and Milestones",
+  "description": "Track bugs and work with reproducible reports and clear acceptance criteria.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "GitHub Issues organize work that is not yet a code change. A strong bug report includes expected behavior, actual behavior, steps to reproduce, environment details, and relevant logs without exposing secrets. Feature requests should describe the user problem and a testable outcome. Labels classify work; milestones group issues toward a release or goal.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "# Example issue checklist\n- [ ] Describe the problem\n- [ ] Add reproduction steps\n- [ ] State expected behavior\n- [ ] Add safe diagnostic details",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Use Issues, Labels, and Milestones",
+    "instructions": "Create a practice issue with reproducible steps, expected behavior, and one acceptance criterion.",
+    "expected_answer": "A well-written issue gives a contributor enough information to reproduce or clarify the problem."
+  }
+}

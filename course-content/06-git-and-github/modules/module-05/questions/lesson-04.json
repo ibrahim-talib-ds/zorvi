@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "05-04-fetch-pull-and-synchronize",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of fetch, pull, and synchronize?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "git fetch downloads objects and updates remote-tracking references without changing current branch files. git pull fetches and then integrates the upstream branch, usually by merge or configured rebase. Fetch first when you want to inspect incoming changes. Before pulling, commit or safely stash local edits so you understand how incoming work interacts with your changes.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "git fetch downloads objects and updates remote-tracking references without changing current branch files. git pull fetches and then integrates the upstream branch, usually by merge or configured rebase. Fetch first when you want to inspect incoming changes. Before pulling, commit or safely stash local edits so you understand how incoming work interacts with your changes.",
+      "explanation": "git fetch downloads objects and updates remote-tracking references without changing current branch files. git pull fetches and then integrates the upstream branch, usually by merge or configured rebase. Fetch first when you want to inspect incoming changes. Before pulling, commit or safely stash local edits so you understand how incoming work interacts with your changes.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git fetch origin\ngit log --oneline --left-right HEAD...origin/main\ngit pull --ff-only",
+        "git --paginate"
+      ],
+      "answer": "git fetch origin\ngit log --oneline --left-right HEAD...origin/main\ngit pull --ff-only",
+      "explanation": "git fetch origin\ngit log --oneline --left-right HEAD...origin/main\ngit pull --ff-only is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Assuming fetch changes your working files; it updates remote-tracking information, while pull also integrates.",
+        "Using descriptive names"
+      ],
+      "answer": "Assuming fetch changes your working files; it updates remote-tracking information, while pull also integrates.",
+      "explanation": "The lesson explains why this mistake causes risk: Assuming fetch changes your working files; it updates remote-tracking information, while pull also integrates.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Fetch updates origin/main; pull integrates only when a fast-forward is possible with this option.",
+        "Skip inspection"
+      ],
+      "answer": "Fetch updates origin/main; pull integrates only when a fast-forward is possible with this option.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "07-02-undo-changes-safely",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of undo changes safely?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "Different undo commands affect different areas. git restore can discard working-tree changes or restore staged content with --staged. git reset moves the current branch reference and can unstage changes; its --hard form discards tracked working-tree changes and is destructive. git revert creates a new commit that reverses an earlier commit, which is usually safer for shared history. git stash temporarily stores uncommitted work.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "Different undo commands affect different areas. git restore can discard working-tree changes or restore staged content with --staged. git reset moves the current branch reference and can unstage changes; its --hard form discards tracked working-tree changes and is destructive. git revert creates a new commit that reverses an earlier commit, which is usually safer for shared history. git stash temporarily stores uncommitted work.",
+      "explanation": "Different undo commands affect different areas. git restore can discard working-tree changes or restore staged content with --staged. git reset moves the current branch reference and can unstage changes; its --hard form discards tracked working-tree changes and is destructive. git revert creates a new commit that reverses an earlier commit, which is usually safer for shared history. git stash temporarily stores uncommitted work.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git restore -- README.md\ngit restore --staged README.md\ngit revert COMMIT_ID\ngit stash push -m \"temporary work\"",
+        "git --paginate"
+      ],
+      "answer": "git restore -- README.md\ngit restore --staged README.md\ngit revert COMMIT_ID\ngit stash push -m \"temporary work\"",
+      "explanation": "git restore -- README.md\ngit restore --staged README.md\ngit revert COMMIT_ID\ngit stash push -m \"temporary work\" is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Running git reset --hard without a backup; prefer non-destructive inspection and use revert for published commits.",
+        "Using descriptive names"
+      ],
+      "answer": "Running git reset --hard without a backup; prefer non-destructive inspection and use revert for published commits.",
+      "explanation": "The lesson explains why this mistake causes risk: Running git reset --hard without a backup; prefer non-destructive inspection and use revert for published commits.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Each command changes a different part of repository state; inspect git status after each action.",
+        "Skip inspection"
+      ],
+      "answer": "Each command changes a different part of repository state; inspect git status after each action.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

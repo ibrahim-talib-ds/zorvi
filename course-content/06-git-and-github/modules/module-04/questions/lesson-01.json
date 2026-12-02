@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "04-01-understand-branches-and-head",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of understand branches and head?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A branch is a lightweight name pointing to a commit. It lets you work on a feature without immediately changing the main line of development. HEAD identifies the commit or branch currently checked out. Creating a branch does not duplicate the entire project. Keep names short and descriptive, such as feature/profile-page or fix/login-validation.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A branch is a lightweight name pointing to a commit. It lets you work on a feature without immediately changing the main line of development. HEAD identifies the commit or branch currently checked out. Creating a branch does not duplicate the entire project. Keep names short and descriptive, such as feature/profile-page or fix/login-validation.",
+      "explanation": "A branch is a lightweight name pointing to a commit. It lets you work on a feature without immediately changing the main line of development. HEAD identifies the commit or branch currently checked out. Creating a branch does not duplicate the entire project. Keep names short and descriptive, such as feature/profile-page or fix/login-validation.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git branch\ngit switch -c feature/profile-page\ngit status\ngit branch --show-current",
+        "git --paginate"
+      ],
+      "answer": "git branch\ngit switch -c feature/profile-page\ngit status\ngit branch --show-current",
+      "explanation": "git branch\ngit switch -c feature/profile-page\ngit status\ngit branch --show-current is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Editing on main by accident; check the current branch before starting work.",
+        "Using descriptive names"
+      ],
+      "answer": "Editing on main by accident; check the current branch before starting work.",
+      "explanation": "The lesson explains why this mistake causes risk: Editing on main by accident; check the current branch before starting work.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The new branch is checked out and becomes the destination for new commits.",
+        "Skip inspection"
+      ],
+      "answer": "The new branch is checked out and becomes the destination for new commits.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "06-04-protect-main-and-collaborate-safely",
+  "title": "Protect Main and Collaborate Safely",
+  "description": "Use branch protection, required reviews, and status checks to protect important branches.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Teams can protect important branches such as main. Rules may require pull requests, approvals, passing checks, signed commits, or restricted pushes. These controls reduce accidental changes but do not replace good review. Set rules that match team size and risk. Start with pull requests and one required check, then increase controls as the project grows.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "# Example team workflow\n1. Create a feature branch\n2. Push the branch\n3. Open a pull request\n4. Pass checks and receive review\n5. Merge using the agreed strategy",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Protect Main and Collaborate Safely",
+    "instructions": "Enable a pull-request requirement on a practice repository and test the workflow with a small branch.",
+    "expected_answer": "The main branch accepts changes only when configured repository rules are satisfied."
+  }
+}

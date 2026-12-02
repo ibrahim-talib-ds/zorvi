@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "08-02-tags-releases-and-version-numbers",
+  "title": "Tags, Releases, and Version Numbers",
+  "description": "Mark important commits with tags and communicate stable project releases.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A tag is a named reference to a specific commit. Lightweight tags are simple pointers; annotated tags include metadata and a message and are commonly used for releases. Semantic versioning often uses MAJOR.MINOR.PATCH: major for incompatible changes, minor for compatible features, and patch for compatible fixes. A GitHub Release can attach notes and downloadable assets to a tag.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git tag -a v1.0.0 -m \"First stable release\"\ngit show v1.0.0\ngit push origin v1.0.0",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Tags, Releases, and Version Numbers",
+    "instructions": "Create an annotated v1.0.0 tag on a completed practice project and verify the tagged commit.",
+    "expected_answer": "The tag points to the intended commit and is published to the remote."
+  }
+}

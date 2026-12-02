@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "05-04-fetch-pull-and-synchronize",
+  "title": "Fetch, Pull, and Synchronize",
+  "description": "Download remote updates and decide how to integrate them into local work.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "git fetch downloads objects and updates remote-tracking references without changing current branch files. git pull fetches and then integrates the upstream branch, usually by merge or configured rebase. Fetch first when you want to inspect incoming changes. Before pulling, commit or safely stash local edits so you understand how incoming work interacts with your changes.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git fetch origin\ngit log --oneline --left-right HEAD...origin/main\ngit pull --ff-only",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Fetch, Pull, and Synchronize",
+    "instructions": "Fetch updates, inspect incoming commits, and then fast-forward your local main if it is safe.",
+    "expected_answer": "Fetch updates origin/main; pull integrates only when a fast-forward is possible with this option."
+  }
+}

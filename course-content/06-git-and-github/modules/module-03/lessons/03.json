@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "03-03-inspect-status-history-and-differences",
+  "title": "Inspect Status, History, and Differences",
+  "description": "Use status, log, and diff to understand exactly what Git sees.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Inspection should happen before staging and before committing. git status summarizes changed, staged, and untracked files. git log shows recorded commits. git diff compares unstaged working-tree changes with the index, while git diff --staged compares staged changes with the last commit. These commands are safe inspection tools and belong in your normal workflow.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git status\ngit log --oneline --decorate\ngit diff\ngit diff --staged",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Inspect Status, History, and Differences",
+    "instructions": "Edit a README, inspect the unstaged difference, stage it, and inspect the staged difference.",
+    "expected_answer": "Git displays repository state, recent commits, and line-level differences where changes exist."
+  }
+}

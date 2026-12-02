@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "07-04-inspect-and-recover-repository-history",
+  "title": "Inspect and Recover Repository History",
+  "description": "Read commit graphs, find earlier versions, and recover files without guessing.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Git history is a graph of commits. Use git log to inspect it, git show to inspect a commit, and git blame to see which commit last changed each line. If a file was deleted, locate its earlier path in history and restore it from a known commit. Before resetting or rewriting history, create a backup branch or copy and confirm which commits must be preserved.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git log --oneline --graph --all\ngit show COMMIT_ID\ngit log -- path/to/file\ngit restore --source=COMMIT_ID -- path/to/file",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Inspect and Recover Repository History",
+    "instructions": "Find a previous version of a practice file using git log, inspect it with git show, and restore it to the working tree.",
+    "expected_answer": "The log identifies a commit and restore brings the selected file version into the working tree."
+  }
+}

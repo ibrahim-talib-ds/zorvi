@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "03-01-create-a-repository-with-git-init",
+  "title": "Create a Repository with git init",
+  "description": "Turn a normal project folder into a Git repository and understand the .git directory.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A repository is a project folder whose history is managed by Git. Run git init from the project directory to create the hidden .git directory. Your source files remain ordinary files. Git does not automatically track every file: you choose which changes to stage and commit. Do not initialize Git in your home directory or a parent folder containing unrelated projects.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "mkdir community-dashboard\ncd community-dashboard\ngit init\ngit status",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Create a Repository with git init",
+    "instructions": "Create a new practice folder, initialize it, and confirm the repository is empty.",
+    "expected_answer": "Git reports an empty repository and shows the current branch."
+  }
+}

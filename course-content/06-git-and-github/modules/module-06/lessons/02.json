@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "06-02-review-code-and-respond-to-feedback",
+  "title": "Review Code and Respond to Feedback",
+  "description": "Review diffs constructively, leave actionable comments, and update a pull request.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A code review checks correctness, clarity, security, tests, and maintainability. Review the full diff rather than relying only on the PR description. Comments should identify a specific concern and explain why it matters. Authors should respond professionally, make requested changes in the same branch, push new commits, and resolve conversations only when addressed.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git status\ngit add src/profile.js\ngit commit -m \"Handle missing profile values\"\ngit push",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Review Code and Respond to Feedback",
+    "instructions": "Review a teammate's practice PR, leave one actionable comment, make a correction, and push an update.",
+    "expected_answer": "The existing pull request updates automatically when its source branch receives new commits."
+  }
+}

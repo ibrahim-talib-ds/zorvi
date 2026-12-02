@@ -1,0 +1,148 @@
+{
+  "module_number": 6,
+  "title": "Pull Requests and Team Collaboration — Module Assessment",
+  "question_count": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of create a focused pull request?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A pull request proposes integrating one branch into another. A useful PR is small enough to review and includes context: what problem is solved, what changed, how it was tested, and any risks. Push the feature branch, open GitHub, choose the base and compare branches, and inspect the diff before requesting review. A PR is a discussion and review process, not just a merge button.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A pull request proposes integrating one branch into another. A useful PR is small enough to review and includes context: what problem is solved, what changed, how it was tested, and any risks. Push the feature branch, open GitHub, choose the base and compare branches, and inspect the diff before requesting review. A PR is a discussion and review process, not just a merge button.",
+      "explanation": "A pull request proposes integrating one branch into another. A useful PR is small enough to review and includes context: what problem is solved, what changed, how it was tested, and any risks. Push the feature branch, open GitHub, choose the base and compare branches, and inspect the diff before requesting review. A PR is a discussion and review process, not just a merge button.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git push -u origin feature/profile-card\n# Then open GitHub and select Compare & pull request",
+        "git --paginate"
+      ],
+      "answer": "git push -u origin feature/profile-card\n# Then open GitHub and select Compare & pull request",
+      "explanation": "git push -u origin feature/profile-card\n# Then open GitHub and select Compare & pull request is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Opening a PR from main into main or selecting the wrong base; check both branch selectors and review the file list.",
+        "Using descriptive names"
+      ],
+      "answer": "Opening a PR from main into main or selecting the wrong base; check both branch selectors and review the file list.",
+      "explanation": "The lesson explains why this mistake causes risk: Opening a PR from main into main or selecting the wrong base; check both branch selectors and review the file list.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "GitHub displays proposed changes, base branch, compare branch, and review controls.",
+        "Skip inspection"
+      ],
+      "answer": "GitHub displays proposed changes, base branch, compare branch, and review controls.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of review code and respond to feedback?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A code review checks correctness, clarity, security, tests, and maintainability. Review the full diff rather than relying only on the PR description. Comments should identify a specific concern and explain why it matters. Authors should respond professionally, make requested changes in the same branch, push new commits, and resolve conversations only when addressed.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A code review checks correctness, clarity, security, tests, and maintainability. Review the full diff rather than relying only on the PR description. Comments should identify a specific concern and explain why it matters. Authors should respond professionally, make requested changes in the same branch, push new commits, and resolve conversations only when addressed.",
+      "explanation": "A code review checks correctness, clarity, security, tests, and maintainability. Review the full diff rather than relying only on the PR description. Comments should identify a specific concern and explain why it matters. Authors should respond professionally, make requested changes in the same branch, push new commits, and resolve conversations only when addressed.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git status\ngit add src/profile.js\ngit commit -m \"Handle missing profile values\"\ngit push",
+        "git --paginate"
+      ],
+      "answer": "git status\ngit add src/profile.js\ngit commit -m \"Handle missing profile values\"\ngit push",
+      "explanation": "git status\ngit add src/profile.js\ngit commit -m \"Handle missing profile values\"\ngit push is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Approving code without running required checks; follow the repository review policy and verify behavior.",
+        "Using descriptive names"
+      ],
+      "answer": "Approving code without running required checks; follow the repository review policy and verify behavior.",
+      "explanation": "The lesson explains why this mistake causes risk: Approving code without running required checks; follow the repository review policy and verify behavior.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The existing pull request updates automatically when its source branch receives new commits.",
+        "Skip inspection"
+      ],
+      "answer": "The existing pull request updates automatically when its source branch receives new commits.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

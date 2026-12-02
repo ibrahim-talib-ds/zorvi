@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "06-03-use-issues-labels-and-milestones",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of use issues, labels, and milestones?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "GitHub Issues organize work that is not yet a code change. A strong bug report includes expected behavior, actual behavior, steps to reproduce, environment details, and relevant logs without exposing secrets. Feature requests should describe the user problem and a testable outcome. Labels classify work; milestones group issues toward a release or goal.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "GitHub Issues organize work that is not yet a code change. A strong bug report includes expected behavior, actual behavior, steps to reproduce, environment details, and relevant logs without exposing secrets. Feature requests should describe the user problem and a testable outcome. Labels classify work; milestones group issues toward a release or goal.",
+      "explanation": "GitHub Issues organize work that is not yet a code change. A strong bug report includes expected behavior, actual behavior, steps to reproduce, environment details, and relevant logs without exposing secrets. Feature requests should describe the user problem and a testable outcome. Labels classify work; milestones group issues toward a release or goal.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "# Example issue checklist\n- [ ] Describe the problem\n- [ ] Add reproduction steps\n- [ ] State expected behavior\n- [ ] Add safe diagnostic details",
+        "git --paginate"
+      ],
+      "answer": "# Example issue checklist\n- [ ] Describe the problem\n- [ ] Add reproduction steps\n- [ ] State expected behavior\n- [ ] Add safe diagnostic details",
+      "explanation": "# Example issue checklist\n- [ ] Describe the problem\n- [ ] Add reproduction steps\n- [ ] State expected behavior\n- [ ] Add safe diagnostic details is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Posting API keys, passwords, or private user data in an issue; redact sensitive information before submitting.",
+        "Using descriptive names"
+      ],
+      "answer": "Posting API keys, passwords, or private user data in an issue; redact sensitive information before submitting.",
+      "explanation": "The lesson explains why this mistake causes risk: Posting API keys, passwords, or private user data in an issue; redact sensitive information before submitting.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "A well-written issue gives a contributor enough information to reproduce or clarify the problem.",
+        "Skip inspection"
+      ],
+      "answer": "A well-written issue gives a contributor enough information to reproduce or clarify the problem.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

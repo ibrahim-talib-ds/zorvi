@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "07-03-use-gitignore-and-keep-repositories-clean",
+  "title": "Use .gitignore and Keep Repositories Clean",
+  "description": "Exclude generated files and local secrets from normal tracking.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A .gitignore file tells Git which untracked paths to ignore. Common examples include dependency folders, build output, temporary files, local environment files, and editor caches. Ignore rules do not remove files already tracked. If a secret was committed, deleting it and adding it to .gitignore is not enough: revoke the credential and follow a history-removal process if appropriate.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "printf 'node_modules/\\n.env\\n*.log\\n' > .gitignore\ngit status\ngit check-ignore -v .env",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Use .gitignore and Keep Repositories Clean",
+    "instructions": "Create a .gitignore for dependencies, local environment files, and logs; verify the rules with check-ignore.",
+    "expected_answer": "Git identifies ignored paths and explains which rule matches when check-ignore is used."
+  }
+}

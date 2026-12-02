@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "04-01-understand-branches-and-head",
+  "title": "Understand Branches and HEAD",
+  "description": "Use branches as movable names for lines of development and understand the current checkout.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A branch is a lightweight name pointing to a commit. It lets you work on a feature without immediately changing the main line of development. HEAD identifies the commit or branch currently checked out. Creating a branch does not duplicate the entire project. Keep names short and descriptive, such as feature/profile-page or fix/login-validation.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git branch\ngit switch -c feature/profile-page\ngit status\ngit branch --show-current",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Understand Branches and HEAD",
+    "instructions": "Create a feature branch and confirm it is the current branch before editing.",
+    "expected_answer": "The new branch is checked out and becomes the destination for new commits."
+  }
+}

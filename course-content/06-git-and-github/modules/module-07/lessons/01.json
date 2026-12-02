@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "07-01-resolve-merge-conflicts",
+  "title": "Resolve Merge Conflicts",
+  "description": "Understand conflict markers and combine competing edits without losing valid work.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "A merge conflict occurs when Git cannot automatically combine changes. Git marks the affected file and pauses the operation. Open each conflicted file, understand both versions, edit the final intended content, remove conflict markers, and test the result. Then stage the resolved file and continue the merge or rebase. Do not choose one side automatically without understanding the code.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git status\n# Edit the conflicted file, then:\ngit add path/to/file\ngit merge --continue",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Resolve Merge Conflicts",
+    "instructions": "Create a conflict in a practice repository, resolve it manually, stage the result, and verify the final file.",
+    "expected_answer": "Git completes the merge after all conflicts are resolved and staged; a rebase uses git rebase --continue."
+  }
+}

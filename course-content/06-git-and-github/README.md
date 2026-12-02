@@ -1,48 +1,68 @@
 # Git and GitHub: From Beginner to Collaborative Developer
 
-This folder is the version-controlled source of the Git and GitHub course. Keep course metadata, modules, lessons, questions and examples separate so an individual lesson can be updated without editing unrelated content.
+This course is authored for learners who have never used version control. It explains one idea at a time, introduces commands with context, gives expected results, and includes guided practice, worked examples, lesson checks, and module assessments.
 
-## Folder structure
+## Course structure
 
-- `course.json` — course title, slug, descriptions, level, technologies and status.
-- `modules/module-01/module.json` through `modules/module-08/module.json` — module metadata and ordered lesson references.
-- `modules/module-NN/lessons/NN.md` — student-facing Markdown lesson.
-- `modules/module-NN/lessons/NN.json` — lesson description, duration, code example and exercise.
-- `modules/module-NN/questions/lesson-NN.json` — the lesson's independent practice questions.
-- `modules/module-NN/questions/module-assessment.json` — module assessment questions where authored.
-- `modules/module-NN/examples/lesson-NN.json` — practical examples for that lesson.
-- `scripts/build_module_import.py` — validates Module 1 and builds the existing ibrant import payload.
-- `build/` — generated import payloads; do not edit by hand.
+The course contains 8 modules and 32 lessons:
 
-## Curriculum plan
+1. **Version Control and Git Foundations** — why version control matters, what Git is, GitHub versus Git, and the three Git areas.
+2. **Installing and Configuring Git** — installation, terminal basics, identity, configuration, and help.
+3. **Creating Repositories and Recording Changes** — init, clone, status, history, differences, staging, and commits.
+4. **Branching and Integrating Work** — branches, switching, merging, rebasing, and safe integration.
+5. **Working with GitHub Remotes** — creating repositories, remotes, push, fetch, pull, and synchronization.
+6. **Pull Requests and Team Collaboration** — pull requests, reviews, issues, labels, and branch protection.
+7. **Troubleshooting, Recovery, and Repository Hygiene** — conflicts, undo strategies, .gitignore, secrets, and history recovery.
+8. **Professional Git Workflow and Capstone** — daily workflow, tags, releases, GitHub Actions, and a team-ready project.
 
-- 8 modules, 4 lessons per module, 32 lessons total.
-- 5 knowledge-check questions per lesson.
-- 10 questions per module assessment and 20 questions in the final assessment.
-- Estimated learner effort: approximately 18 hours over 4 weeks.
+## Lesson format
 
-Only Module 1 currently has complete authored lesson content. Modules 2–8 are curriculum outlines and must not be represented as complete lessons yet.
+Every lesson includes:
+- A plain-language introduction and explanation of the underlying idea.
+- Commands or a browser workflow with context and expected results.
+- A step-by-step explanation.
+- A worked example and guided practice.
+- Common beginner mistakes and key terms.
+- Five knowledge-check questions with answers and explanations.
+- Five practical examples.
+- A next-step connection to the following lesson.
 
-## Lesson authoring format
+Each module includes a ten-question assessment. The course is designed to be approachable for beginners while teaching safe habits used in real software teams.
 
-Each lesson Markdown file begins with its clean title (without an automatic lesson number), followed by `## Introduction`, structured explanations and examples, `## Key Takeaways`, and `## What's Next?`. The app handles module and lesson numbering. Keep code examples and exercises in the corresponding lesson JSON, and questions and practical examples in their separate files.
+## Source layout
 
-## Validate and build Module 1
+- course.json — course metadata.
+- modules/module-XX/module.json — module outline and lesson index.
+- modules/module-XX/lessons/XX.md — complete lesson content.
+- modules/module-XX/lessons/XX.json — lesson metadata, code sample, and exercise.
+- modules/module-XX/questions/lesson-XX.json — five lesson questions.
+- modules/module-XX/questions/module-assessment.json — ten module assessment questions.
+- modules/module-XX/examples/lesson-XX.json — five worked practical examples.
+- scripts/generate_course_content.py — reproducible authoring generator for modules 2–8.
+- scripts/build_module_import.py — validates the complete course and builds the import manifest.
+
+## Validate and build
 
 From the repository root:
 
-```bash
-python3 course-content/06-git-and-github/scripts/build_module_import.py --module 1
-```
+~~~bash
+python3 course-content/06-git-and-github/scripts/generate_course_content.py
+python3 course-content/06-git-and-github/scripts/build_module_import.py
+~~~
 
-This validates all four lessons, their 20 knowledge-check questions and 20 practical examples, and the 10-question module assessment. It writes `course-content/06-git-and-github/build/module-01-import.json`. It does not call the API or change a database.
+The builder checks all eight modules, all lesson files, five questions and five practical examples per lesson, and ten assessment questions per module. It writes build/course-import.json.
 
-To include an existing draft course UUID in the generated request:
+**Important:** Building this manifest does not modify the ibrant database. Importing content into the live academy is a separate authenticated admin operation. Course publication status is managed separately from source files.
 
-```bash
-python3 course-content/06-git-and-github/scripts/build_module_import.py --module 1 --course-id YOUR-DRAFT-COURSE-UUID
-```
+## Import into the live academy
 
-## Publishing rules
+The authenticated importer is `backend/scripts/import_git_course.py`. It creates the course as a draft when requested, imports or updates lessons by title, saves a pre-import backup, and verifies the saved modules and lessons by reading them back from the API. It never deletes existing modules or lessons.
 
-A Git push updates this source repository only. The production ibrant website reads course content from PostgreSQL through the backend API. Importing and publishing are separate operations and require a verified backup, reviewed payload, admin approval and student-reader checks. Never publish a draft merely because its source was pushed.
+After setting `IBRANT_ADMIN_TOKEN` in the shell, use a dry run first:
+
+~~~bash
+python3 course-content/06-git-and-github/scripts/build_module_import.py
+python3 backend/scripts/import_git_course.py --create-course
+~~~
+
+Only after reviewing the plan, run with `--apply`. Add `--publish` only when you want the completed course made visible to students. The importer defaults to the production ibrant API; it does not read credentials from the repository `.env` file.

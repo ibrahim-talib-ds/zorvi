@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "05-02-connect-and-inspect-remotes",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of connect and inspect remotes?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A remote is a named reference to another repository. origin is a common default name, but it is only a label. git remote -v displays URLs. git remote add creates a remote; git remote set-url changes its URL. A remote-tracking branch such as origin/main records your last fetched view of that remote branch. Fetching updates these references without automatically changing your local branch.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A remote is a named reference to another repository. origin is a common default name, but it is only a label. git remote -v displays URLs. git remote add creates a remote; git remote set-url changes its URL. A remote-tracking branch such as origin/main records your last fetched view of that remote branch. Fetching updates these references without automatically changing your local branch.",
+      "explanation": "A remote is a named reference to another repository. origin is a common default name, but it is only a label. git remote -v displays URLs. git remote add creates a remote; git remote set-url changes its URL. A remote-tracking branch such as origin/main records your last fetched view of that remote branch. Fetching updates these references without automatically changing your local branch.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git remote -v\ngit remote add upstream https://github.com/ORIGINAL/PROJECT.git\ngit remote show origin",
+        "git --paginate"
+      ],
+      "answer": "git remote -v\ngit remote add upstream https://github.com/ORIGINAL/PROJECT.git\ngit remote show origin",
+      "explanation": "git remote -v\ngit remote add upstream https://github.com/ORIGINAL/PROJECT.git\ngit remote show origin is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Treating origin/main as the same thing as local main; they are separate references.",
+        "Using descriptive names"
+      ],
+      "answer": "Treating origin/main as the same thing as local main; they are separate references.",
+      "explanation": "The lesson explains why this mistake causes risk: Treating origin/main as the same thing as local main; they are separate references.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Git lists configured remotes and their tracked branches when available.",
+        "Skip inspection"
+      ],
+      "answer": "Git lists configured remotes and their tracked branches when available.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

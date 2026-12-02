@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "02-04-git-configuration-and-built-in-help",
+  "title": "Git Configuration and Built-in Help",
+  "description": "Inspect configuration scopes, choose safe defaults, and find help without guessing commands.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Git configuration controls identity, editor selection, default branch naming, and line-ending behavior. Settings can come from system, global, and local files. Local settings take precedence over global settings, which take precedence over system settings. Use built-in help when command options are unfamiliar.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git config --global init.defaultBranch main\ngit config --show-origin --list\ngit help config\ngit status --help",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Git Configuration and Built-in Help",
+    "instructions": "Inspect the origin of your Git settings, set main as the default initial branch, and find help for git status.",
+    "expected_answer": "Git displays configuration values and opens help for the requested topic."
+  }
+}

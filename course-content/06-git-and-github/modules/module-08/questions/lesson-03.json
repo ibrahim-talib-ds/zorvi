@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "08-03-automate-quality-checks-with-github-actions",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of automate quality checks with github actions?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "GitHub Actions runs workflows from YAML files stored in .github/workflows. A workflow can run on events such as push and pull_request. Jobs run on a runner, check out the repository, set up a runtime, install dependencies, and run tests. Start with a small workflow and ensure the command works locally. Never place long-lived secrets directly in workflow files.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "GitHub Actions runs workflows from YAML files stored in .github/workflows. A workflow can run on events such as push and pull_request. Jobs run on a runner, check out the repository, set up a runtime, install dependencies, and run tests. Start with a small workflow and ensure the command works locally. Never place long-lived secrets directly in workflow files.",
+      "explanation": "GitHub Actions runs workflows from YAML files stored in .github/workflows. A workflow can run on events such as push and pull_request. Jobs run on a runner, check out the repository, set up a runtime, install dependencies, and run tests. Start with a small workflow and ensure the command works locally. Never place long-lived secrets directly in workflow files.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "# .github/workflows/ci.yml\nname: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo \"Add your test command here\"",
+        "git --paginate"
+      ],
+      "answer": "# .github/workflows/ci.yml\nname: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo \"Add your test command here\"",
+      "explanation": "# .github/workflows/ci.yml\nname: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo \"Add your test command here\" is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Copying a workflow without checking action versions or project commands; validate YAML and run the same test locally.",
+        "Using descriptive names"
+      ],
+      "answer": "Copying a workflow without checking action versions or project commands; validate YAML and run the same test locally.",
+      "explanation": "The lesson explains why this mistake causes risk: Copying a workflow without checking action versions or project commands; validate YAML and run the same test locally.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "GitHub Actions shows a workflow run with job steps and pass/fail status.",
+        "Skip inspection"
+      ],
+      "answer": "GitHub Actions shows a workflow run with job steps and pass/fail status.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

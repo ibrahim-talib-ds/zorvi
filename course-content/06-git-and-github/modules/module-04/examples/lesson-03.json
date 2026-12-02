@@ -1,0 +1,40 @@
+{
+  "lesson_slug": "04-03-merge-a-feature-branch",
+  "examples": [
+    {
+      "title": "Inspect before acting",
+      "explanation": "Start by checking the current repository state. This is a safe inspection step.",
+      "code": "git status --short --branch",
+      "language": "bash",
+      "expected_output": "The current branch and changed or untracked files are listed."
+    },
+    {
+      "title": "Run the core operation",
+      "explanation": "Use the main command from this lesson. Replace placeholders with values from your practice repository.",
+      "code": "git switch main\ngit merge feature/profile-card\ngit log --oneline --graph --decorate",
+      "language": "bash",
+      "expected_output": "The history graph shows the integrated commits and possibly a merge commit."
+    },
+    {
+      "title": "Review the result",
+      "explanation": "Check repository state after the operation instead of assuming it succeeded.",
+      "code": "git status\ngit log --oneline -5",
+      "language": "bash",
+      "expected_output": "Git displays the updated working-tree state and recent commit history."
+    },
+    {
+      "title": "Inspect differences",
+      "explanation": "Use diff to inspect staged and unstaged file changes. No output can be correct when no content differs.",
+      "code": "git diff\ngit diff --staged",
+      "language": "bash",
+      "expected_output": "Relevant unstaged and staged differences are displayed, or Git reports no differences."
+    },
+    {
+      "title": "Record what you learned",
+      "explanation": "Write a short note about what the command did and how you verified it.",
+      "code": "printf 'Task: Merge a Feature Branch\\nVerified: yes\\n' > practice-notes.txt\ncat practice-notes.txt",
+      "language": "bash",
+      "expected_output": "Task: Merge a Feature Branch\nVerified: yes"
+    }
+  ]
+}

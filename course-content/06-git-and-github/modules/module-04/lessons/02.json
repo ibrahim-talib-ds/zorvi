@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "04-02-switch-rename-and-delete-branches",
+  "title": "Switch, Rename, and Delete Branches",
+  "description": "Move between branches and remove branches only after checking their work.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Use git switch to move between branches. Git may refuse to switch if doing so would overwrite uncommitted changes. Commit, stash, or safely discard those changes before switching. Rename a branch with git branch -m. Delete a local branch after its work has been merged or is no longer needed. Prefer safe deletion over force deletion.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git switch main\ngit branch -m feature/profile-page feature/profile-card\ngit branch --merged\ngit branch -d feature/profile-card",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Switch, Rename, and Delete Branches",
+    "instructions": "Switch to main, rename a practice branch, inspect merged branches, and delete only a branch whose work is safe.",
+    "expected_answer": "The branch list shows available local branches and which are merged."
+  }
+}

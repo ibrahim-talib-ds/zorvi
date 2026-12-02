@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "03-02-clone-an-existing-repository",
+  "title": "Clone an Existing Repository",
+  "description": "Copy a remote repository to your computer and understand the origin remote.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Cloning is the usual starting point when a project already exists on GitHub. git clone downloads the repository and its available history, creates a working directory, and normally configures a remote named origin. After cloning, enter the new folder and inspect its status. You need network access and permission to read the repository.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git clone https://github.com/octocat/Hello-World.git\ncd Hello-World\ngit remote -v\ngit status",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Clone an Existing Repository",
+    "instructions": "Clone a public practice repository, enter its folder, and identify the origin URL.",
+    "expected_answer": "The clone command creates a local folder; remote -v shows origin fetch and push URLs."
+  }
+}

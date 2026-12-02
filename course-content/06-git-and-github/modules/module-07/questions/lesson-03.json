@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "07-03-use-gitignore-and-keep-repositories-clean",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of use .gitignore and keep repositories clean?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "A .gitignore file tells Git which untracked paths to ignore. Common examples include dependency folders, build output, temporary files, local environment files, and editor caches. Ignore rules do not remove files already tracked. If a secret was committed, deleting it and adding it to .gitignore is not enough: revoke the credential and follow a history-removal process if appropriate.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "A .gitignore file tells Git which untracked paths to ignore. Common examples include dependency folders, build output, temporary files, local environment files, and editor caches. Ignore rules do not remove files already tracked. If a secret was committed, deleting it and adding it to .gitignore is not enough: revoke the credential and follow a history-removal process if appropriate.",
+      "explanation": "A .gitignore file tells Git which untracked paths to ignore. Common examples include dependency folders, build output, temporary files, local environment files, and editor caches. Ignore rules do not remove files already tracked. If a secret was committed, deleting it and adding it to .gitignore is not enough: revoke the credential and follow a history-removal process if appropriate.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "printf 'node_modules/\\n.env\\n*.log\\n' > .gitignore\ngit status\ngit check-ignore -v .env",
+        "git --paginate"
+      ],
+      "answer": "printf 'node_modules/\\n.env\\n*.log\\n' > .gitignore\ngit status\ngit check-ignore -v .env",
+      "explanation": "printf 'node_modules/\\n.env\\n*.log\\n' > .gitignore\ngit status\ngit check-ignore -v .env is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Committing .env before adding it to .gitignore; check status and use environment variables or a secret manager.",
+        "Using descriptive names"
+      ],
+      "answer": "Committing .env before adding it to .gitignore; check status and use environment variables or a secret manager.",
+      "explanation": "The lesson explains why this mistake causes risk: Committing .env before adding it to .gitignore; check status and use environment variables or a secret manager.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "Git identifies ignored paths and explains which rule matches when check-ignore is used.",
+        "Skip inspection"
+      ],
+      "answer": "Git identifies ignored paths and explains which rule matches when check-ignore is used.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

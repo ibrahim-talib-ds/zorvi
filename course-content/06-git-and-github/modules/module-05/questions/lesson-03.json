@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "05-03-push-local-commits-to-github",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of push local commits to github?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "git push transfers commits from your local repository to a remote. On a new branch, use git push -u origin branch-name to publish it and set its upstream. After that, a plain git push often knows where to send the branch. Push only commits you intend to share. A rejected push often means the remote has commits you do not yet have; fetch and integrate them instead of forcing blindly.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "git push transfers commits from your local repository to a remote. On a new branch, use git push -u origin branch-name to publish it and set its upstream. After that, a plain git push often knows where to send the branch. Push only commits you intend to share. A rejected push often means the remote has commits you do not yet have; fetch and integrate them instead of forcing blindly.",
+      "explanation": "git push transfers commits from your local repository to a remote. On a new branch, use git push -u origin branch-name to publish it and set its upstream. After that, a plain git push often knows where to send the branch. Push only commits you intend to share. A rejected push often means the remote has commits you do not yet have; fetch and integrate them instead of forcing blindly.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "git push -u origin main\ngit branch -vv\ngit status",
+        "git --paginate"
+      ],
+      "answer": "git push -u origin main\ngit branch -vv\ngit status",
+      "explanation": "git push -u origin main\ngit branch -vv\ngit status is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Using git push --force to silence a rejection; inspect the remote history and integrate it safely.",
+        "Using descriptive names"
+      ],
+      "answer": "Using git push --force to silence a rejection; inspect the remote history and integrate it safely.",
+      "explanation": "The lesson explains why this mistake causes risk: Using git push --force to silence a rejection; inspect the remote history and integrate it safely.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The remote branch is created or updated, and the local branch shows its upstream.",
+        "Skip inspection"
+      ],
+      "answer": "The remote branch is created or updated, and the local branch shows its upstream.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

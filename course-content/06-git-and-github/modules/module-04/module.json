@@ -1,11 +1,11 @@
 {
   "module_number": 4,
-  "title": "History, Undoing Changes, and .gitignore",
-  "description": "Read repository history and recover from common mistakes without losing work.",
+  "title": "Branching and Integrating Work",
+  "description": "Develop safely on branches, compare work, merge changes, and understand rebasing.",
   "learning_outcomes": [
-    "Explain the key concepts covered in history, undoing changes, and .gitignore.",
-    "Perform the relevant Git or GitHub workflow from the terminal or website.",
-    "Verify the result and diagnose at least one common mistake."
+    "Explain the purpose of branching and integrating work.",
+    "Complete the demonstrated Git and GitHub workflow safely.",
+    "Inspect the result and diagnose a common beginner mistake."
   ],
   "assessment": {
     "type": "module_quiz",
@@ -15,63 +15,47 @@
   "lessons": [
     {
       "lesson_number": 1,
-      "slug": "04-01-explore-history-with-git-log",
-      "title": "Explore History with git log",
-      "description": "Read commit history and use concise, graph, and formatted log views.",
+      "slug": "04-01-understand-branches-and-head",
+      "title": "Understand Branches and HEAD",
+      "description": "Use branches as movable names for lines of development and understand the current checkout.",
       "duration_minutes": 35,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Read commit history and use concise, graph, and formatted log views.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/04-01.md",
-      "practice_questions_target": 5
+      "content_file": "lessons/01.md",
+      "metadata_file": "lessons/01.json",
+      "questions_file": "questions/lesson-01.json",
+      "examples_file": "examples/lesson-01.json"
     },
     {
       "lesson_number": 2,
-      "slug": "04-02-understand-head-and-commit-references",
-      "title": "Understand HEAD and Commit References",
-      "description": "Understand HEAD, branches as references, parent commits, and commit hashes.",
-      "duration_minutes": 40,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Understand HEAD, branches as references, parent commits, and commit hashes.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/04-02.md",
-      "practice_questions_target": 5
+      "slug": "04-02-switch-rename-and-delete-branches",
+      "title": "Switch, Rename, and Delete Branches",
+      "description": "Move between branches and remove branches only after checking their work.",
+      "duration_minutes": 35,
+      "content_file": "lessons/02.md",
+      "metadata_file": "lessons/02.json",
+      "questions_file": "questions/lesson-02.json",
+      "examples_file": "examples/lesson-02.json"
     },
     {
       "lesson_number": 3,
-      "slug": "04-03-undo-changes-safely",
-      "title": "Undo Changes Safely",
-      "description": "Choose between restore, revert, and reset; understand the risks of rewriting history.",
-      "duration_minutes": 50,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Choose between restore, revert, and reset; understand the risks of rewriting history.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/04-03.md",
-      "practice_questions_target": 5
+      "slug": "04-03-merge-a-feature-branch",
+      "title": "Merge a Feature Branch",
+      "description": "Bring completed branch work into another branch and verify the merge result.",
+      "duration_minutes": 35,
+      "content_file": "lessons/03.md",
+      "metadata_file": "lessons/03.json",
+      "questions_file": "questions/lesson-03.json",
+      "examples_file": "examples/lesson-03.json"
     },
     {
       "lesson_number": 4,
-      "slug": "04-04-ignore-files-with-gitignore",
-      "title": "Ignore Files with .gitignore",
-      "description": "Exclude generated files, dependencies, local configuration, and secrets from tracking.",
-      "duration_minutes": 40,
-      "free_preview_candidate": false,
-      "learning_objectives": [
-        "Exclude generated files, dependencies, local configuration, and secrets from tracking.",
-        "Run the demonstrated commands and interpret their output.",
-        "Complete the independent practice task."
-      ],
-      "content_file": "lessons/04-04.md",
-      "practice_questions_target": 5
+      "slug": "04-04-rebase-basics-and-when-to-use-it",
+      "title": "Rebase Basics and When to Use It",
+      "description": "Understand rebase as replaying commits and avoid rewriting shared history carelessly.",
+      "duration_minutes": 35,
+      "content_file": "lessons/04.md",
+      "metadata_file": "lessons/04.json",
+      "questions_file": "questions/lesson-04.json",
+      "examples_file": "examples/lesson-04.json"
     }
   ]
 }

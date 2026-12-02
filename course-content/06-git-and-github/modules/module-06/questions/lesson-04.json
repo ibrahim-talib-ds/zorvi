@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "06-04-protect-main-and-collaborate-safely",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the main purpose of protect main and collaborate safely?",
+      "options": [
+        "To replace every other development tool",
+        "To upload files without review",
+        "Teams can protect important branches such as main. Rules may require pull requests, approvals, passing checks, signed commits, or restricted pushes. These controls reduce accidental changes but do not replace good review. Set rules that match team size and risk. Start with pull requests and one required check, then increase controls as the project grows.",
+        "To make changes impossible to undo"
+      ],
+      "answer": "Teams can protect important branches such as main. Rules may require pull requests, approvals, passing checks, signed commits, or restricted pushes. These controls reduce accidental changes but do not replace good review. Set rules that match team size and risk. Start with pull requests and one required check, then increase controls as the project grows.",
+      "explanation": "Teams can protect important branches such as main. Rules may require pull requests, approvals, passing checks, signed commits, or restricted pushes. These controls reduce accidental changes but do not replace good review. Set rules that match team size and risk. Start with pull requests and one required check, then increase controls as the project grows.",
+      "hint": "Choose the option describing the central goal.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command or action is most directly relevant?",
+      "options": [
+        "git help status",
+        "git version",
+        "# Example team workflow\n1. Create a feature branch\n2. Push the branch\n3. Open a pull request\n4. Pass checks and receive review\n5. Merge using the agreed strategy",
+        "git --paginate"
+      ],
+      "answer": "# Example team workflow\n1. Create a feature branch\n2. Push the branch\n3. Open a pull request\n4. Pass checks and receive review\n5. Merge using the agreed strategy",
+      "explanation": "# Example team workflow\n1. Create a feature branch\n2. Push the branch\n3. Open a pull request\n4. Pass checks and receive review\n5. Merge using the agreed strategy is the practical operation demonstrated.",
+      "hint": "Review the command sequence.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you check before completing this workflow?",
+      "options": [
+        "The terminal colour",
+        "Whether every file has the same name",
+        "The current repository state and the exact files or branch affected",
+        "Whether a printer is connected"
+      ],
+      "answer": "The current repository state and the exact files or branch affected",
+      "explanation": "Inspecting status and scope helps prevent accidental changes.",
+      "hint": "Think about the safest first step.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is a common mistake to avoid?",
+      "options": [
+        "Reading command output",
+        "Testing the result",
+        "Making rules so strict that nobody can merge or recover; document who can bypass rules and how emergencies are handled.",
+        "Using descriptive names"
+      ],
+      "answer": "Making rules so strict that nobody can merge or recover; document who can bypass rules and how emergencies are handled.",
+      "explanation": "The lesson explains why this mistake causes risk: Making rules so strict that nobody can merge or recover; document who can bypass rules and how emergencies are handled.",
+      "hint": "Review the common-mistakes section.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "How can you verify that the task succeeded?",
+      "options": [
+        "Assume success if the command returns quickly",
+        "Delete the project folder",
+        "The main branch accepts changes only when configured repository rules are satisfied.",
+        "Skip inspection"
+      ],
+      "answer": "The main branch accepts changes only when configured repository rules are satisfied.",
+      "explanation": "A reliable workflow ends with an observable check.",
+      "hint": "Use the expected result from the guided activity.",
+      "points": 1
+    }
+  ]
+}

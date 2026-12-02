@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "05-03-push-local-commits-to-github",
+  "title": "Push Local Commits to GitHub",
+  "description": "Publish local commits to a remote branch and set upstream tracking.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "git push transfers commits from your local repository to a remote. On a new branch, use git push -u origin branch-name to publish it and set its upstream. After that, a plain git push often knows where to send the branch. Push only commits you intend to share. A rejected push often means the remote has commits you do not yet have; fetch and integrate them instead of forcing blindly.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git push -u origin main\ngit branch -vv\ngit status",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Push Local Commits to GitHub",
+    "instructions": "Push a practice branch to GitHub and verify the branch appears in the repository.",
+    "expected_answer": "The remote branch is created or updated, and the local branch shows its upstream."
+  }
+}

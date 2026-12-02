@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "02-03-configure-your-git-identity",
+  "title": "Configure Your Git Identity",
+  "description": "Set the name and email recorded in new commits and inspect the configuration.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Git records author information in each commit. Configure a name and an email address you control. The email is commit metadata, not a login password. You can configure identity globally for your user account or locally for one repository. Local settings override global settings inside that repository.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit config --list --show-origin",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Configure Your Git Identity",
+    "instructions": "Set a practice name and email, inspect the values, then explain when a repository-local identity might be useful.",
+    "expected_answer": "The output shows the configured name, email, and the file each setting came from."
+  }
+}

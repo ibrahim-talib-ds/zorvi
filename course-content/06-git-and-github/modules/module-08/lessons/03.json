@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "08-03-automate-quality-checks-with-github-actions",
+  "title": "Automate Quality Checks with GitHub Actions",
+  "description": "Understand a simple workflow that runs tests when code is pushed or a pull request is opened.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "GitHub Actions runs workflows from YAML files stored in .github/workflows. A workflow can run on events such as push and pull_request. Jobs run on a runner, check out the repository, set up a runtime, install dependencies, and run tests. Start with a small workflow and ensure the command works locally. Never place long-lived secrets directly in workflow files.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "# .github/workflows/ci.yml\nname: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo \"Add your test command here\"",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Automate Quality Checks with GitHub Actions",
+    "instructions": "Add a basic workflow to a practice repository and trigger it with a push or pull request.",
+    "expected_answer": "GitHub Actions shows a workflow run with job steps and pass/fail status."
+  }
+}

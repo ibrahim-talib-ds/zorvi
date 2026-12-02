@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "05-01-create-a-github-repository",
+  "title": "Create a GitHub Repository",
+  "description": "Create an empty hosted repository and choose visibility and initialization options carefully.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "GitHub hosts Git repositories and adds collaboration features. Create a repository under your account or organization. Choose public or private visibility deliberately. If you already have a local project, creating an empty remote avoids unrelated initial commits. Copy the HTTPS or SSH URL from GitHub and keep credentials private. A repository URL is not a password.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git remote add origin https://github.com/USERNAME/community-dashboard.git\ngit remote -v",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Create a GitHub Repository",
+    "instructions": "Create a private practice repository on GitHub, copy its URL, and connect your local project.",
+    "expected_answer": "The remote list displays origin with fetch and push addresses."
+  }
+}

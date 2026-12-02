@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "07-02-undo-changes-safely",
+  "title": "Undo Changes Safely",
+  "description": "Choose restore, reset, revert, or stash based on whether work is committed or shared.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Different undo commands affect different areas. git restore can discard working-tree changes or restore staged content with --staged. git reset moves the current branch reference and can unstage changes; its --hard form discards tracked working-tree changes and is destructive. git revert creates a new commit that reverses an earlier commit, which is usually safer for shared history. git stash temporarily stores uncommitted work.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the guided practice and verify the result."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git restore -- README.md\ngit restore --staged README.md\ngit revert COMMIT_ID\ngit stash push -m \"temporary work\"",
+  "exercise": {
+    "type": "practical",
+    "title": "Practice: Undo Changes Safely",
+    "instructions": "On a disposable repository, stage a file, unstage it, stash a change, and use revert to reverse a test commit.",
+    "expected_answer": "Each command changes a different part of repository state; inspect git status after each action."
+  }
+}
