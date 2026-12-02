@@ -10,7 +10,7 @@ import { useAuth, fetchWithAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
 import { COURSE_LEVEL_OPTIONS } from "@/lib/courses/course-level";
 import AdminAiFillButton from "@/components/admin/AdminAiFillButton";
-import { TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
+import TechnologyMultiSelect from "@/components/admin/TechnologyMultiSelect";
 
 interface CategoryOption { id: string; name: string }
 interface CourseOption { id: string; title: string }
@@ -61,7 +61,6 @@ export default function NewCoursePage() {
   const [availableCourses, setAvailableCourses] = useState<CourseOption[]>([]);
   const [prerequisites, setPrerequisites] = useState<string[]>([]);
   const [technologies, setTechnologies] = useState<string[]>([]);
-  const [techInput, setTechInput] = useState("");
   const [estimatedHours, setEstimatedHours] = useState("10");
   const [isFeatured, setIsFeatured] = useState(false);
   const [coverImage, setCoverImage] = useState("");
@@ -127,17 +126,6 @@ export default function NewCoursePage() {
     }
   }, [authLoading, isAuthenticated, router]);
 
-  const addTech = () => {
-    const t = techInput.trim();
-    if (t && !technologies.includes(t)) {
-      setTechnologies([...technologies, t]);
-      setTechInput("");
-    }
-  };
-
-  const removeTech = (t: string) => {
-    setTechnologies(technologies.filter((x) => x !== t));
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -430,62 +418,7 @@ export default function NewCoursePage() {
             <p className="mt-1 text-xs text-[#7A8199]">Optional. Select one or more existing courses; leave empty when no prior course is required.</p>
           </div>
 
-          <div>
-            <label htmlFor="nc-tech-select" className="block text-sm font-medium text-[#B7BDD0] mb-2">
-              Course technology
-            </label>
-            <select id="nc-tech-select" value="" onChange={(e) => { const selected = e.target.value; if (selected && !technologies.some((item) => item.toLowerCase() === selected.toLowerCase())) setTechnologies((current) => [...current, selected]); }} className={inputCls}>
-              <option value="">Select the main technology for this course</option>
-              {TECHNOLOGY_CATALOG.map((technology) => <option key={technology} value={technology}>{technology}</option>)}
-            </select>
-            <p className="mt-1 text-xs text-[#7A8199]">This connects the course to the matching technology in the student navigation. You can add more technologies below.</p>
-            <label htmlFor="nc-tech" className="mt-4 mb-2 block text-sm font-medium text-[#B7BDD0]">
-              Additional technologies
-            </label>
-            <div className="flex gap-2">
-              <input
-                id="nc-tech"
-                type="text"
-                value={techInput}
-                onChange={(e) => setTechInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addTech();
-                  }
-                }}
-                placeholder="Type a technology and press Enter"
-                className={`${inputCls} flex-1`}
-              />
-              <button
-                type="button"
-                onClick={addTech}
-                className="px-4 rounded-lg bg-white/5 border border-white/10 text-white hover:bg-white/10 transition text-sm font-medium"
-              >
-                Add
-              </button>
-            </div>
-            {technologies.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-3">
-                {technologies.map((t) => (
-                  <span
-                    key={t}
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#7559E8]/15 border border-[#7559E8]/30 text-sm text-[#A78BFA] font-mono"
-                  >
-                    {t}
-                    <button
-                      type="button"
-                      onClick={() => removeTech(t)}
-                      className="text-[#A78BFA] hover:text-white"
-                      aria-label={`Remove ${t}`}
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
+          <TechnologyMultiSelect value={technologies} onChange={setTechnologies} inputClassName={inputCls} />
 
           <div>
             <label htmlFor="nc-cover" className="block text-sm font-medium text-[#B7BDD0] mb-1.5">

@@ -14,6 +14,7 @@ import { API_BASE } from "@/lib/api/client";
 import { COURSE_LEVEL_OPTIONS } from "@/lib/courses/course-level";
 import CourseAbout from "@/components/courses/CourseAbout";
 import AdminAiFillButton from "@/components/admin/AdminAiFillButton";
+import TechnologyMultiSelect from "@/components/admin/TechnologyMultiSelect";
 
 interface Lesson {
   id: string;
@@ -83,6 +84,7 @@ export default function AdminCourseEditPage() {
   const [availableCourses, setAvailableCourses] = useState<{ id: string; title: string }[]>([]);
   const [learningPath, setLearningPath] = useState("");
   const [prerequisites, setPrerequisites] = useState<string[]>([]);
+  const [technologies, setTechnologies] = useState<string[]>([]);
   const [durationWeeks, setDurationWeeks] = useState("0");
   const [estimatedHours, setEstimatedHours] = useState("0");
   const [savingCourse, setSavingCourse] = useState(false);
@@ -134,6 +136,7 @@ export default function AdminCourseEditPage() {
       setCategoryId(data.category_id || "");
       setLearningPath(data.learning_path || "");
       setPrerequisites(data.prerequisites || []);
+      setTechnologies(Array.isArray(data.technologies) ? data.technologies : []);
       setDurationWeeks(String(data.duration_weeks || 0));
       setEstimatedHours(String(data.estimated_hours));
     } catch (e) {
@@ -188,6 +191,7 @@ export default function AdminCourseEditPage() {
           category_id: categoryId || null,
           learning_path: learningPath.trim() || null,
           prerequisites,
+          technologies,
           duration_weeks: Math.max(0, Math.min(260, parseInt(durationWeeks, 10) || 0)),
           estimated_hours: parseInt(estimatedHours) || 0,
         }),
@@ -265,6 +269,7 @@ export default function AdminCourseEditPage() {
           category_id: categoryId || null,
           learning_path: learningPath.trim() || null,
           prerequisites,
+          technologies,
           duration_weeks: Math.max(0, Math.min(260, parseInt(durationWeeks, 10) || 0)),
           estimated_hours: parseInt(estimatedHours) || 0,
           resources,
@@ -739,6 +744,8 @@ export default function AdminCourseEditPage() {
                 </select>
                 <p className="mt-1 text-xs text-[#7A8199]">Optional. Select existing courses required before this course.</p>
               </div>
+
+              <TechnologyMultiSelect value={technologies} onChange={setTechnologies} inputClassName={inputClass} />
 
               <div className="rounded-xl border border-[#7559E8]/20 bg-[#7559E8]/[0.06] p-4">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#C4B5FD]">
