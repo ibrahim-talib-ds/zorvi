@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Main example",
+    "explanation": "Run this example and identify the main SQL feature.",
+    "code": "SELECT city, COUNT(*) AS students_in_city FROM students GROUP BY city;",
+    "language": "sql",
+    "expected_output": "A result or database change that matches the statement."
+  },
+  {
+    "title": "Inspect sample students",
+    "explanation": "Read a few columns from the practice table.",
+    "code": "SELECT student_id, first_name, city FROM students ORDER BY student_id;",
+    "language": "sql",
+    "expected_output": "The student identifiers, names, and cities."
+  },
+  {
+    "title": "Practise with a condition",
+    "explanation": "Change the condition and compare the result.",
+    "code": "SELECT first_name, age FROM students WHERE age >= 20 ORDER BY age;",
+    "language": "sql",
+    "expected_output": "Students aged 20 or older, ordered by age."
+  }
+]

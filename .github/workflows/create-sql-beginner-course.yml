@@ -1,0 +1,44 @@
+name: Create separate beginner SQL course
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "course-content/09-sql-for-beginners/**"
+      - "backend/scripts/import_sql_beginner_course.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ibrant-sql-beginner-course
+  cancel-in-progress: false
+
+jobs:
+  create-course:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate and validate course
+        run: |
+          python course-content/09-sql-for-beginners/scripts/build_course.py
+          python -m py_compile backend/scripts/import_sql_beginner_course.py
+      - name: Create new course, import lessons, and publish after verification
+        env:
+          IBRANT_API_BASE: https://ibrant-api.onrender.com/api/v1
+          IBRANT_ADMIN_TOKEN: ${{ secrets.IBRANT_ADMIN_TOKEN }}
+        run: python backend/scripts/import_sql_beginner_course.py --apply --create-course --publish
+      - name: Preserve import backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibrant-sql-beginner-course-backup
+          path: course-content/09-sql-for-beginners/build/backups/
+          if-no-files-found: ignore
+          retention-days: 30

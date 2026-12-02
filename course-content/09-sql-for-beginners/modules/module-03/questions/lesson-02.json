@@ -1,0 +1,57 @@
+[
+  {
+    "type": "multiple_choice",
+    "prompt": "What is the main idea of Select More Than One Column?",
+    "options": [
+      "Separate column names with commas. Choose only the information needed for the task.",
+      "It shuts down the database.",
+      "It changes the computer's operating system."
+    ],
+    "answer": "Separate column names with commas. Choose only the information needed for the task.",
+    "hint": "Think about the lesson explanation.",
+    "explanation": "Separate column names with commas. Choose only the information needed for the task.",
+    "points": 1
+  },
+  {
+    "type": "multiple_choice",
+    "prompt": "Which keyword identifies the table used by a basic SELECT query?",
+    "options": [
+      "FROM",
+      "ORDER BY",
+      "AS"
+    ],
+    "answer": "FROM",
+    "hint": "It follows the selected columns.",
+    "explanation": "FROM names the table that supplies the rows.",
+    "points": 1
+  },
+  {
+    "type": "multiple_choice",
+    "prompt": "What is a safe habit when learning SQL?",
+    "options": [
+      "Practise with sample data",
+      "Delete tables to test every query",
+      "Skip checking the result"
+    ],
+    "answer": "Practise with sample data",
+    "hint": "Use data that can be recreated.",
+    "explanation": "Sample data lets you learn without risking important information.",
+    "points": 1
+  },
+  {
+    "type": "true_false",
+    "prompt": "SQL queries should be read and understood before they are run.",
+    "answer": true,
+    "hint": "Understanding a query helps you predict its effect.",
+    "explanation": "Read the statement and check its target tables and conditions first.",
+    "points": 1
+  },
+  {
+    "type": "short_answer",
+    "prompt": "Name one thing you learned about Select More Than One Column.",
+    "answer": "A response that accurately explains the lesson's main idea.",
+    "hint": "Use one or two sentences in your own words.",
+    "explanation": "The goal is to explain the concept clearly, not simply memorize a keyword.",
+    "points": 1
+  }
+]
