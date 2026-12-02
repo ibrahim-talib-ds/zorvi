@@ -76,10 +76,11 @@ def main():
             errors.append(f"{title}: lesson content is unexpectedly short")
         if markdown.count("```") % 2:
             errors.append(f"{title}: unbalanced fenced code blocks")
-        if not markdown.startswith("# Lesson "):
-            errors.append(f"{title}: missing lesson title heading")
-        if "## Learning objectives" not in markdown or "## Completion criteria" not in markdown:
-            errors.append(f"{title}: required learning objectives/completion criteria section missing")
+        if not markdown.startswith("# ") or markdown.startswith("# Lesson "):
+            errors.append(f"{title}: use a clean title heading without an automatic lesson number")
+        for section in ("## Introduction", "## Key Takeaways", "## What's Next?"):
+            if section not in markdown:
+                errors.append(f"{title}: required lesson section missing: {section}")
 
         slug = item["slug"]
         questions = question_data.get("questions_by_lesson", {}).get(slug, [])
@@ -103,8 +104,13 @@ def main():
             "duration_minutes": item["duration_minutes"],
             "is_free_preview": bool(item.get("free_preview_candidate", False)),
             "content_markdown": markdown,
-            "code_example": None,
-            "exercise": None,
+            "code_example": ({
+                "language": item.get("code_language", "text"),
+                "filename": "terminal-commands.txt" if item.get("code_language") == "text" else "commands.sh",
+                "code": item.get("code_example", ""),
+                "supporting_files": [],
+            } if item.get("code_example") else None),
+            "exercise": item.get("exercise"),
             "practical_examples": examples,
             "practice_questions": questions,
         })
