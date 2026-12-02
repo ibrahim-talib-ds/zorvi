@@ -193,13 +193,15 @@ def main():
         if actual is None:
             failures.append(f"Missing module: {spec['title']}")
             continue
-        actual_lessons = unique(actual.get("lessons") or [], "lesson")
+        actual_lessons = actual.get("lessons") or []
         if len(actual_lessons) != len(lessons):
             failures.append(f"Wrong lesson count in {spec['title']}: expected {len(lessons)}, found {len(actual_lessons)}")
-        for _, lesson_spec, _ in lessons:
-            saved = actual_lessons.get(key(lesson_spec["title"]))
+        for lesson_index, lesson_spec, _ in lessons:
+            saved = next((item for item in actual_lessons if item.get("sort_order") == lesson_index), None)
             if saved is None:
-                failures.append(f"Missing lesson: {lesson_spec['title']}")
+                saved = next((item for item in actual_lessons if key(item.get("title", "")) == key(lesson_spec["title"])), None)
+            if saved is None:
+                failures.append(f"Missing lesson at position {lesson_index}: {lesson_spec['title']}")
             elif (saved.get("title") != lesson_spec["title"]
                   or saved.get("content_markdown") != lesson_spec["content_markdown"]
                   or saved.get("description") != lesson_spec["description"]):
