@@ -128,11 +128,15 @@ def main():
             if len(items) > 1:
                 print(f"WARNING duplicate existing lesson title in {spec['title']}: {title_key}")
                 for item in items:
-                    print(f"  existing id={item.get('id')} sort_order={item.get('sort_order')} created_at={item.get('created_at')} title={item.get('title')}")
+                    content=item.get("content_markdown") or ""
+                    print(f"  existing id={item.get('id')} sort_order={item.get('sort_order')} created_at={item.get('created_at')} content_chars={len(content)} title={item.get('title')}")
+                    print(f"    content_start={content[:180]!r}")
         if len(existing_list) != 4:
             print(f"WARNING existing lesson record count in {spec['title']}: {len(existing_list)}")
             for item in existing_list:
-                print(f"  existing id={item.get('id')} sort_order={item.get('sort_order')} created_at={item.get('created_at')} title={item.get('title')}")
+                content=item.get("content_markdown") or ""
+                print(f"  existing id={item.get('id')} sort_order={item.get('sort_order')} created_at={item.get('created_at')} content_chars={len(content)} title={item.get('title')}")
+                print(f"    content_start={content[:180]!r}")
         lessons = []
         for lesson_index, lesson in enumerate(spec["lessons"], start=1):
             # Match by position first. Some new titles intentionally reuse an old
