@@ -1181,3 +1181,73 @@ html.light [role="dialog"][aria-label="Application navigation"] > button[aria-la
   background: #F0EBE8 !important;
   color: #29241F !important;
 }
+
+/* ===== Refined light theme: richer contrast, soft violet depth =====
+   Keep the warm paper character, but give the canvas and surfaces clearer
+   separation. Violet is reserved for brand moments and active controls. */
+html.light {
+  --bg-deep: #EEEAF3;
+  --bg-base: #F5F1F8;
+  --bg-surface: #FFFDFF;
+  --bg-elevated: #F2EDF8;
+  --bg-border: #D8CDE7;
+  --text-primary: #241D30;
+  --text-secondary: #51465F;
+  --text-muted: #716780;
+  --brand: #5630B5;
+  --brand-bright: #6842CF;
+  --brand-subtle: #8061E0;
+}
+html.light body {
+  background-color: #EEEAF3;
+  background-image:
+    radial-gradient(ellipse at 12% 4%, rgba(120, 83, 196, 0.13) 0%, transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(153, 116, 211, 0.10) 0%, transparent 30%),
+    linear-gradient(145deg, #F4F0F8 0%, #ECE7F2 52%, #F5F0F7 100%);
+  background-attachment: fixed;
+}
+html.light .bg-bg-deep {
+  background-color: #EEEAF3 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 4%, rgba(120, 83, 196, 0.11) 0%, transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(153, 116, 211, 0.09) 0%, transparent 30%),
+    linear-gradient(145deg, #F4F0F8 0%, #ECE7F2 52%, #F5F0F7 100%) !important;
+}
+html.light main.bg-bg-surface {
+  background-color: transparent !important;
+  background-image: linear-gradient(180deg, rgba(255,253,255,0.40), rgba(255,253,255,0.10)) !important;
+}
+html.light header,
+html.light [data-app-header] {
+  border-color: #D8CDE7 !important;
+}
+html.light aside[aria-label="Application sidebar"],
+html.light [role="dialog"][aria-label="Application navigation"] {
+  background-color: #F8F4FC !important;
+  background-image: linear-gradient(165deg, #FBF8FF 0%, #F0EAF8 100%) !important;
+  border-color: #D3C5E7 !important;
+  box-shadow: 0 16px 38px rgba(61, 40, 94, 0.15), 0 2px 8px rgba(61, 40, 94, 0.06) !important;
+}
+html.light #app-sidebar-nav a[aria-current="page"] {
+  color: #43218F !important;
+  background: linear-gradient(100deg, #E5D9F8 0%, #F0E9FB 100%) !important;
+  box-shadow: inset 3px 0 0 #6842CF, 0 2px 8px rgba(86, 48, 181, 0.10) !important;
+}
+html.light #app-sidebar-nav a:not([aria-current="page"]):hover,
+html.light #app-sidebar-nav a:not([aria-current="page"]):focus-visible {
+  color: #43218F !important;
+  background: #EEE7F8 !important;
+}
+/* Crisp, quiet card edges: avoid heavy shadows and visual clutter. */
+html.light main .rounded-xl.border,
+html.light main .rounded-2xl.border,
+html.light main .rounded-\[18px\].border {
+  border-color: #DED5E9;
+}
+/* Make brand actions legible without turning every element purple. */
+html.light main button[class*="bg-[#7559E8]"],
+html.light main a[class*="bg-[#7559E8]"],
+html.light main button[class*="bg-brand"] {
+  box-shadow: 0 3px 10px rgba(86, 48, 181, 0.18);
+}
+/* ===== End refined light theme ===== */
