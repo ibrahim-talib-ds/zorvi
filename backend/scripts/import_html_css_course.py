@@ -235,7 +235,7 @@ def main():
         verified = api(base, token, f"/admin/courses/{course['id']}", "PATCH", {"status": "published"})
     print("SUCCESS — all HTML and CSS modules and lessons verified from the API.")
     print(f"Course status: {verified.get('status')}")
-    print("No existing modules or lessons were deleted.")
+    print("No modules were deleted. Only identical duplicate lesson rows explicitly allowed by the cleanup flag were removed.")
 
 if __name__ == "__main__":
     try:
