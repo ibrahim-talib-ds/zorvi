@@ -185,7 +185,7 @@ function ErrorBox({ onRetry }: { onRetry: () => void }) {
 function CardSkeleton() {
   return (
     <div className="ibrant-compact-card animate-pulse rounded-2xl border border-white/5 bg-white/[0.03] p-3" aria-busy="true">
-      <div className="aspect-[4/3] rounded-xl bg-white/[0.04]" />
+      <div className="aspect-[16/10] rounded-xl bg-white/[0.04]" />
       <div className="mt-4 h-4 w-3/4 rounded bg-white/[0.04]" />
       <div className="mt-2 h-3 w-full rounded bg-white/[0.04]" />
       <div className="mt-1 h-3 w-2/3 rounded bg-white/[0.04]" />
@@ -352,7 +352,7 @@ function CourseCard({ c }: { c: Course }) {
 
   return (
     <div className="ibrant-compact-card group flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-white/[0.03] transition hover:border-[#7559E8]/40 hover:bg-white/[0.05]">
-      <div className="relative aspect-[4/3] w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#1B2347] to-[#10162E]">
+      <div className="relative aspect-[16/10] w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#1B2347] to-[#10162E]">
         <span className="font-display text-3xl font-extrabold text-[#A78BFA]/50">{initial}</span>
         {cover && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -387,7 +387,7 @@ function CourseCard({ c }: { c: Course }) {
         <h3 className="truncate text-sm font-bold text-white sm:text-base">{title}</h3>
         {desc && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#929CBD]">{desc}</p>}
 
-        <div className="mt-3 flex items-center gap-2">
+        <div className="mt-2 flex items-center gap-2">
           {instructor && (
             <>
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#7559E8] to-[#8B70FF] text-[10px] font-bold text-white">
@@ -405,7 +405,7 @@ function CourseCard({ c }: { c: Course }) {
           )}
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#7A8199]">
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#7A8199]">
           {students !== null && (
             <span className="flex items-center gap-1">
               <Users size={12} /> {fmtCompact(students)} students
@@ -442,7 +442,7 @@ function CourseCard({ c }: { c: Course }) {
 
         <Link
           href={courseHref(c)}
-          className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-[#7559E8]/20 transition hover:brightness-110"
+          className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-3 py-1.5 text-xs font-semibold text-white shadow-lg shadow-[#7559E8]/20 transition hover:brightness-110"
         >
           View Course <ArrowRight size={14} />
         </Link>

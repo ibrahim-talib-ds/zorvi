@@ -183,7 +183,7 @@ function GridError({ onRetry }: { onRetry: () => void }) {
 function CardSkeleton() {
   return (
     <div className="ibrant-compact-card animate-pulse rounded-2xl border border-white/5 bg-white/[0.03] p-3" aria-busy="true">
-      <div className="aspect-[4/3] rounded-xl bg-white/[0.04]" />
+      <div className="aspect-[16/10] rounded-xl bg-white/[0.04]" />
       <div className="mt-4 h-4 w-3/4 rounded bg-white/[0.04]" />
       <div className="mt-2 h-3 w-2/3 rounded bg-white/[0.04]" />
       <div className="mt-4 h-9 rounded-lg bg-white/[0.04]" />
@@ -213,7 +213,7 @@ function ItemCard({ x, href, ctaLabel }: { x: Item; href: string; ctaLabel: stri
 
   return (
     <div className="ibrant-compact-card group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[.08] bg-white/[.025] transition duration-300 hover:-translate-y-1 hover:border-[#8B70FF]/40 hover:bg-white/[.045] hover:shadow-xl hover:shadow-black/20">
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-[#202951] via-[#171D39] to-[#10162E]">
+      <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-gradient-to-br from-[#202951] via-[#171D39] to-[#10162E]">
         <span className="font-display text-3xl font-extrabold text-[#A78BFA]/50">{initial}</span>
         {cover && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -237,10 +237,10 @@ function ItemCard({ x, href, ctaLabel }: { x: Item; href: string; ctaLabel: stri
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3">
         <h3 className="line-clamp-2 min-h-10 text-sm font-bold leading-5 text-white sm:text-[15px]">{title}</h3>
-        <p className="mt-1.5 line-clamp-2 min-h-9 text-xs leading-[1.15rem] text-[#929CBD]">{desc || "Explore the details and discover what you can create."}</p>
-        <div className="mt-3 flex items-center gap-2">
+        <p className="mt-1 line-clamp-2 min-h-8 text-xs leading-[1.15rem] text-[#929CBD]">{desc || "Explore the details and discover what you can create."}</p>
+        <div className="mt-2 flex items-center gap-2">
           {person && (
             <>
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#7559E8] to-[#8B70FF] text-[10px] font-bold text-white">
@@ -257,7 +257,7 @@ function ItemCard({ x, href, ctaLabel }: { x: Item; href: string; ctaLabel: stri
             </span>
           )}
         </div>
-        <div className="mt-3 flex items-center justify-between">
+        <div className="mt-2 flex items-center justify-between">
           {categoryOf(x) && (
             <span className="max-w-[58%] truncate rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[#929CBD]">
               {categoryOf(x)}
@@ -278,7 +278,7 @@ function ItemCard({ x, href, ctaLabel }: { x: Item; href: string; ctaLabel: stri
         </div>
         <Link
           href={href}
-          className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#8B70FF]/20 bg-[#7559E8]/15 px-3 py-2.5 text-xs font-semibold text-[#D7CEFF] transition group-hover:border-[#8B70FF]/50 group-hover:bg-gradient-to-r group-hover:from-[#7559E8] group-hover:to-[#8B70FF] group-hover:text-white"
+          className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#8B70FF]/20 bg-[#7559E8]/15 px-3 py-1.5 text-xs font-semibold text-[#D7CEFF] transition group-hover:border-[#8B70FF]/50 group-hover:bg-gradient-to-r group-hover:from-[#7559E8] group-hover:to-[#8B70FF] group-hover:text-white"
         >
           {ctaLabel} <ArrowRight size={14} />
         </Link>

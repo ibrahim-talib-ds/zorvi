@@ -183,7 +183,7 @@ function ProductCard({ product }: { product: Product }) {
   return (
     <div className="ibrant-compact-card group flex flex-col rounded-xl border border-white/5 bg-white/[0.02] overflow-hidden hover:border-[#7559E8]/40 hover:bg-white/[0.04] transition">
       {/* Cover image + demo overlay */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#171B33] to-[#0B0F1D]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#171B33] to-[#0B0F1D]">
         <Link href={`/marketplace/${product.slug}`}>
           {product.cover_image_url ? (
             <img
@@ -225,7 +225,7 @@ function ProductCard({ product }: { product: Product }) {
         )}
       </div>
 
-      <Link href={`/marketplace/${product.slug}`} className="p-3 flex flex-col flex-1">
+      <Link href={`/marketplace/${product.slug}`} className="p-3 flex flex-col flex-1 min-h-0">
         <span className={`self-start inline-block rounded text-[8px] font-semibold uppercase tracking-wider px-1.5 py-0.5 border mb-2 ${DIFFICULTY_COLORS[product.difficulty] || DIFFICULTY_COLORS.beginner}`}>
           {product.difficulty}
         </span>
@@ -234,23 +234,23 @@ function ProductCard({ product }: { product: Product }) {
           {product.title}
         </h3>
 
-        <p className="text-[11px] text-[#B7BDD0] mb-2 line-clamp-2 flex-1">
+        <p className="text-[11px] text-[#B7BDD0] mb-1 line-clamp-2 flex-1">
           {product.short_description}
         </p>
 
         {product.creator_name && (
-          <div className="flex items-center gap-1.5 mb-2">
+          <div className="flex items-center gap-1.5 mb-1">
             <Avatar name={product.creator_name} size={16} />
             <span className="text-[9px] text-[#7A8199] truncate">{product.creator_name}</span>
           </div>
         )}
 
-        <div className="flex items-center gap-0.5 mb-2">
+        <div className="flex items-center gap-0.5 mb-1">
           <Star size={9} className="fill-[#F5A623] text-[#F5A623]" />
           <span className="text-[9px] text-[#7A8199]">5.0 (New)</span>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-white/5 mt-auto">
+        <div className="flex items-center justify-between pt-1.5 border-t border-white/5 mt-auto">
           <div>
             <p className="text-[8px] text-[#7A8199] font-mono uppercase tracking-wider">From</p>
             <p className="text-xs font-bold text-white">
