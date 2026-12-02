@@ -1,74 +1,74 @@
 {
-  "lesson_slug": "01-02-html-elements-tags-and-attributes",
+  "lesson_slug": "02-the-doctype-and-html-element",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best explains html elements, tags, and attributes?",
+      "prompt": "Which statement is correct?",
       "options": [
-        "An element is a complete piece of HTML. Tags mark its start and end. Attributes add information to an element.",
-        "It is a tool that replaces both HTML and CSS.",
-        "It only changes the browser window size.",
-        "It is not used when building websites."
+        "Understand the doctype instruction and the html element that contains the whole page.",
+        "This part is only used to decorate a page.",
+        "This part replaces the browser.",
+        "This part is not used in an HTML document."
       ],
-      "answer": "An element is a complete piece of HTML. Tags mark its start and end. Attributes add information to an element.",
-      "explanation": "HTML Elements, Tags, and Attributes: An element is a complete piece of HTML. Tags mark its start and end. Attributes add information to an element. This is the central idea to remember.",
-      "hint": "Choose the option that describes the real purpose of this topic.",
+      "answer": "Understand the doctype instruction and the html element that contains the whole page.",
+      "explanation": "Look at the first line: <!doctype html>. This is called the doctype declaration. It tells the browser that this page uses modern HTML. Write it once, at the very top of the file. It is not a normal HTML element, so it does not need a closing tag.\n\nThe next line is <html lang=\"en\">. This is the opening html tag. The html element is the outside container for the whole page. All the page's HTML elements will be written inside it.\n\nThe last line is </html>. This is the closing html tag. The forward slash means that the element is finished.\n\nYou can see one new detail: lang=\"en\". This is an attribute. An attribute gives extra information about an element. Here, lang tells the browser the language of the page. Use en for English. For a Tajik-language page, use tg.",
+      "hint": "Think about the job this lesson teaches.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is the best way to practise html elements, tags, and attributes?",
+      "prompt": "Where should you put the code taught in this lesson?",
       "options": [
-        "Build the small example, save it, and test it in a browser.",
-        "Memorise the code without running it.",
-        "Change many unrelated parts at the same time.",
-        "Skip the example and guess the result."
+        "Follow the location shown in the lesson example.",
+        "Put every tag at the top before the doctype.",
+        "Put all HTML inside the title element.",
+        "Put all content after the closing html tag."
       ],
-      "answer": "Build the small example, save it, and test it in a browser.",
-      "explanation": "Hands-on practice shows what the code does and helps you find mistakes.",
-      "hint": "Think about a repeatable way to see the result.",
+      "answer": "Follow the location shown in the lesson example.",
+      "explanation": "Read the example from top to bottom. First the browser sees the doctype. Then the html element starts. The lang attribute says the page language is English. At the bottom, the html element closes. The opening and closing tags make a container.",
+      "hint": "Look at which element contains the new part.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which mistake should you avoid while learning html elements, tags, and attributes?",
+      "prompt": "What should you do after editing the HTML file?",
       "options": [
-        "Using the correct element or property for its purpose.",
-        "Checking the spelling and file path.",
-        "Using unclear or incorrect syntax and not checking the result.",
-        "Testing one change at a time."
+        "Save it and refresh the browser.",
+        "Close the editor without saving.",
+        "Rename it to a text file.",
+        "Delete the opening tags."
       ],
-      "answer": "Using unclear or incorrect syntax and not checking the result.",
-      "explanation": "Incorrect spelling, syntax, and file paths are common causes of problems. Check them carefully.",
-      "hint": "Choose the action that makes errors harder to find.",
+      "answer": "Save it and refresh the browser.",
+      "explanation": "The browser displays the saved file. Refresh to see your latest changes.",
+      "hint": "The browser needs to load the updated file.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you verify an example about html elements, tags, and attributes?",
+      "prompt": "Which is a useful first check when the page does not look right?",
       "options": [
-        "Save the files, open or refresh the page, and inspect the result.",
-        "Assume it works because the code looks familiar.",
-        "Delete the browser and start again.",
-        "Only change the file name."
+        "Check spelling, tag order, and matching opening and closing tags.",
+        "Add random tags until the page changes.",
+        "Remove the doctype.",
+        "Ignore the result."
       ],
-      "answer": "Save the files, open or refresh the page, and inspect the result.",
-      "explanation": "A browser check confirms whether the page behaves and appears as expected.",
-      "hint": "The browser is where you can see the web page.",
+      "answer": "Check spelling, tag order, and matching opening and closing tags.",
+      "explanation": "Do not put the doctype after the html opening tag. Do not write a closing doctype. Do not forget the slash in </html>. Keep all page elements between the opening and closing html tags.",
+      "hint": "Check the exact code you typed.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "After completing html elements, tags, and attributes, what should you do next?",
+      "prompt": "How can you check that you understand this lesson?",
       "options": [
-        "Repeat the task with your own content and explain the result.",
-        "Forget the example immediately.",
-        "Copy a large project without understanding it.",
-        "Avoid testing on different content."
+        "Make the example with your own text and explain what each new part does.",
+        "Memorise the example without opening it.",
+        "Skip the practice task.",
+        "Copy code from another website without reading it."
       ],
-      "answer": "Repeat the task with your own content and explain the result.",
-      "explanation": "Changing the example and explaining it in your own words helps turn the idea into a practical skill.",
-      "hint": "Choose the step that proves you can use the idea independently.",
+      "answer": "Make the example with your own text and explain what each new part does.",
+      "explanation": "You understand the idea when you can use it yourself and explain the result.",
+      "hint": "Choose the action that shows independent understanding.",
       "points": 1
     }
   ]

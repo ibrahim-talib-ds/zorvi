@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Accessibility means making a website usable by people with different needs. Good headings, labels, alt text, and keyboard-friendly links are a strong start.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Accessibility Basics and Meaningful HTML",
-    "instructions": "Review a page and improve its heading order, image alt text, and form labels.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Review your portfolio. Check the heading order, add useful alt text to informative images, connect labels to form fields, and test the links by using the Tab and Enter keys.",
+    "expected_answer": "A good review fixes heading order, adds accurate alt descriptions, connects every label to its input, and ensures each link can receive keyboard focus. A button should perform an action."
   }
 }

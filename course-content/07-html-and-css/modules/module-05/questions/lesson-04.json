@@ -3,72 +3,72 @@
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best explains fonts, text, and readability?",
+      "prompt": "Which statement best describes the topic in this lesson?",
       "options": [
         "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
-        "It is a tool that replaces both HTML and CSS.",
-        "It only changes the browser window size.",
-        "It is not used when building websites."
+        "It is used only to change the browser tab.",
+        "It replaces all other HTML and CSS elements.",
+        "It is not used when building a website."
       ],
       "answer": "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
-      "explanation": "Fonts, Text, and Readability: Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width. This is the central idea to remember.",
-      "hint": "Choose the option that describes the real purpose of this topic.",
+      "explanation": "Typography is the way text looks on a page. Good typography makes information easier to read. Font family, size, weight, line height, and text width all affect reading comfort.",
+      "hint": "Think about the real job this element or CSS rule performs.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is the best way to practise fonts, text, and readability?",
+      "prompt": "Which approach should you follow when writing this code?",
       "options": [
-        "Build the small example, save it, and test it in a browser.",
-        "Memorise the code without running it.",
-        "Change many unrelated parts at the same time.",
-        "Skip the example and guess the result."
+        "Follow the steps and keep the elements or rules in the correct place.",
+        "Put the code anywhere in the document.",
+        "Remove the opening and closing structure.",
+        "Change many unrelated things at once."
       ],
-      "answer": "Build the small example, save it, and test it in a browser.",
-      "explanation": "Hands-on practice shows what the code does and helps you find mistakes.",
-      "hint": "Think about a repeatable way to see the result.",
+      "answer": "Follow the steps and keep the elements or rules in the correct place.",
+      "explanation": "Choose a clear font and include a fallback. Use a larger size for main headings than paragraphs. Line height controls the space between lines. A comfortable paragraph line height is often around 1.5 or 1.6. A maximum text width can stop long lines from becoming difficult to follow.",
+      "hint": "Look at the order and the parent element in the example.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which mistake should you avoid while learning fonts, text, and readability?",
+      "prompt": "What is a useful first check when the example does not work?",
       "options": [
-        "Using the correct element or property for its purpose.",
-        "Checking the spelling and file path.",
-        "Using unclear or incorrect syntax and not checking the result.",
-        "Testing one change at a time."
+        "Check spelling, matching names, syntax, and file paths.",
+        "Delete the whole project.",
+        "Ignore the browser and continue.",
+        "Add unrelated code."
       ],
-      "answer": "Using unclear or incorrect syntax and not checking the result.",
-      "explanation": "Incorrect spelling, syntax, and file paths are common causes of problems. Check them carefully.",
-      "hint": "Choose the action that makes errors harder to find.",
+      "answer": "Check spelling, matching names, syntax, and file paths.",
+      "explanation": "Do not use many different fonts without a reason. Do not use very long lines or tiny text. Make sure the text colour is easy to read against its background.",
+      "hint": "Start by checking the exact characters you typed.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you verify an example about fonts, text, and readability?",
+      "prompt": "How should you test your work?",
       "options": [
-        "Save the files, open or refresh the page, and inspect the result.",
-        "Assume it works because the code looks familiar.",
-        "Delete the browser and start again.",
-        "Only change the file name."
+        "Save the file and check the result in a browser at more than one screen size when relevant.",
+        "Assume the code works because it looks familiar.",
+        "Only read the file name.",
+        "Do not refresh the browser."
       ],
-      "answer": "Save the files, open or refresh the page, and inspect the result.",
-      "explanation": "A browser check confirms whether the page behaves and appears as expected.",
-      "hint": "The browser is where you can see the web page.",
+      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
+      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
+      "hint": "Think about where the visitor sees the result.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "After completing fonts, text, and readability, what should you do next?",
+      "prompt": "What shows that you understand this lesson?",
       "options": [
-        "Repeat the task with your own content and explain the result.",
-        "Forget the example immediately.",
-        "Copy a large project without understanding it.",
-        "Avoid testing on different content."
+        "You can make the example with your own content and explain the result.",
+        "You can repeat the title from memory.",
+        "You copied the example without testing it.",
+        "You skipped the practice."
       ],
-      "answer": "Repeat the task with your own content and explain the result.",
-      "explanation": "Changing the example and explaining it in your own words helps turn the idea into a practical skill.",
-      "hint": "Choose the step that proves you can use the idea independently.",
+      "answer": "You can make the example with your own content and explain the result.",
+      "explanation": "Independent practice is stronger evidence of understanding than copying.",
+      "hint": "Choose the option that requires you to use the skill yourself.",
       "points": 1
     }
   ]

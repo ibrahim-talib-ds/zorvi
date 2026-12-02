@@ -2,39 +2,39 @@
   "lesson_slug": "08-03-responsive-images-and-fluid-layouts",
   "examples": [
     {
-      "title": "Start with the lesson pattern",
-      "explanation": "Use this short example as your starting point. Save it and test it.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">\n<div class=\"card\">\n  <h1>Welcome</h1>\n  <p>Practise HTML and CSS.</p>\n</div>",
-      "language": "html",
-      "expected_output": "A valid HTML fragment or page structure appears in the browser."
-    },
-    {
-      "title": "Add a stylesheet",
-      "explanation": "Connect a separate CSS file from the document head.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
-      "language": "html",
-      "expected_output": "The browser loads styles.css when the path is correct."
-    },
-    {
-      "title": "Use a readable CSS rule",
-      "explanation": "A selector chooses an element and declarations set its style.",
+      "title": "Worked example",
+      "explanation": "Use max-width: 100% so an image cannot grow wider than its parent. Use height: auto to keep the image's proportions. A centred container can use a percentage width and a maximum width. This gives the page room on small screens but stops lines from becoming too wide on large screens.",
       "code": "img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n.container {\n  width: min(100% - 2rem, 1100px);\n  margin-inline: auto;\n}",
       "language": "css",
-      "expected_output": "The selected content receives the declared styles."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Keep a useful page title",
-      "explanation": "A title describes the page in the browser tab.",
-      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
-      "language": "html",
-      "expected_output": "The browser tab displays My Practice Page."
+      "title": "Worked example",
+      "explanation": "Use max-width: 100% so an image cannot grow wider than its parent. Use height: auto to keep the image's proportions. A centred container can use a percentage width and a maximum width. This gives the page room on small screens but stops lines from becoming too wide on large screens.",
+      "code": "img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n.container {\n  width: min(100% - 2rem, 1100px);\n  margin-inline: auto;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Practise and verify",
-      "explanation": "Make one small change, save, refresh, and compare the result.",
-      "code": "Make all images responsive and center the main page container.",
-      "language": "text",
-      "expected_output": "You can explain what you changed and what happened."
+      "title": "Worked example",
+      "explanation": "Use max-width: 100% so an image cannot grow wider than its parent. Use height: auto to keep the image's proportions. A centred container can use a percentage width and a maximum width. This gives the page room on small screens but stops lines from becoming too wide on large screens.",
+      "code": "img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n.container {\n  width: min(100% - 2rem, 1100px);\n  margin-inline: auto;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Use max-width: 100% so an image cannot grow wider than its parent. Use height: auto to keep the image's proportions. A centred container can use a percentage width and a maximum width. This gives the page room on small screens but stops lines from becoming too wide on large screens.",
+      "code": "img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n.container {\n  width: min(100% - 2rem, 1100px);\n  margin-inline: auto;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Use max-width: 100% so an image cannot grow wider than its parent. Use height: auto to keep the image's proportions. A centred container can use a percentage width and a maximum width. This gives the page room on small screens but stops lines from becoming too wide on large screens.",
+      "code": "img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n.container {\n  width: min(100% - 2rem, 1100px);\n  margin-inline: auto;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     }
   ]
 }

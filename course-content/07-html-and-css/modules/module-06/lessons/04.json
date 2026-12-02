@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Visual details help users understand components. Use borders, backgrounds, and shadows with restraint and provide clear focus styles.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Borders, Backgrounds, Shadows, and States",
-    "instructions": "Style a button with a clear hover and keyboard-focus state.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Create a button with a background colour, readable text, rounded corners, and padding. Add a hover style and a visible focus outline. Test it with a mouse and with the Tab key.",
+    "expected_answer": "Use .button:hover for the mouse state and .button:focus-visible for keyboard focus. Keep a clear outline so keyboard users can see the active control."
   }
 }

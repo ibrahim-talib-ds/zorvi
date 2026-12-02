@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "The a element creates a link. The href attribute tells the browser where the link goes. Use clear link text.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Links and Navigation",
-    "instructions": "Create navigation links to three pages in a small website.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Make three pages named index.html, about.html, and contact.html. Add links between them. Add a nav section to index.html with links named Home, About, and Contact.",
+    "expected_answer": "Use href=\"about.html\" for the About page and href=\"contact.html\" for the Contact page. The link text should describe the destination. Keep all three files in the same folder for this exercise."
   }
 }

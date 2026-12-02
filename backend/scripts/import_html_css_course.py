@@ -107,10 +107,16 @@ def main():
     creates = updates = 0
     for index, spec in enumerate(data["modules"], start=1):
         existing = modules.get(key(spec["title"]))
-        existing_lessons = unique((existing or {}).get("lessons") or [], "lesson")
+        existing_list = (existing or {}).get("lessons") or []
+        existing_lessons = unique(existing_list, "lesson")
         lessons = []
         for lesson_index, lesson in enumerate(spec["lessons"], start=1):
             match = existing_lessons.get(key(lesson["title"]))
+            if match is None:
+                # The first beginner rewrite changes lesson titles. Reuse the
+                # existing lesson at the same position instead of creating a
+                # duplicate; the PATCH below updates its title and content.
+                match = next((item for item in existing_list if item.get("sort_order") == lesson_index), None)
             lessons.append((lesson_index, lesson, match))
             if match:
                 updates += 1
@@ -154,6 +160,7 @@ def main():
                 "description", "content_markdown", "code_example", "code_language",
                 "exercise", "practical_examples", "practice_questions", "duration_minutes",
             ) if field in lesson_spec}
+            payload["title"] = lesson_spec["title"]
             payload["sort_order"] = lesson_index
             if existing:
                 api(base, token, f"/admin/lessons/{existing['id']}", "PATCH", payload)
@@ -178,7 +185,9 @@ def main():
             saved = actual_lessons.get(key(lesson_spec["title"]))
             if saved is None:
                 failures.append(f"Missing lesson: {lesson_spec['title']}")
-            elif not saved.get("content_markdown") or saved.get("description") != lesson_spec["description"]:
+            elif (saved.get("title") != lesson_spec["title"]
+                  or saved.get("content_markdown") != lesson_spec["content_markdown"]
+                  or saved.get("description") != lesson_spec["description"]):
                 failures.append(f"Lesson content verification failed: {lesson_spec['title']}")
     if failures:
         raise SystemExit("Read-back verification failed:\n- " + "\n- ".join(failures))

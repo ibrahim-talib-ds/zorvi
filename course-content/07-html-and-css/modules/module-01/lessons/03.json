@@ -1,22 +1,22 @@
 {
   "lesson_number": 3,
-  "slug": "01-03-the-correct-html-document-structure",
-  "title": "The Correct HTML Document Structure",
-  "description": "A valid page has a doctype, html, head, and body. The head stores page information; the body contains visible content.",
-  "duration_minutes": 45,
+  "slug": "03-the-head-and-title-elements",
+  "title": "The HEAD and TITLE Elements",
+  "description": "Add the head section and give your page a name in the browser tab.",
+  "duration_minutes": 20,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "A valid page has a doctype, html, head, and body. The head stores page information; the body contains visible content.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Add the head section and give your page a name in the browser tab.",
+    "Read the code example and explain its parts.",
+    "Complete the task and check it in a browser."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About Me</title>\n</head>\n<body>\n  <h1>About Me</h1>\n</body>\n</html>",
+  "code_example": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
   "exercise": {
     "type": "written",
-    "title": "Practice: The Correct HTML Document Structure",
-    "instructions": "Build a valid document and set its title to your name.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "title": "Practice: The HEAD and TITLE Elements",
+    "instructions": "Add head and title to your file. Set the title text to My First HTML Page. Save and look at the browser tab. Change the title to About Me and refresh.",
+    "expected_answer": "The head element must be inside html. The title element must be inside head. The browser tab should show the text between the title tags."
   }
 }

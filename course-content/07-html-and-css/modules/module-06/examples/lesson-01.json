@@ -2,39 +2,39 @@
   "lesson_slug": "06-01-the-css-box-model",
   "examples": [
     {
-      "title": "Start with the lesson pattern",
-      "explanation": "Use this short example as your starting point. Save it and test it.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">\n<div class=\"card\">\n  <h1>Welcome</h1>\n  <p>Practise HTML and CSS.</p>\n</div>",
-      "language": "html",
-      "expected_output": "A valid HTML fragment or page structure appears in the browser."
-    },
-    {
-      "title": "Add a stylesheet",
-      "explanation": "Connect a separate CSS file from the document head.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
-      "language": "html",
-      "expected_output": "The browser loads styles.css when the path is correct."
-    },
-    {
-      "title": "Use a readable CSS rule",
-      "explanation": "A selector chooses an element and declarations set its style.",
+      "title": "Worked example",
+      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
       "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
       "language": "css",
-      "expected_output": "The selected content receives the declared styles."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Keep a useful page title",
-      "explanation": "A title describes the page in the browser tab.",
-      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
-      "language": "html",
-      "expected_output": "The browser tab displays My Practice Page."
+      "title": "Worked example",
+      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
+      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Practise and verify",
-      "explanation": "Make one small change, save, refresh, and compare the result.",
-      "code": "Draw the four box-model layers for a card and change their values.",
-      "language": "text",
-      "expected_output": "You can explain what you changed and what happened."
+      "title": "Worked example",
+      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
+      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
+      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
+      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     }
   ]
 }

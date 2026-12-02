@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "A form groups controls used to collect information. Every input should have a label so users know what to enter.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Form Basics and Labels",
-    "instructions": "Create a contact form with name and email fields.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Build a contact form with a name field, an email field, and a Send button. Connect each label to its field. Give each input a different id and a useful name.",
+    "expected_answer": "Use form, label, input, and button. Match label for=\"name\" with input id=\"name\". Match label for=\"email\" with input id=\"email\". Give the button type=\"submit\"."
   }
 }

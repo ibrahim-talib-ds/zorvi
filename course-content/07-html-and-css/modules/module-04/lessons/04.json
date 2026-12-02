@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: HTML Tables for Real Data",
-    "instructions": "Create a timetable with a caption, column headings, and three data rows.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Create a weekly study timetable with a caption, three column headings, and at least three data rows. Use th for the headings and td for the timetable values.",
+    "expected_answer": "Use table, caption, thead, tbody, tr, th, and td. Keep each row's number of cells consistent so the columns line up."
   }
 }

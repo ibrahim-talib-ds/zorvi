@@ -2,39 +2,39 @@
   "lesson_slug": "03-01-semantic-elements-header-nav-main-and-footer",
   "examples": [
     {
-      "title": "Start with the lesson pattern",
-      "explanation": "Use this short example as your starting point. Save it and test it.",
+      "title": "Worked example",
+      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
       "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
       "language": "html",
-      "expected_output": "A valid HTML fragment or page structure appears in the browser."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Add a stylesheet",
-      "explanation": "Connect a separate CSS file from the document head.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "title": "Worked example",
+      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
+      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
       "language": "html",
-      "expected_output": "The browser loads styles.css when the path is correct."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Use a readable CSS rule",
-      "explanation": "A selector chooses an element and declarations set its style.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  color: #263238;\n}\n.card {\n  padding: 1rem;\n  border: 1px solid #d8dee8;\n  border-radius: 0.5rem;\n}",
-      "language": "css",
-      "expected_output": "The selected content receives the declared styles."
-    },
-    {
-      "title": "Keep a useful page title",
-      "explanation": "A title describes the page in the browser tab.",
-      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
+      "title": "Worked example",
+      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
+      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
       "language": "html",
-      "expected_output": "The browser tab displays My Practice Page."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Practise and verify",
-      "explanation": "Make one small change, save, refresh, and compare the result.",
-      "code": "Build a page using header, nav, main, and footer.",
-      "language": "text",
-      "expected_output": "You can explain what you changed and what happened."
+      "title": "Worked example",
+      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
+      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
+      "language": "html",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
+      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
+      "language": "html",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     }
   ]
 }

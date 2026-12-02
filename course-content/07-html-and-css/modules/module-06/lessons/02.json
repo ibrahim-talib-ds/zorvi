@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "With border-box, the declared width includes padding and border. Overflow controls content that does not fit inside its box.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Box Sizing, Width, and Overflow",
-    "instructions": "Make a fixed-width panel fit on a narrow screen without horizontal page overflow.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Add a border-box rule for all elements. Create a container that is 90% wide and has a maximum width. Test the page at a narrow browser width.",
+    "expected_answer": "Use * { box-sizing: border-box; }. Then use .container { width: 90%; max-width: 1000px; margin: 0 auto; }."
   }
 }

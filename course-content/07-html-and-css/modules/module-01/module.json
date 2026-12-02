@@ -1,11 +1,11 @@
 {
   "module_number": 1,
   "title": "HTML Foundations",
-  "description": "Understand what HTML does and build a valid web page.",
+  "description": "Start from an empty file. Learn the basic document parts in the right order.",
   "learning_outcomes": [
-    "Explain the key ideas in html foundations.",
-    "Build and test a practical HTML or CSS example.",
-    "Find and correct common beginner mistakes."
+    "Create and open an HTML file.",
+    "Explain the doctype, html, head, title, and body parts.",
+    "Add a visible heading and paragraph to a web page."
   ],
   "assessment": {
     "type": "module_quiz",
@@ -15,10 +15,10 @@
   "lessons": [
     {
       "lesson_number": 1,
-      "slug": "01-01-how-the-web-page-works",
-      "title": "How the Web Page Works",
-      "description": "A browser reads HTML to understand page content. HTML gives content structure; CSS controls its appearance.",
-      "duration_minutes": 45,
+      "slug": "01-create-your-first-html-file",
+      "title": "Create Your First HTML File",
+      "description": "Create a folder, make an HTML file, and open it in a browser.",
+      "duration_minutes": 20,
       "content_file": "lessons/01.md",
       "metadata_file": "lessons/01.json",
       "questions_file": "questions/lesson-01.json",
@@ -26,10 +26,10 @@
     },
     {
       "lesson_number": 2,
-      "slug": "01-02-html-elements-tags-and-attributes",
-      "title": "HTML Elements, Tags, and Attributes",
-      "description": "An element is a complete piece of HTML. Tags mark its start and end. Attributes add information to an element.",
-      "duration_minutes": 45,
+      "slug": "02-the-doctype-and-html-element",
+      "title": "The DOCTYPE and HTML Element",
+      "description": "Understand the doctype instruction and the html element that contains the whole page.",
+      "duration_minutes": 20,
       "content_file": "lessons/02.md",
       "metadata_file": "lessons/02.json",
       "questions_file": "questions/lesson-02.json",
@@ -37,10 +37,10 @@
     },
     {
       "lesson_number": 3,
-      "slug": "01-03-the-correct-html-document-structure",
-      "title": "The Correct HTML Document Structure",
-      "description": "A valid page has a doctype, html, head, and body. The head stores page information; the body contains visible content.",
-      "duration_minutes": 45,
+      "slug": "03-the-head-and-title-elements",
+      "title": "The HEAD and TITLE Elements",
+      "description": "Add the head section and give your page a name in the browser tab.",
+      "duration_minutes": 20,
       "content_file": "lessons/03.md",
       "metadata_file": "lessons/03.json",
       "questions_file": "questions/lesson-03.json",
@@ -48,10 +48,10 @@
     },
     {
       "lesson_number": 4,
-      "slug": "01-04-headings-paragraphs-and-text-meaning",
-      "title": "Headings, Paragraphs, and Text Meaning",
-      "description": "Headings describe the structure of a page. Paragraphs hold blocks of text. Choose tags for meaning, not for their default size.",
-      "duration_minutes": 45,
+      "slug": "04-the-body-element-show-words-on-the-page",
+      "title": "The BODY Element: Show Words on the Page",
+      "description": "Add the body element and write your first visible heading and paragraph.",
+      "duration_minutes": 25,
       "content_file": "lessons/04.md",
       "metadata_file": "lessons/04.json",
       "questions_file": "questions/lesson-04.json",

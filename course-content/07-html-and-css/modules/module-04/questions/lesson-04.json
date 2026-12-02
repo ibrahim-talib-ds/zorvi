@@ -3,72 +3,72 @@
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best explains html tables for real data?",
+      "prompt": "Which statement best describes the topic in this lesson?",
       "options": [
         "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
-        "It is a tool that replaces both HTML and CSS.",
-        "It only changes the browser window size.",
-        "It is not used when building websites."
+        "It is used only to change the browser tab.",
+        "It replaces all other HTML and CSS elements.",
+        "It is not used when building a website."
       ],
       "answer": "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
-      "explanation": "HTML Tables for Real Data: Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column. This is the central idea to remember.",
-      "hint": "Choose the option that describes the real purpose of this topic.",
+      "explanation": "A table presents information arranged in rows and columns. Use a table for data such as a timetable or price list, not to position parts of a website. A heading cell tells visitors what a column or row means.",
+      "hint": "Think about the real job this element or CSS rule performs.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is the best way to practise html tables for real data?",
+      "prompt": "Which approach should you follow when writing this code?",
       "options": [
-        "Build the small example, save it, and test it in a browser.",
-        "Memorise the code without running it.",
-        "Change many unrelated parts at the same time.",
-        "Skip the example and guess the result."
+        "Follow the steps and keep the elements or rules in the correct place.",
+        "Put the code anywhere in the document.",
+        "Remove the opening and closing structure.",
+        "Change many unrelated things at once."
       ],
-      "answer": "Build the small example, save it, and test it in a browser.",
-      "explanation": "Hands-on practice shows what the code does and helps you find mistakes.",
-      "hint": "Think about a repeatable way to see the result.",
+      "answer": "Follow the steps and keep the elements or rules in the correct place.",
+      "explanation": "Use table to contain the data. Use caption to give the table a name. Use thead for the heading row and tbody for the data rows. Use tr for each row, th for a heading cell, and td for a normal data cell. Add scope=\"col\" to column headings to make their purpose clearer.",
+      "hint": "Look at the order and the parent element in the example.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which mistake should you avoid while learning html tables for real data?",
+      "prompt": "What is a useful first check when the example does not work?",
       "options": [
-        "Using the correct element or property for its purpose.",
-        "Checking the spelling and file path.",
-        "Using unclear or incorrect syntax and not checking the result.",
-        "Testing one change at a time."
+        "Check spelling, matching names, syntax, and file paths.",
+        "Delete the whole project.",
+        "Ignore the browser and continue.",
+        "Add unrelated code."
       ],
-      "answer": "Using unclear or incorrect syntax and not checking the result.",
-      "explanation": "Incorrect spelling, syntax, and file paths are common causes of problems. Check them carefully.",
-      "hint": "Choose the action that makes errors harder to find.",
+      "answer": "Check spelling, matching names, syntax, and file paths.",
+      "explanation": "Do not use a table to create the page layout. Do not use td for every cell; use th for headings. Give the table a caption or another clear label.",
+      "hint": "Start by checking the exact characters you typed.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you verify an example about html tables for real data?",
+      "prompt": "How should you test your work?",
       "options": [
-        "Save the files, open or refresh the page, and inspect the result.",
-        "Assume it works because the code looks familiar.",
-        "Delete the browser and start again.",
-        "Only change the file name."
+        "Save the file and check the result in a browser at more than one screen size when relevant.",
+        "Assume the code works because it looks familiar.",
+        "Only read the file name.",
+        "Do not refresh the browser."
       ],
-      "answer": "Save the files, open or refresh the page, and inspect the result.",
-      "explanation": "A browser check confirms whether the page behaves and appears as expected.",
-      "hint": "The browser is where you can see the web page.",
+      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
+      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
+      "hint": "Think about where the visitor sees the result.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "After completing html tables for real data, what should you do next?",
+      "prompt": "What shows that you understand this lesson?",
       "options": [
-        "Repeat the task with your own content and explain the result.",
-        "Forget the example immediately.",
-        "Copy a large project without understanding it.",
-        "Avoid testing on different content."
+        "You can make the example with your own content and explain the result.",
+        "You can repeat the title from memory.",
+        "You copied the example without testing it.",
+        "You skipped the practice."
       ],
-      "answer": "Repeat the task with your own content and explain the result.",
-      "explanation": "Changing the example and explaining it in your own words helps turn the idea into a practical skill.",
-      "hint": "Choose the step that proves you can use the idea independently.",
+      "answer": "You can make the example with your own content and explain the result.",
+      "explanation": "Independent practice is stronger evidence of understanding than copying.",
+      "hint": "Choose the option that requires you to use the skill yourself.",
       "points": 1
     }
   ]

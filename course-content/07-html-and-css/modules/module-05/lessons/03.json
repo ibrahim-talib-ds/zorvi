@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Colors, Units, and Measurements",
-    "instructions": "Try different color formats and compare px, rem, and percent values.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Set a readable text colour, a light background, and a container width that can shrink on a small screen. Try changing a font size from px to rem and compare it.",
+    "expected_answer": "Example: body { color: #263238; background: #f5f7fa; }. A container can use width: 90%; max-width: 1100px; margin: 0 auto."
   }
 }

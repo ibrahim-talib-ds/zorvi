@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Input types describe the data expected. Required and type attributes provide basic browser validation.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Input Types and Built-in Validation",
-    "instructions": "Add email, number, date, and telephone inputs to a form.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Add a required email field, a number field for age with a sensible minimum and maximum, and a date field. Test the form with an empty email and with a value that is not an email address.",
+    "expected_answer": "Use type=\"email\" required for email. Use type=\"number\" min=\"1\" max=\"120\" for age. Use type=\"date\" for a date. Add a label to each field."
   }
 }

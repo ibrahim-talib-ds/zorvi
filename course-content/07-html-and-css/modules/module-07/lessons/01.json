@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Flexbox arranges items in one direction at a time: a row or a column. Justify-content works on the main axis; align-items works on the cross axis.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Flexbox: Main Axis and Cross Axis",
-    "instructions": "Build a navigation bar with a logo on the left and links on the right.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Create a navigation bar with a site name and three links. Align the site name on the left and the links on the right. Make the items line up vertically.",
+    "expected_answer": "Use display: flex; justify-content: space-between; align-items: center; gap: 1rem; on the navigation parent."
   }
 }

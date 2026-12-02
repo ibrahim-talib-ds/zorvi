@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Metadata describes a page. A useful title and description help people understand the page in browser tabs and search results.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Metadata, Titles, and Search-Friendly Pages",
-    "instructions": "Write a clear title and description for a personal portfolio page.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Write a title and description for your student portfolio. Add the character encoding and viewport meta elements inside head. Open the page and check the browser tab.",
+    "expected_answer": "Use <meta charset=\"UTF-8\">, a clear title element, a description meta element, and <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">."
   }
 }

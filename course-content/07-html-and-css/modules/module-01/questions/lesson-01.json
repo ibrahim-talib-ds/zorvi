@@ -1,74 +1,74 @@
 {
-  "lesson_slug": "01-01-how-the-web-page-works",
+  "lesson_slug": "01-create-your-first-html-file",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best explains how the web page works?",
+      "prompt": "Which statement is correct?",
       "options": [
-        "A browser reads HTML to understand page content. HTML gives content structure; CSS controls its appearance.",
-        "It is a tool that replaces both HTML and CSS.",
-        "It only changes the browser window size.",
-        "It is not used when building websites."
+        "Create a folder, make an HTML file, and open it in a browser.",
+        "This part is only used to decorate a page.",
+        "This part replaces the browser.",
+        "This part is not used in an HTML document."
       ],
-      "answer": "A browser reads HTML to understand page content. HTML gives content structure; CSS controls its appearance.",
-      "explanation": "How the Web Page Works: A browser reads HTML to understand page content. HTML gives content structure; CSS controls its appearance. This is the central idea to remember.",
-      "hint": "Choose the option that describes the real purpose of this topic.",
+      "answer": "Create a folder, make an HTML file, and open it in a browser.",
+      "explanation": "Before writing a website, you need a place to save it. A website can contain many files, but today we will make only one.\n\n1. Create a folder on your computer. Name it my-first-website.\n2. Open your code editor.\n3. Open the folder you just created.\n4. Create a new file named index.html.\n\nThe name index.html is common for a website's first page. The ending .html tells the computer that this file contains HTML.\n\nNow type the two lines in the example. Save the file. Open index.html in your browser. You will see a blank page. That is correct. We have made an HTML document, but we have not put any visible words on it yet.\n\nHTML is written with tags. A tag is written between angle brackets. The first line is a special instruction for the browser. The second line starts the HTML document. The last line closes it.",
+      "hint": "Think about the job this lesson teaches.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is the best way to practise how the web page works?",
+      "prompt": "Where should you put the code taught in this lesson?",
       "options": [
-        "Build the small example, save it, and test it in a browser.",
-        "Memorise the code without running it.",
-        "Change many unrelated parts at the same time.",
-        "Skip the example and guess the result."
+        "Follow the location shown in the lesson example.",
+        "Put every tag at the top before the doctype.",
+        "Put all HTML inside the title element.",
+        "Put all content after the closing html tag."
       ],
-      "answer": "Build the small example, save it, and test it in a browser.",
-      "explanation": "Hands-on practice shows what the code does and helps you find mistakes.",
-      "hint": "Think about a repeatable way to see the result.",
+      "answer": "Follow the location shown in the lesson example.",
+      "explanation": "The first line is written before the html element. The opening html tag is followed by the closing html tag. The closing tag has a slash. Everything we add to this page will go between those two html tags.",
+      "hint": "Look at which element contains the new part.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which mistake should you avoid while learning how the web page works?",
+      "prompt": "What should you do after editing the HTML file?",
       "options": [
-        "Using the correct element or property for its purpose.",
-        "Checking the spelling and file path.",
-        "Using unclear or incorrect syntax and not checking the result.",
-        "Testing one change at a time."
+        "Save it and refresh the browser.",
+        "Close the editor without saving.",
+        "Rename it to a text file.",
+        "Delete the opening tags."
       ],
-      "answer": "Using unclear or incorrect syntax and not checking the result.",
-      "explanation": "Incorrect spelling, syntax, and file paths are common causes of problems. Check them carefully.",
-      "hint": "Choose the action that makes errors harder to find.",
+      "answer": "Save it and refresh the browser.",
+      "explanation": "The browser displays the saved file. Refresh to see your latest changes.",
+      "hint": "The browser needs to load the updated file.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you verify an example about how the web page works?",
+      "prompt": "Which is a useful first check when the page does not look right?",
       "options": [
-        "Save the files, open or refresh the page, and inspect the result.",
-        "Assume it works because the code looks familiar.",
-        "Delete the browser and start again.",
-        "Only change the file name."
+        "Check spelling, tag order, and matching opening and closing tags.",
+        "Add random tags until the page changes.",
+        "Remove the doctype.",
+        "Ignore the result."
       ],
-      "answer": "Save the files, open or refresh the page, and inspect the result.",
-      "explanation": "A browser check confirms whether the page behaves and appears as expected.",
-      "hint": "The browser is where you can see the web page.",
+      "answer": "Check spelling, tag order, and matching opening and closing tags.",
+      "explanation": "Make sure the file is named index.html, not index.html.txt. Save the file before opening it. If the browser displays the code as words, check the file extension.",
+      "hint": "Check the exact code you typed.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "After completing how the web page works, what should you do next?",
+      "prompt": "How can you check that you understand this lesson?",
       "options": [
-        "Repeat the task with your own content and explain the result.",
-        "Forget the example immediately.",
-        "Copy a large project without understanding it.",
-        "Avoid testing on different content."
+        "Make the example with your own text and explain what each new part does.",
+        "Memorise the example without opening it.",
+        "Skip the practice task.",
+        "Copy code from another website without reading it."
       ],
-      "answer": "Repeat the task with your own content and explain the result.",
-      "explanation": "Changing the example and explaining it in your own words helps turn the idea into a practical skill.",
-      "hint": "Choose the step that proves you can use the idea independently.",
+      "answer": "Make the example with your own text and explain what each new part does.",
+      "explanation": "You understand the idea when you can use it yourself and explain the result.",
+      "hint": "Choose the action that shows independent understanding.",
       "points": 1
     }
   ]

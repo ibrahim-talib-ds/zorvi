@@ -1,74 +1,74 @@
 {
-  "lesson_slug": "01-03-the-correct-html-document-structure",
+  "lesson_slug": "03-the-head-and-title-elements",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best explains the correct html document structure?",
+      "prompt": "Which statement is correct?",
       "options": [
-        "A valid page has a doctype, html, head, and body. The head stores page information; the body contains visible content.",
-        "It is a tool that replaces both HTML and CSS.",
-        "It only changes the browser window size.",
-        "It is not used when building websites."
+        "Add the head section and give your page a name in the browser tab.",
+        "This part is only used to decorate a page.",
+        "This part replaces the browser.",
+        "This part is not used in an HTML document."
       ],
-      "answer": "A valid page has a doctype, html, head, and body. The head stores page information; the body contains visible content.",
-      "explanation": "The Correct HTML Document Structure: A valid page has a doctype, html, head, and body. The head stores page information; the body contains visible content. This is the central idea to remember.",
-      "hint": "Choose the option that describes the real purpose of this topic.",
+      "answer": "Add the head section and give your page a name in the browser tab.",
+      "explanation": "Our page now has an outside container. Next, we will add information about the page.\n\nInside html, write <head>. The head element contains information that the browser needs about the page. Much of this information is not displayed as text in the page itself.\n\nInside head, write <title>. The title gives the page its name. You can see this name in the browser tab at the top of the window.\n\nFor example, if the title says My First Website, the browser tab will show My First Website. If you change the title to About Me and refresh the page, the tab will show About Me.\n\nNotice where the title is written: it is inside head. Do not put your visible page heading here. We will add visible words in the body in the next lesson.",
+      "hint": "Think about the job this lesson teaches.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is the best way to practise the correct html document structure?",
+      "prompt": "Where should you put the code taught in this lesson?",
       "options": [
-        "Build the small example, save it, and test it in a browser.",
-        "Memorise the code without running it.",
-        "Change many unrelated parts at the same time.",
-        "Skip the example and guess the result."
+        "Follow the location shown in the lesson example.",
+        "Put every tag at the top before the doctype.",
+        "Put all HTML inside the title element.",
+        "Put all content after the closing html tag."
       ],
-      "answer": "Build the small example, save it, and test it in a browser.",
-      "explanation": "Hands-on practice shows what the code does and helps you find mistakes.",
-      "hint": "Think about a repeatable way to see the result.",
+      "answer": "Follow the location shown in the lesson example.",
+      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
+      "hint": "Look at which element contains the new part.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which mistake should you avoid while learning the correct html document structure?",
+      "prompt": "What should you do after editing the HTML file?",
       "options": [
-        "Using the correct element or property for its purpose.",
-        "Checking the spelling and file path.",
-        "Using unclear or incorrect syntax and not checking the result.",
-        "Testing one change at a time."
+        "Save it and refresh the browser.",
+        "Close the editor without saving.",
+        "Rename it to a text file.",
+        "Delete the opening tags."
       ],
-      "answer": "Using unclear or incorrect syntax and not checking the result.",
-      "explanation": "Incorrect spelling, syntax, and file paths are common causes of problems. Check them carefully.",
-      "hint": "Choose the action that makes errors harder to find.",
+      "answer": "Save it and refresh the browser.",
+      "explanation": "The browser displays the saved file. Refresh to see your latest changes.",
+      "hint": "The browser needs to load the updated file.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you verify an example about the correct html document structure?",
+      "prompt": "Which is a useful first check when the page does not look right?",
       "options": [
-        "Save the files, open or refresh the page, and inspect the result.",
-        "Assume it works because the code looks familiar.",
-        "Delete the browser and start again.",
-        "Only change the file name."
+        "Check spelling, tag order, and matching opening and closing tags.",
+        "Add random tags until the page changes.",
+        "Remove the doctype.",
+        "Ignore the result."
       ],
-      "answer": "Save the files, open or refresh the page, and inspect the result.",
-      "explanation": "A browser check confirms whether the page behaves and appears as expected.",
-      "hint": "The browser is where you can see the web page.",
+      "answer": "Check spelling, tag order, and matching opening and closing tags.",
+      "explanation": "Do not put title outside head. Do not confuse the browser tab title with a heading that visitors read inside the page. Do not forget the closing title and head tags.",
+      "hint": "Check the exact code you typed.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "After completing the correct html document structure, what should you do next?",
+      "prompt": "How can you check that you understand this lesson?",
       "options": [
-        "Repeat the task with your own content and explain the result.",
-        "Forget the example immediately.",
-        "Copy a large project without understanding it.",
-        "Avoid testing on different content."
+        "Make the example with your own text and explain what each new part does.",
+        "Memorise the example without opening it.",
+        "Skip the practice task.",
+        "Copy code from another website without reading it."
       ],
-      "answer": "Repeat the task with your own content and explain the result.",
-      "explanation": "Changing the example and explaining it in your own words helps turn the idea into a practical skill.",
-      "hint": "Choose the step that proves you can use the idea independently.",
+      "answer": "Make the example with your own text and explain what each new part does.",
+      "explanation": "You understand the idea when you can use it yourself and explain the result.",
+      "hint": "Choose the action that shows independent understanding.",
       "points": 1
     }
   ]

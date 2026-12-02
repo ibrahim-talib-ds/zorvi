@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Grid areas give names to parts of a layout. They make complex page structure easier to read and adjust.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Grid Areas and Practical Page Layouts",
-    "instructions": "Build a page with a sidebar and main content area using grid areas.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Build a page with a sidebar and main content. Give the sidebar and content their own grid areas. On a narrow screen, change the layout to one column.",
+    "expected_answer": "Use grid-template-areas: \"side content\"; on the parent, then set grid-area: side and grid-area: content on the matching children."
   }
 }

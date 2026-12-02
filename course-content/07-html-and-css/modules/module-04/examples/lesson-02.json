@@ -2,39 +2,39 @@
   "lesson_slug": "04-02-input-types-and-built-in-validation",
   "examples": [
     {
-      "title": "Start with the lesson pattern",
-      "explanation": "Use this short example as your starting point. Save it and test it.",
+      "title": "Worked example",
+      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
       "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
       "language": "html",
-      "expected_output": "A valid HTML fragment or page structure appears in the browser."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Add a stylesheet",
-      "explanation": "Connect a separate CSS file from the document head.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "title": "Worked example",
+      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
+      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
       "language": "html",
-      "expected_output": "The browser loads styles.css when the path is correct."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Use a readable CSS rule",
-      "explanation": "A selector chooses an element and declarations set its style.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  color: #263238;\n}\n.card {\n  padding: 1rem;\n  border: 1px solid #d8dee8;\n  border-radius: 0.5rem;\n}",
-      "language": "css",
-      "expected_output": "The selected content receives the declared styles."
-    },
-    {
-      "title": "Keep a useful page title",
-      "explanation": "A title describes the page in the browser tab.",
-      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
+      "title": "Worked example",
+      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
+      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
       "language": "html",
-      "expected_output": "The browser tab displays My Practice Page."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Practise and verify",
-      "explanation": "Make one small change, save, refresh, and compare the result.",
-      "code": "Add email, number, date, and telephone inputs to a form.",
-      "language": "text",
-      "expected_output": "You can explain what you changed and what happened."
+      "title": "Worked example",
+      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
+      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
+      "language": "html",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
+      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
+      "language": "html",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     }
   ]
 }

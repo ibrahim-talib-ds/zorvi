@@ -2,39 +2,39 @@
   "lesson_slug": "06-02-box-sizing-width-and-overflow",
   "examples": [
     {
-      "title": "Start with the lesson pattern",
-      "explanation": "Use this short example as your starting point. Save it and test it.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">\n<div class=\"card\">\n  <h1>Welcome</h1>\n  <p>Practise HTML and CSS.</p>\n</div>",
-      "language": "html",
-      "expected_output": "A valid HTML fragment or page structure appears in the browser."
-    },
-    {
-      "title": "Add a stylesheet",
-      "explanation": "Connect a separate CSS file from the document head.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
-      "language": "html",
-      "expected_output": "The browser loads styles.css when the path is correct."
-    },
-    {
-      "title": "Use a readable CSS rule",
-      "explanation": "A selector chooses an element and declarations set its style.",
+      "title": "Worked example",
+      "explanation": "With content-box, the declared width applies to the content and padding and border are added. With border-box, the declared width includes content, padding, and border. Many projects set box-sizing: border-box on every element. Use max-width: 100% to stop an element from becoming wider than its parent.",
       "code": "* { box-sizing: border-box; }\n.panel {\n  width: 300px;\n  max-width: 100%;\n  overflow: auto;\n}",
       "language": "css",
-      "expected_output": "The selected content receives the declared styles."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Keep a useful page title",
-      "explanation": "A title describes the page in the browser tab.",
-      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
-      "language": "html",
-      "expected_output": "The browser tab displays My Practice Page."
+      "title": "Worked example",
+      "explanation": "With content-box, the declared width applies to the content and padding and border are added. With border-box, the declared width includes content, padding, and border. Many projects set box-sizing: border-box on every element. Use max-width: 100% to stop an element from becoming wider than its parent.",
+      "code": "* { box-sizing: border-box; }\n.panel {\n  width: 300px;\n  max-width: 100%;\n  overflow: auto;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Practise and verify",
-      "explanation": "Make one small change, save, refresh, and compare the result.",
-      "code": "Make a fixed-width panel fit on a narrow screen without horizontal page overflow.",
-      "language": "text",
-      "expected_output": "You can explain what you changed and what happened."
+      "title": "Worked example",
+      "explanation": "With content-box, the declared width applies to the content and padding and border are added. With border-box, the declared width includes content, padding, and border. Many projects set box-sizing: border-box on every element. Use max-width: 100% to stop an element from becoming wider than its parent.",
+      "code": "* { box-sizing: border-box; }\n.panel {\n  width: 300px;\n  max-width: 100%;\n  overflow: auto;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "With content-box, the declared width applies to the content and padding and border are added. With border-box, the declared width includes content, padding, and border. Many projects set box-sizing: border-box on every element. Use max-width: 100% to stop an element from becoming wider than its parent.",
+      "code": "* { box-sizing: border-box; }\n.panel {\n  width: 300px;\n  max-width: 100%;\n  overflow: auto;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "With content-box, the declared width applies to the content and padding and border are added. With border-box, the declared width includes content, padding, and border. Many projects set box-sizing: border-box on every element. Use max-width: 100% to stop an element from becoming wider than its parent.",
+      "code": "* { box-sizing: border-box; }\n.panel {\n  width: 300px;\n  max-width: 100%;\n  overflow: auto;\n}",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     }
   ]
 }

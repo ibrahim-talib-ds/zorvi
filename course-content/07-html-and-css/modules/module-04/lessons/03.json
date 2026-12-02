@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Use select for a choice list, textarea for longer text, and buttons for actions. Give each control a clear label.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Select Menus, Textareas, and Buttons",
-    "instructions": "Create a feedback form with a select menu and message box.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Add a select menu for choosing HTML, CSS, or both. Add a textarea for a message. Add a submit button. Connect a label to each control.",
+    "expected_answer": "Use select with three option elements, textarea with a matching label, and button type=\"submit\". Make sure every field has a name if its value should be submitted."
   }
 }

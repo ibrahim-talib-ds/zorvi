@@ -2,39 +2,39 @@
   "lesson_slug": "03-03-accessibility-basics-and-meaningful-html",
   "examples": [
     {
-      "title": "Start with the lesson pattern",
-      "explanation": "Use this short example as your starting point. Save it and test it.",
+      "title": "Worked example",
+      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
       "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
       "language": "html",
-      "expected_output": "A valid HTML fragment or page structure appears in the browser."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Add a stylesheet",
-      "explanation": "Connect a separate CSS file from the document head.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "title": "Worked example",
+      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
+      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
       "language": "html",
-      "expected_output": "The browser loads styles.css when the path is correct."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Use a readable CSS rule",
-      "explanation": "A selector chooses an element and declarations set its style.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  color: #263238;\n}\n.card {\n  padding: 1rem;\n  border: 1px solid #d8dee8;\n  border-radius: 0.5rem;\n}",
-      "language": "css",
-      "expected_output": "The selected content receives the declared styles."
-    },
-    {
-      "title": "Keep a useful page title",
-      "explanation": "A title describes the page in the browser tab.",
-      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
+      "title": "Worked example",
+      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
+      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
       "language": "html",
-      "expected_output": "The browser tab displays My Practice Page."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Practise and verify",
-      "explanation": "Make one small change, save, refresh, and compare the result.",
-      "code": "Review a page and improve its heading order, image alt text, and form labels.",
-      "language": "text",
-      "expected_output": "You can explain what you changed and what happened."
+      "title": "Worked example",
+      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
+      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
+      "language": "html",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
+      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
+      "language": "html",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     }
   ]
 }

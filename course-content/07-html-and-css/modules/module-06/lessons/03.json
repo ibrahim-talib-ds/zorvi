@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Display controls the layout behavior of an element. Position changes how an element is placed. Use these properties only when the layout needs them.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Display, Position, and Visibility",
-    "instructions": "Compare block, inline, and inline-block using three elements.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Place two small labels beside each other using inline-block. Then make a notice sticky near the top of a long page. Test how it behaves while scrolling.",
+    "expected_answer": "Use display: inline-block for the labels. For the notice, use position: sticky; top: 1rem; and make sure it has a suitable containing area."
   }
 }

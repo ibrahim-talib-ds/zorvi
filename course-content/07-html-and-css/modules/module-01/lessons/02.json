@@ -1,22 +1,22 @@
 {
   "lesson_number": 2,
-  "slug": "01-02-html-elements-tags-and-attributes",
-  "title": "HTML Elements, Tags, and Attributes",
-  "description": "An element is a complete piece of HTML. Tags mark its start and end. Attributes add information to an element.",
-  "duration_minutes": 45,
+  "slug": "02-the-doctype-and-html-element",
+  "title": "The DOCTYPE and HTML Element",
+  "description": "Understand the doctype instruction and the html element that contains the whole page.",
+  "duration_minutes": 20,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "An element is a complete piece of HTML. Tags mark its start and end. Attributes add information to an element.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Understand the doctype instruction and the html element that contains the whole page.",
+    "Read the code example and explain its parts.",
+    "Complete the task and check it in a browser."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<a href=\"https://example.com\" target=\"_blank\">Visit Example</a>",
+  "code_example": "<!doctype html>\n<html lang=\"en\">\n</html>",
   "exercise": {
     "type": "written",
-    "title": "Practice: HTML Elements, Tags, and Attributes",
-    "instructions": "Create a link with an href attribute to a website you choose.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "title": "Practice: The DOCTYPE and HTML Element",
+    "instructions": "Add the doctype and html element to your file. Set the language to English. Then change en to tg and save. Change it back to en when you finish.",
+    "expected_answer": "The first line is <!doctype html>. The next line is <html lang=\"en\">. The final line is </html>. The language value can be changed to tg for Tajik."
   }
 }

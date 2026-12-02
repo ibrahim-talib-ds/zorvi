@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Semantic elements explain the purpose of page regions. They help browsers, assistive technology, and developers understand the page.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Semantic Elements: header, nav, main, and footer",
-    "instructions": "Build a page using header, nav, main, and footer.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Take your portfolio page and organise it into header, nav, main, and footer. Keep your existing heading and paragraphs, but move each one into the correct region.",
+    "expected_answer": "Put the site heading in header, the navigation links in nav, the page's main information in main, and copyright or contact information in footer. Use one main element for the page's main content."
   }
 }

@@ -1,74 +1,74 @@
 {
-  "lesson_slug": "01-04-headings-paragraphs-and-text-meaning",
+  "lesson_slug": "04-the-body-element-show-words-on-the-page",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best explains headings, paragraphs, and text meaning?",
+      "prompt": "Which statement is correct?",
       "options": [
-        "Headings describe the structure of a page. Paragraphs hold blocks of text. Choose tags for meaning, not for their default size.",
-        "It is a tool that replaces both HTML and CSS.",
-        "It only changes the browser window size.",
-        "It is not used when building websites."
+        "Add the body element and write your first visible heading and paragraph.",
+        "This part is only used to decorate a page.",
+        "This part replaces the browser.",
+        "This part is not used in an HTML document."
       ],
-      "answer": "Headings describe the structure of a page. Paragraphs hold blocks of text. Choose tags for meaning, not for their default size.",
-      "explanation": "Headings, Paragraphs, and Text Meaning: Headings describe the structure of a page. Paragraphs hold blocks of text. Choose tags for meaning, not for their default size. This is the central idea to remember.",
-      "hint": "Choose the option that describes the real purpose of this topic.",
+      "answer": "Add the body element and write your first visible heading and paragraph.",
+      "explanation": "We have given the page a name, but it still has no visible content. The body element is where we put the words and other content that visitors see.\n\nWrite <body> after the closing head tag. At the bottom of the body content, write </body>. The body belongs inside html, just like head.\n\nInside body, we have written two new elements. The h1 element creates the main heading on the page. The p element creates a paragraph. The words between the opening and closing tags are displayed by the browser.\n\nThis is the first time our page has visible content. Save the file and refresh the browser. You should see a large heading and a paragraph underneath it.\n\nRemember the difference:\n- title is inside head and appears in the browser tab.\n- h1 is inside body and appears as the main heading on the page.\n- p is inside body and displays a paragraph.",
+      "hint": "Think about the job this lesson teaches.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is the best way to practise headings, paragraphs, and text meaning?",
+      "prompt": "Where should you put the code taught in this lesson?",
       "options": [
-        "Build the small example, save it, and test it in a browser.",
-        "Memorise the code without running it.",
-        "Change many unrelated parts at the same time.",
-        "Skip the example and guess the result."
+        "Follow the location shown in the lesson example.",
+        "Put every tag at the top before the doctype.",
+        "Put all HTML inside the title element.",
+        "Put all content after the closing html tag."
       ],
-      "answer": "Build the small example, save it, and test it in a browser.",
-      "explanation": "Hands-on practice shows what the code does and helps you find mistakes.",
-      "hint": "Think about a repeatable way to see the result.",
+      "answer": "Follow the location shown in the lesson example.",
+      "explanation": "The browser reads the document from top to bottom. It finds head and reads the page title. Then it finds body and displays the h1 and p content. The closing body tag marks the end of the visible page content. The closing html tag ends the whole document.",
+      "hint": "Look at which element contains the new part.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which mistake should you avoid while learning headings, paragraphs, and text meaning?",
+      "prompt": "What should you do after editing the HTML file?",
       "options": [
-        "Using the correct element or property for its purpose.",
-        "Checking the spelling and file path.",
-        "Using unclear or incorrect syntax and not checking the result.",
-        "Testing one change at a time."
+        "Save it and refresh the browser.",
+        "Close the editor without saving.",
+        "Rename it to a text file.",
+        "Delete the opening tags."
       ],
-      "answer": "Using unclear or incorrect syntax and not checking the result.",
-      "explanation": "Incorrect spelling, syntax, and file paths are common causes of problems. Check them carefully.",
-      "hint": "Choose the action that makes errors harder to find.",
+      "answer": "Save it and refresh the browser.",
+      "explanation": "The browser displays the saved file. Refresh to see your latest changes.",
+      "hint": "The browser needs to load the updated file.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you verify an example about headings, paragraphs, and text meaning?",
+      "prompt": "Which is a useful first check when the page does not look right?",
       "options": [
-        "Save the files, open or refresh the page, and inspect the result.",
-        "Assume it works because the code looks familiar.",
-        "Delete the browser and start again.",
-        "Only change the file name."
+        "Check spelling, tag order, and matching opening and closing tags.",
+        "Add random tags until the page changes.",
+        "Remove the doctype.",
+        "Ignore the result."
       ],
-      "answer": "Save the files, open or refresh the page, and inspect the result.",
-      "explanation": "A browser check confirms whether the page behaves and appears as expected.",
-      "hint": "The browser is where you can see the web page.",
+      "answer": "Check spelling, tag order, and matching opening and closing tags.",
+      "explanation": "Put h1 and p inside body, not inside head. Make sure body is inside html. Every opening h1 and p tag must have a matching closing tag.",
+      "hint": "Check the exact code you typed.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "After completing headings, paragraphs, and text meaning, what should you do next?",
+      "prompt": "How can you check that you understand this lesson?",
       "options": [
-        "Repeat the task with your own content and explain the result.",
-        "Forget the example immediately.",
-        "Copy a large project without understanding it.",
-        "Avoid testing on different content."
+        "Make the example with your own text and explain what each new part does.",
+        "Memorise the example without opening it.",
+        "Skip the practice task.",
+        "Copy code from another website without reading it."
       ],
-      "answer": "Repeat the task with your own content and explain the result.",
-      "explanation": "Changing the example and explaining it in your own words helps turn the idea into a practical skill.",
-      "hint": "Choose the step that proves you can use the idea independently.",
+      "answer": "Make the example with your own text and explain what each new part does.",
+      "explanation": "You understand the idea when you can use it yourself and explain the result.",
+      "hint": "Choose the action that shows independent understanding.",
       "points": 1
     }
   ]

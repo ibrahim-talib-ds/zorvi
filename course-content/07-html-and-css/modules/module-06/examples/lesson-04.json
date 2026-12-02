@@ -2,39 +2,39 @@
   "lesson_slug": "06-04-borders-backgrounds-shadows-and-states",
   "examples": [
     {
-      "title": "Start with the lesson pattern",
-      "explanation": "Use this short example as your starting point. Save it and test it.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">\n<div class=\"card\">\n  <h1>Welcome</h1>\n  <p>Practise HTML and CSS.</p>\n</div>",
-      "language": "html",
-      "expected_output": "A valid HTML fragment or page structure appears in the browser."
-    },
-    {
-      "title": "Add a stylesheet",
-      "explanation": "Connect a separate CSS file from the document head.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
-      "language": "html",
-      "expected_output": "The browser loads styles.css when the path is correct."
-    },
-    {
-      "title": "Use a readable CSS rule",
-      "explanation": "A selector chooses an element and declarations set its style.",
+      "title": "Worked example",
+      "explanation": "Start with a simple background and border. Use border-radius to round corners. Use box-shadow gently. For interactive elements, style hover and focus-visible states. Keyboard users need to see which link or button currently has focus.",
       "code": ".button {\n  background: #2457a6;\n  color: white;\n  border: 0;\n  border-radius: 0.5rem;\n  padding: 0.75rem 1rem;\n}\n.button:focus-visible { outline: 3px solid orange; }",
       "language": "css",
-      "expected_output": "The selected content receives the declared styles."
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Keep a useful page title",
-      "explanation": "A title describes the page in the browser tab.",
-      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
-      "language": "html",
-      "expected_output": "The browser tab displays My Practice Page."
+      "title": "Worked example",
+      "explanation": "Start with a simple background and border. Use border-radius to round corners. Use box-shadow gently. For interactive elements, style hover and focus-visible states. Keyboard users need to see which link or button currently has focus.",
+      "code": ".button {\n  background: #2457a6;\n  color: white;\n  border: 0;\n  border-radius: 0.5rem;\n  padding: 0.75rem 1rem;\n}\n.button:focus-visible { outline: 3px solid orange; }",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     },
     {
-      "title": "Practise and verify",
-      "explanation": "Make one small change, save, refresh, and compare the result.",
-      "code": "Style a button with a clear hover and keyboard-focus state.",
-      "language": "text",
-      "expected_output": "You can explain what you changed and what happened."
+      "title": "Worked example",
+      "explanation": "Start with a simple background and border. Use border-radius to round corners. Use box-shadow gently. For interactive elements, style hover and focus-visible states. Keyboard users need to see which link or button currently has focus.",
+      "code": ".button {\n  background: #2457a6;\n  color: white;\n  border: 0;\n  border-radius: 0.5rem;\n  padding: 0.75rem 1rem;\n}\n.button:focus-visible { outline: 3px solid orange; }",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Start with a simple background and border. Use border-radius to round corners. Use box-shadow gently. For interactive elements, style hover and focus-visible states. Keyboard users need to see which link or button currently has focus.",
+      "code": ".button {\n  background: #2457a6;\n  color: white;\n  border: 0;\n  border-radius: 0.5rem;\n  padding: 0.75rem 1rem;\n}\n.button:focus-visible { outline: 3px solid orange; }",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
+    },
+    {
+      "title": "Worked example",
+      "explanation": "Start with a simple background and border. Use border-radius to round corners. Use box-shadow gently. For interactive elements, style hover and focus-visible states. Keyboard users need to see which link or button currently has focus.",
+      "code": ".button {\n  background: #2457a6;\n  color: white;\n  border: 0;\n  border-radius: 0.5rem;\n  padding: 0.75rem 1rem;\n}\n.button:focus-visible { outline: 3px solid orange; }",
+      "language": "css",
+      "expected_output": "The browser shows or applies the result explained in the lesson."
     }
   ]
 }

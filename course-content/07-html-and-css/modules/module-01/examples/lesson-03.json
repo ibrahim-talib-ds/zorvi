@@ -1,40 +1,40 @@
 {
-  "lesson_slug": "01-03-the-correct-html-document-structure",
+  "lesson_slug": "03-the-head-and-title-elements",
   "examples": [
     {
-      "title": "Start with the lesson pattern",
-      "explanation": "Use this short example as your starting point. Save it and test it.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About Me</title>\n</head>\n<body>\n  <h1>About Me</h1>\n</body>\n</html>",
+      "title": "Step-by-step example",
+      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
       "language": "html",
-      "expected_output": "A valid HTML fragment or page structure appears in the browser."
+      "expected_output": "The page contains the document part described in this lesson."
     },
     {
-      "title": "Add a stylesheet",
-      "explanation": "Connect a separate CSS file from the document head.",
-      "code": "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "title": "Step-by-step example",
+      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
       "language": "html",
-      "expected_output": "The browser loads styles.css when the path is correct."
+      "expected_output": "The page contains the document part described in this lesson."
     },
     {
-      "title": "Use a readable CSS rule",
-      "explanation": "A selector chooses an element and declarations set its style.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  color: #263238;\n}\n.card {\n  padding: 1rem;\n  border: 1px solid #d8dee8;\n  border-radius: 0.5rem;\n}",
-      "language": "css",
-      "expected_output": "The selected content receives the declared styles."
-    },
-    {
-      "title": "Keep a useful page title",
-      "explanation": "A title describes the page in the browser tab.",
-      "code": "<head>\\n  <title>My Practice Page</title>\\n</head>",
+      "title": "Step-by-step example",
+      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
       "language": "html",
-      "expected_output": "The browser tab displays My Practice Page."
+      "expected_output": "The page contains the document part described in this lesson."
     },
     {
-      "title": "Practise and verify",
-      "explanation": "Make one small change, save, refresh, and compare the result.",
-      "code": "Build a valid document and set its title to your name.",
-      "language": "text",
-      "expected_output": "You can explain what you changed and what happened."
+      "title": "Step-by-step example",
+      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
+      "language": "html",
+      "expected_output": "The page contains the document part described in this lesson."
+    },
+    {
+      "title": "Step-by-step example",
+      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
+      "language": "html",
+      "expected_output": "The page contains the document part described in this lesson."
     }
   ]
 }

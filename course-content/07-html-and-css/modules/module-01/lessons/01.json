@@ -1,22 +1,22 @@
 {
   "lesson_number": 1,
-  "slug": "01-01-how-the-web-page-works",
-  "title": "How the Web Page Works",
-  "description": "A browser reads HTML to understand page content. HTML gives content structure; CSS controls its appearance.",
-  "duration_minutes": 45,
+  "slug": "01-create-your-first-html-file",
+  "title": "Create Your First HTML File",
+  "description": "Create a folder, make an HTML file, and open it in a browser.",
+  "duration_minutes": 20,
   "free_preview_candidate": true,
   "learning_objectives": [
-    "A browser reads HTML to understand page content. HTML gives content structure; CSS controls its appearance.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Create a folder, make an HTML file, and open it in a browser.",
+    "Read the code example and explain its parts.",
+    "Complete the task and check it in a browser."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello, world!</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
+  "code_example": "<!doctype html>\n<html>\n</html>",
   "exercise": {
     "type": "written",
-    "title": "Practice: How the Web Page Works",
-    "instructions": "Create a page with a heading and a short paragraph.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "title": "Practice: Create Your First HTML File",
+    "instructions": "Create the my-first-website folder and index.html file. Type the example, save it, and open it in your browser. Then add an empty line between the html tags and save again.",
+    "expected_answer": "Your file should be named index.html and contain the doctype line followed by an opening html tag and a closing html tag. The browser should open the file without displaying an error."
   }
 }

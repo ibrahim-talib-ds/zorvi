@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Use ul for a list where order does not matter, ol for steps, and dl for terms with descriptions.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Ordered Lists, Unordered Lists, and Description Lists",
-    "instructions": "Make a shopping list and a numbered set of instructions.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Make an unordered list of five subjects. Make an ordered list of the steps for opening your HTML page. Add a description list with three web terms and their meanings.",
+    "expected_answer": "Use ul with five li elements for subjects. Use ol with three or more li elements for the steps. Use dl with dt and dd pairs for the terms and definitions."
   }
 }

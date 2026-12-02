@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "A selector chooses which HTML elements to style. A declaration is a property and its value inside curly braces.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: CSS Selectors and Declarations",
-    "instructions": "Style an h1, a class named note, and an element with an id.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Write one rule for all h1 elements, one rule for a class named note, and one rule for an element with the ID page-title. Change their colour or alignment.",
+    "expected_answer": "Use h1 { color: navy; }, .note { background-color: lightyellow; }, and #page-title { text-align: center; }."
   }
 }

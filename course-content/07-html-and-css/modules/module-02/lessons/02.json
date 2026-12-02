@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "The img element displays an image. The alt attribute gives a text alternative when the image cannot be seen or loaded.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Images and Accessible Alternative Text",
-    "instructions": "Add an image to your page and write useful alt text for it.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Add a photograph to an About page. Save it in an images folder. Write useful alt text that tells the visitor what the photograph shows. Then temporarily change the src file name and notice what happens when the image cannot load.",
+    "expected_answer": "Use <img src=\"images/campus.jpg\" alt=\"The main entrance of the university campus\">. Restore the correct file name after testing. If an image is only decorative, use an empty alt value: alt=\"\"."
   }
 }

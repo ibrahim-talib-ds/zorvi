@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Every element is a box made of content, padding, border, and margin. These parts affect the space an element uses.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: The CSS Box Model",
-    "instructions": "Draw the four box-model layers for a card and change their values.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Create a card with a width, padding, border, and margin. Change padding and margin separately. Notice which space changes inside the card and which space changes outside it.",
+    "expected_answer": "Use .card { width: 300px; padding: 20px; border: 2px solid #ccc; margin: 16px; }. Padding is inside the border; margin is outside."
   }
 }

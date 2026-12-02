@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "A complete website combines semantic HTML, consistent CSS, responsive layout, and accessibility checks. Test real content at multiple screen sizes.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Build and Review a Responsive Website",
-    "instructions": "Build a responsive portfolio with navigation, an about section, project cards, and a contact section.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Build a student portfolio with About, Projects, and Contact sections. Add navigation links that move to each section. Style it with CSS and make it work on a phone and desktop.",
+    "expected_answer": "Use semantic HTML and matching section IDs. Use Flexbox or Grid for layout. Add a mobile-first media query. Test all links, images, text contrast, and keyboard focus."
   }
 }

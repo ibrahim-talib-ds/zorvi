@@ -1,22 +1,22 @@
 {
   "lesson_number": 4,
-  "slug": "01-04-headings-paragraphs-and-text-meaning",
-  "title": "Headings, Paragraphs, and Text Meaning",
-  "description": "Headings describe the structure of a page. Paragraphs hold blocks of text. Choose tags for meaning, not for their default size.",
-  "duration_minutes": 45,
+  "slug": "04-the-body-element-show-words-on-the-page",
+  "title": "The BODY Element: Show Words on the Page",
+  "description": "Add the body element and write your first visible heading and paragraph.",
+  "duration_minutes": 25,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Headings describe the structure of a page. Paragraphs hold blocks of text. Choose tags for meaning, not for their default size.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Add the body element and write your first visible heading and paragraph.",
+    "Read the code example and explain its parts.",
+    "Complete the task and check it in a browser."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<h1>Learning HTML</h1>\n<h2>My First Topic</h2>\n<p>HTML gives a web page structure.</p>\n<p><strong>Important:</strong> practise every day.</p>",
+  "code_example": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n<body>\n  <h1>Hello! I am learning HTML.</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Headings, Paragraphs, and Text Meaning",
-    "instructions": "Write a page with one h1, two h2 headings, and three paragraphs.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "title": "Practice: The BODY Element: Show Words on the Page",
+    "instructions": "Change the h1 text to your name. Change the paragraph to one sentence about yourself. Save the file and refresh the browser. Then change only the paragraph and refresh again.",
+    "expected_answer": "Your browser should show your name as the main heading and your sentence underneath it. The title in the browser tab should remain My First Website unless you also change the title element."
   }
 }

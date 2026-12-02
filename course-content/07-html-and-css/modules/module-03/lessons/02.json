@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Use section for a themed group of content. Use article for content that can stand on its own, such as a news story or blog post.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "html",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: Sections, Articles, and Content Grouping",
-    "instructions": "Create a news section with two independent article elements.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Create a Latest News section with two articles. Give each article its own h3 heading and a short paragraph. Add a section heading above both stories.",
+    "expected_answer": "The section heading can be h2. Each story can be an article with an h3 and p. Keep each article focused on one story."
   }
 }

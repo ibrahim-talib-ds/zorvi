@@ -7,8 +7,8 @@
   "free_preview_candidate": false,
   "learning_objectives": [
     "Grid creates two-dimensional layouts with rows and columns. Use grid-template-columns to define the columns and gap to set spacing.",
-    "Build and test the demonstrated example.",
-    "Complete the guided practice task."
+    "Read and explain the worked example.",
+    "Complete the practice task and check the result."
   ],
   "practice_questions_target": 5,
   "code_language": "css",
@@ -16,7 +16,7 @@
   "exercise": {
     "type": "written",
     "title": "Practice: CSS Grid: Rows, Columns, and Gaps",
-    "instructions": "Create a three-column image gallery using CSS Grid.",
-    "expected_answer": "A correct solution completes the task using the lesson's pattern, saves the files, and verifies the result in a browser. The exact content can vary. Check spelling, paths, and the browser output."
+    "instructions": "Create a gallery with six cards. Make three equal columns on a wide screen and add space between each card.",
+    "expected_answer": "Use .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }."
   }
 }
