@@ -119,12 +119,13 @@ def main():
         existing_lessons = unique(existing_list, "lesson")
         lessons = []
         for lesson_index, lesson in enumerate(spec["lessons"], start=1):
-            match = existing_lessons.get(key(lesson["title"]))
+            # Match by position first. Some new titles intentionally reuse an old
+            # title from a different position (for example, Links and Navigation
+            # moved from lesson 1 to lesson 3). Title-first matching can patch the
+            # same database row twice and leave another lesson unchanged.
+            match = next((item for item in existing_list if item.get("sort_order") == lesson_index), None)
             if match is None:
-                # The first beginner rewrite changes lesson titles. Reuse the
-                # existing lesson at the same position instead of creating a
-                # duplicate; the PATCH below updates its title and content.
-                match = next((item for item in existing_list if item.get("sort_order") == lesson_index), None)
+                match = existing_lessons.get(key(lesson["title"]))
             lessons.append((lesson_index, lesson, match))
             if match:
                 updates += 1
