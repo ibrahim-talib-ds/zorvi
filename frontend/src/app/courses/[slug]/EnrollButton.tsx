@@ -21,7 +21,7 @@ interface Props {
 export function EnrollButton({ courseSlug, firstLessonId, isEnrolled = false, progress }: Props) {
   const router = useRouter();
   const { token, isAuthenticated, isLoading } = useAuth();
-  const attempted = useRef(false);
+  const attemptedCourse = useRef<string | null>(null);
   const [enrolling, setEnrolling] = useState(false);
   const [enrolled, setEnrolled] = useState(isEnrolled);
   const [error, setError] = useState<string | null>(null);
@@ -54,14 +54,11 @@ export function EnrollButton({ courseSlug, firstLessonId, isEnrolled = false, pr
 
   // Visiting a course page enrolls an authenticated student automatically.
   useEffect(() => {
-    if (isEnrolled) {
-      setEnrolled(true);
-      return;
-    }
-    if (isLoading || !isAuthenticated || !token || attempted.current) return;
-    attempted.current = true;
+    setEnrolled(isEnrolled);
+    if (isEnrolled || isLoading || !isAuthenticated || !token || attemptedCourse.current === courseSlug) return;
+    attemptedCourse.current = courseSlug;
     void enroll();
-    // enroll is intentionally invoked once per mounted course page.
+    // enroll is intentionally invoked once per course slug.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEnrolled, isLoading, isAuthenticated, token, courseSlug]);
 
@@ -111,7 +108,7 @@ export function EnrollButton({ courseSlug, firstLessonId, isEnrolled = false, pr
 
   return (
     <div className="space-y-2">
-      <button onClick={() => { attempted.current = true; void enroll(); }} disabled={enrolling} className="w-full rounded-lg bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-6 py-3.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50 flex items-center justify-center gap-2">
+      <button onClick={() => { attemptedCourse.current = courseSlug; void enroll(); }} disabled={enrolling} className="w-full rounded-lg bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-6 py-3.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50 flex items-center justify-center gap-2">
         <RefreshCw size={16} /> Retry automatic enrollment
       </button>
       {error && <p className="text-xs text-[#F05D70]" role="alert">{error}</p>}
