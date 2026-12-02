@@ -1,0 +1,57 @@
+[
+  {
+    "type": "multiple_choice",
+    "prompt": "What is the main idea of Protect Data with public and private?",
+    "options": [
+      "Public members can be used through an object. Private members are controlled by the class itself.",
+      "It disables the compiler.",
+      "It deletes all source code."
+    ],
+    "answer": "Public members can be used through an object. Private members are controlled by the class itself.",
+    "hint": "Review the plain-English explanation.",
+    "explanation": "Public members can be used through an object. Private members are controlled by the class itself.",
+    "points": 1
+  },
+  {
+    "type": "multiple_choice",
+    "prompt": "What translates C++ source code into an executable?",
+    "options": [
+      "A compiler",
+      "A spreadsheet",
+      "A web browser"
+    ],
+    "answer": "A compiler",
+    "hint": "It checks and translates source code.",
+    "explanation": "A compiler translates C++ source code into a program the computer can run.",
+    "points": 1
+  },
+  {
+    "type": "multiple_choice",
+    "prompt": "What should you do after changing an example?",
+    "options": [
+      "Compile and run it again",
+      "Assume it works",
+      "Delete the source file"
+    ],
+    "answer": "Compile and run it again",
+    "hint": "Test your change.",
+    "explanation": "Compilation and execution help verify the program's behaviour.",
+    "points": 1
+  },
+  {
+    "type": "true_false",
+    "prompt": "A beginner should try to understand and type code instead of only copying it.",
+    "answer": true,
+    "hint": "Active practice builds understanding.",
+    "explanation": "Typing and explaining code helps develop programming skills.",
+    "points": 1
+  },
+  {
+    "type": "short_answer",
+    "prompt": "Explain one important point about Protect Data with public and private.",
+    "answer": "A correct explanation of the lesson's central concept.",
+    "hint": "Answer in your own words.",
+    "explanation": "The response should demonstrate understanding.",
+    "points": 1
+  }
+]

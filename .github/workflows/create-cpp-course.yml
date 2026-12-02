@@ -1,0 +1,44 @@
+name: Create beginner C++ course
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "course-content/10-cpp-programming/**"
+      - "backend/scripts/import_cpp_course.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ibrant-cpp-course
+  cancel-in-progress: false
+
+jobs:
+  create-course:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate and validate course
+        run: |
+          python course-content/10-cpp-programming/scripts/build_course.py
+          python -m py_compile backend/scripts/import_cpp_course.py
+      - name: Create course, import lessons, and publish after verification
+        env:
+          IBRANT_API_BASE: https://ibrant-api.onrender.com/api/v1
+          IBRANT_ADMIN_TOKEN: ${{ secrets.IBRANT_ADMIN_TOKEN }}
+        run: python backend/scripts/import_cpp_course.py --apply --create-course --publish
+      - name: Preserve import backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibrant-cpp-course-backup
+          path: course-content/10-cpp-programming/build/backups/
+          if-no-files-found: ignore
+          retention-days: 30

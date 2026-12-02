@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Main example",
+    "explanation": "Compile and run the lesson example, then explain its important lines.",
+    "code": "int factorial(int n){ if(n<=1) return 1; return n*factorial(n-1); }",
+    "language": "cpp",
+    "expected_output": "The behaviour described in the lesson; run the code to see the exact output."
+  },
+  {
+    "title": "Print a message",
+    "explanation": "Practise the basic structure of a C++ program.",
+    "code": "#include <iostream>\nint main(){ std::cout << \"C++ practice\\n\"; return 0; }",
+    "language": "cpp",
+    "expected_output": "C++ practice"
+  },
+  {
+    "title": "Change a value",
+    "explanation": "Change the value and predict the new output.",
+    "code": "#include <iostream>\nint main(){ int value=10; std::cout << value+5 << \"\\n\"; }",
+    "language": "cpp",
+    "expected_output": "15"
+  }
+]
