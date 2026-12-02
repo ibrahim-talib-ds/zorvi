@@ -1,0 +1,148 @@
+{
+  "module_number": 1,
+  "title": "Version Control and Git Foundations — Module Assessment",
+  "question_count": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "A project contributor needs to inspect exactly what changed between two saved project states. Which capability is most directly useful?",
+      "options": [
+        "Version-control diff/history",
+        "Renaming files with dates",
+        "Compressing the project folder",
+        "Taking a screenshot"
+      ],
+      "answer": "Version-control diff/history",
+      "explanation": "A version-control diff shows the changes between states, while history identifies when and why changes were recorded.",
+      "hint": "Think about comparing tracked versions.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which statement about backups and version control is correct?",
+      "options": [
+        "Version control makes backups unnecessary",
+        "Backups protect against data loss; version control records structured change history",
+        "Backups always include branch history",
+        "Version control only works for source code"
+      ],
+      "answer": "Backups protect against data loss; version control records structured change history",
+      "explanation": "The two serve related but different purposes and should be used together for important projects.",
+      "hint": "One protects copies; the other records project evolution.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "A developer has Git installed but has not created a GitHub account. Which task can still be completed?",
+      "options": [
+        "Create local commits in a Git repository",
+        "Open a GitHub pull request",
+        "Create a GitHub issue",
+        "Review a GitHub Actions run"
+      ],
+      "answer": "Create local commits in a Git repository",
+      "explanation": "Git works locally without GitHub. Hosting-platform features require access to the platform.",
+      "hint": "Which operations do not require a remote server?",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What makes Git a distributed version-control system?",
+      "options": [
+        "A normal clone contains repository history and can make commits locally",
+        "Every commit must be approved by GitHub",
+        "The project is stored only on one central server",
+        "Git requires a constant network connection"
+      ],
+      "answer": "A normal clone contains repository history and can make commits locally",
+      "explanation": "A local clone contains the history needed for offline work and can exchange commits with other repositories later.",
+      "hint": "Consider what exists on a developer's computer after cloning.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the best conceptual description of a commit?",
+      "options": [
+        "A recorded snapshot of tracked project content with metadata",
+        "A command that uploads files",
+        "A temporary change that is not saved",
+        "A GitHub discussion thread"
+      ],
+      "answer": "A recorded snapshot of tracked project content with metadata",
+      "explanation": "A commit records a project tree and metadata, and links into the commit history graph.",
+      "hint": "It is a saved point in the repository's history.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which statement correctly describes GitHub?",
+      "options": [
+        "It is an online hosting and collaboration platform for Git repositories",
+        "It is the only program capable of running Git",
+        "It is a replacement for the Git commit model",
+        "It is a programming language"
+      ],
+      "answer": "It is an online hosting and collaboration platform for Git repositories",
+      "explanation": "GitHub hosts repositories and adds collaboration features such as issues, pull requests, and Actions.",
+      "hint": "It provides more than local version control.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which action normally transfers local commits to the configured remote repository?",
+      "options": [
+        "git push",
+        "git status",
+        "git diff",
+        "git add"
+      ],
+      "answer": "git push",
+      "explanation": "git push sends local commits to a remote. git add stages content, git diff compares changes, and git status reports state.",
+      "hint": "Choose the command that sends commits to the remote.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "A file is visible in the project folder but has not been staged. Which Git area contains the current edit?",
+      "options": [
+        "Working tree",
+        "Staging area",
+        "Commit history",
+        "Remote-tracking branch"
+      ],
+      "answer": "Working tree",
+      "explanation": "The working tree contains the files as they currently appear on disk. git add copies selected content into the staging area.",
+      "hint": "Where do you edit and save files?",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "After running git add README.md, which statement is true?",
+      "options": [
+        "The current README.md content is staged for the next commit",
+        "A commit has been created",
+        "The file has been pushed to GitHub",
+        "The file is removed from the working tree"
+      ],
+      "answer": "The current README.md content is staged for the next commit",
+      "explanation": "Staging selects content for the next commit; it does not commit or push that content.",
+      "hint": "Staging is the middle step between editing and committing.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which sequence best describes a careful beginner Git workflow?",
+      "options": [
+        "Edit, inspect, stage, inspect staged changes, commit, verify",
+        "Edit, push, delete the repository, commit",
+        "Stage, delete files, assume the changes are saved",
+        "Commit, edit, assume the edit is included"
+      ],
+      "answer": "Edit, inspect, stage, inspect staged changes, commit, verify",
+      "explanation": "This sequence lets you review both working-tree and staged changes before recording a commit, then confirm the result.",
+      "hint": "Include both review steps before committing and a verification step afterward.",
+      "points": 1
+    }
+  ]
+}

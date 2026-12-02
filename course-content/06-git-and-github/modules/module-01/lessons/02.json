@@ -1,0 +1,22 @@
+{
+  "lesson_number": 2,
+  "slug": "01-02-what-git-is-and-how-it-works",
+  "title": "What Git Is and How It Works",
+  "description": "Explain distributed version control, repositories, snapshots, commits, and the working tree.",
+  "duration_minutes": 35,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Explain distributed version control, repositories, snapshots, commits, and the working tree.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the independent practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git --version\ngit help\ngit status\ngit log --oneline\ngit branch --show-current",
+  "exercise": {
+    "type": "written",
+    "title": "Identify Git concepts",
+    "instructions": "Run git --version and git help in a terminal. If a Git repository is available, also run git status and git branch --show-current. Record the Git version and explain the purpose of a repository, working tree, commit, branch, and remote. Do not run commands that delete or overwrite files.",
+    "expected_answer": "Git --version prints the installed version. Git help displays command documentation. A repository stores project files and history; the working tree contains checked-out files; a commit records a snapshot; a branch points to a line of development; and a remote identifies another repository for exchanging Git data."
+  }
+}

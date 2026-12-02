@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "01-02-what-git-is-and-how-it-works",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is Git?",
+      "options": [
+        "A distributed version-control system",
+        "A code-hosting website only",
+        "A programming language",
+        "A cloud database"
+      ],
+      "answer": "A distributed version-control system",
+      "explanation": "Git records project history locally and supports exchanging that history with other repositories.",
+      "hint": "It runs on your computer and manages changes.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why can a developer create Git commits without an internet connection?",
+      "options": [
+        "Git commits are local repository operations",
+        "GitHub stores a permanent offline copy",
+        "The internet is only needed for text files",
+        "Commits are created by the browser"
+      ],
+      "answer": "Git commits are local repository operations",
+      "explanation": "A local repository contains the Git history and can create new commits offline. Network access is needed to exchange data with a remote.",
+      "hint": "Where is the local repository stored?",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does a Git commit represent conceptually?",
+      "options": [
+        "A recorded snapshot of tracked project content with metadata",
+        "A backup of the entire computer",
+        "A remote website deployment",
+        "A temporary unsaved edit"
+      ],
+      "answer": "A recorded snapshot of tracked project content with metadata",
+      "explanation": "A commit identifies a project tree and includes metadata such as author, timestamp, message, and parent commit references.",
+      "hint": "Think of a named point in project history.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What is a branch in Git?",
+      "options": [
+        "A lightweight movable reference to a commit",
+        "A separate Git installation",
+        "A copy of the GitHub website",
+        "A folder that cannot be merged"
+      ],
+      "answer": "A lightweight movable reference to a commit",
+      "explanation": "A branch is a named reference that moves as new commits are made on that line of development.",
+      "hint": "It points to a commit in the history graph.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which statement about Git's snapshot model is most accurate?",
+      "options": [
+        "Git conceptually records snapshots and uses storage optimisations such as compression",
+        "Git always stores a full duplicate of every file for every commit",
+        "Git stores only the latest version",
+        "Git snapshots require GitHub"
+      ],
+      "answer": "Git conceptually records snapshots and uses storage optimisations such as compression",
+      "explanation": "The snapshot model is the useful mental model; Git's object database and packfiles use compression and delta techniques for efficient storage.",
+      "hint": "Separate the conceptual model from low-level storage implementation.",
+      "points": 1
+    }
+  ]
+}

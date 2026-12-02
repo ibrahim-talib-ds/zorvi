@@ -1,0 +1,40 @@
+{
+  "lesson_slug": "01-03-git-github-and-other-hosting-platforms",
+  "examples": [
+    {
+      "title": "List configured remote repositories",
+      "explanation": "Remote URLs show where the local repository can exchange Git data. An empty result means no remote is configured.",
+      "code": "git remote -v",
+      "language": "bash",
+      "expected_output": "origin  https://github.com/OWNER/REPOSITORY.git (fetch)\norigin  https://github.com/OWNER/REPOSITORY.git (push) (example only; URLs depend on your repository)"
+    },
+    {
+      "title": "Inspect the working tree",
+      "explanation": "This local Git command does not open the GitHub website.",
+      "code": "git status",
+      "language": "bash",
+      "expected_output": "A summary of the current branch and modified, staged, or untracked files."
+    },
+    {
+      "title": "Inspect the latest commit",
+      "explanation": "A commit is local until it is pushed to a remote.",
+      "code": "git log -1 --oneline",
+      "language": "bash",
+      "expected_output": "The latest commit's short hash and message."
+    },
+    {
+      "title": "Inspect a remote's configured URL",
+      "explanation": "Replace origin with the remote name shown by git remote -v.",
+      "code": "git remote get-url origin",
+      "language": "bash",
+      "expected_output": "The configured URL for origin, for example https://github.com/OWNER/REPOSITORY.git."
+    },
+    {
+      "title": "Check available remote branches",
+      "explanation": "This lists remote-tracking branches already known to the local repository; it does not fetch new data.",
+      "code": "git branch -r",
+      "language": "bash",
+      "expected_output": "Remote-tracking branch names, for example origin/main, if they have been fetched."
+    }
+  ]
+}

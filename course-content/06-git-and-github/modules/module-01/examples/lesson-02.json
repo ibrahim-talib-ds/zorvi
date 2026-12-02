@@ -1,0 +1,40 @@
+{
+  "lesson_slug": "01-02-what-git-is-and-how-it-works",
+  "examples": [
+    {
+      "title": "Check the installed Git version",
+      "explanation": "This is a local command and does not contact GitHub.",
+      "code": "git --version",
+      "language": "bash",
+      "expected_output": "git version 2.x.x (the exact version depends on your installation)"
+    },
+    {
+      "title": "Open Git's general help",
+      "explanation": "Git includes built-in help for commands and concepts.",
+      "code": "git help",
+      "language": "bash",
+      "expected_output": "Git help opens or prints the general help page; the exact display depends on your terminal."
+    },
+    {
+      "title": "Inspect the current repository state",
+      "explanation": "Run this inside a Git repository to inspect the working tree and staging area.",
+      "code": "git status",
+      "language": "bash",
+      "expected_output": "On branch main\nnothing to commit, working tree clean (exact branch name and wording may vary)"
+    },
+    {
+      "title": "Read compact commit history",
+      "explanation": "This command lists commits in a compact form. It requires at least one commit.",
+      "code": "git log --oneline",
+      "language": "bash",
+      "expected_output": "A short commit hash followed by each commit message, one per line."
+    },
+    {
+      "title": "Check the current branch",
+      "explanation": "The command prints the branch currently checked out. It may print nothing when HEAD is detached.",
+      "code": "git branch --show-current",
+      "language": "bash",
+      "expected_output": "The current branch name, for example main."
+    }
+  ]
+}

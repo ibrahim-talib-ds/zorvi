@@ -1,0 +1,22 @@
+{
+  "lesson_number": 4,
+  "slug": "01-04-the-three-git-areas",
+  "title": "The Three Git Areas",
+  "description": "Understand the working directory, staging area, and repository history; trace a file through them.",
+  "duration_minutes": 40,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Understand the working directory, staging area, and repository history; trace a file through them.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the independent practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git init\ngit status\ngit add README.md\ngit diff --staged\ngit commit -m \"Add initial lab README\"\ngit status\ngit log --oneline",
+  "exercise": {
+    "type": "written",
+    "title": "Trace a file through the three Git areas",
+    "instructions": "Create a new folder named git-areas-practice and initialise it with git init. Create README.md, inspect git status, stage it with git add README.md, inspect git diff --staged, and create a commit. Finish by running git status and git log --oneline. Record what changed at each stage.",
+    "expected_answer": "Before staging, README.md is an untracked file in the working tree. After git add, it appears in the staging area. git diff --staged displays the content prepared for the commit. git commit records it in repository history. git status should report a clean working tree, and git log --oneline should show the new commit."
+  }
+}

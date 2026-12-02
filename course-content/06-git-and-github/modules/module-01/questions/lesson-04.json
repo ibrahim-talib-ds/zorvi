@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "01-04-the-three-git-areas",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which three areas describe the everyday Git workflow?",
+      "options": [
+        "Working tree, staging area, repository history",
+        "Browser, server, database",
+        "Local disk, RAM, CPU",
+        "Issue, pull request, release"
+      ],
+      "answer": "Working tree, staging area, repository history",
+      "explanation": "You edit in the working tree, select changes in the staging area, and record them as commits in repository history.",
+      "hint": "Think edit, prepare, record.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does git add README.md do?",
+      "options": [
+        "Stages the current content of README.md for the next commit",
+        "Creates a commit immediately",
+        "Uploads the file to GitHub",
+        "Deletes the file from the working tree"
+      ],
+      "answer": "Stages the current content of README.md for the next commit",
+      "explanation": "git add updates the staging area. A separate git commit records staged content in history.",
+      "hint": "It prepares changes; it does not record a commit.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which command shows changes that are staged for the next commit?",
+      "options": [
+        "git diff --staged",
+        "git diff",
+        "git status --branch-only",
+        "git remote -v"
+      ],
+      "answer": "git diff --staged",
+      "explanation": "git diff --staged compares the staging area with the current commit (or empty tree before the first commit).",
+      "hint": "Look for the option that explicitly mentions staged content.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "You stage a file, then edit it again before committing. What happens to the later edit?",
+      "options": [
+        "The later edit is unstaged until you add it again",
+        "It is automatically included in the staged snapshot",
+        "Git deletes the later edit",
+        "The commit happens automatically"
+      ],
+      "answer": "The later edit is unstaged until you add it again",
+      "explanation": "The staging area contains the content as it was when git add last updated it. Subsequent edits change the working tree, not the staged snapshot.",
+      "hint": "The working tree and index are separate states.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What should you verify after creating a commit?",
+      "options": [
+        "Run git status and git log --oneline to inspect the working tree and history",
+        "Assume every file was uploaded to GitHub",
+        "Delete the .git directory",
+        "Run git remote remove origin"
+      ],
+      "answer": "Run git status and git log --oneline to inspect the working tree and history",
+      "explanation": "git status verifies whether changes remain, and git log --oneline confirms the commit appears in history.",
+      "hint": "Use one command for current state and one for commit history.",
+      "points": 1
+    }
+  ]
+}

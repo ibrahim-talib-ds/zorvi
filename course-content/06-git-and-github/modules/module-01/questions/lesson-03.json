@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "01-03-git-github-and-other-hosting-platforms",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "Which statement correctly distinguishes Git and GitHub?",
+      "options": [
+        "Git is version-control software; GitHub is a hosting and collaboration platform",
+        "GitHub is the command-line version of Git",
+        "Git and GitHub are exactly the same product",
+        "Git only works inside GitHub"
+      ],
+      "answer": "Git is version-control software; GitHub is a hosting and collaboration platform",
+      "explanation": "Git manages repository history. GitHub hosts repositories and adds collaboration features such as pull requests and issues.",
+      "hint": "One is a tool; the other is an online service.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which is an alternative Git hosting platform?",
+      "options": [
+        "GitLab",
+        "Microsoft Word",
+        "SQLite",
+        "Python"
+      ],
+      "answer": "GitLab",
+      "explanation": "GitLab hosts Git repositories and provides collaboration and CI/CD features. Bitbucket and self-hosted Git servers are other options.",
+      "hint": "Choose another repository hosting service.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "What does the command git remote -v display?",
+      "options": [
+        "Configured remote names and their URLs",
+        "Every commit ever created",
+        "All local files that are ignored",
+        "The installed Git version"
+      ],
+      "answer": "Configured remote names and their URLs",
+      "explanation": "The command lists configured remotes and their fetch/push URLs. An empty result can simply mean no remote is configured.",
+      "hint": "The word remote refers to another repository.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Where does a local commit exist immediately after git commit succeeds?",
+      "options": [
+        "In the local repository history",
+        "Automatically on every teammate's computer",
+        "Only in a browser tab",
+        "In the GitHub issue tracker"
+      ],
+      "answer": "In the local repository history",
+      "explanation": "A commit is local until it is pushed or otherwise transferred to another repository.",
+      "hint": "Which command sends local commits to a remote?",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which GitHub feature is normally used to propose and review a set of changes before merging?",
+      "options": [
+        "Pull request",
+        "Git config",
+        "Working tree",
+        "Git object database"
+      ],
+      "answer": "Pull request",
+      "explanation": "A pull request presents proposed commits for discussion, review, checks, and eventual merging on GitHub.",
+      "hint": "It is a collaboration feature, not a local Git command.",
+      "points": 1
+    }
+  ]
+}

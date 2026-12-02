@@ -1,0 +1,22 @@
+{
+  "lesson_number": 1,
+  "slug": "01-01-why-version-control-matters",
+  "title": "Why Version Control Matters",
+  "description": "Compare manual file copies with tracked change history; identify collaboration and recovery problems.",
+  "duration_minutes": 30,
+  "free_preview_candidate": true,
+  "learning_objectives": [
+    "Compare manual file copies with tracked change history; identify collaboration and recovery problems.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the independent practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "text",
+  "code_example": "Project: Community Data Dashboard\nGoal: Display monthly water-quality measurements.\nStatus: Planning\n\n--- revised version ---\nProject: Community Data Dashboard\nGoal: Display monthly water-quality measurements.\nStatus: In development\nData source: Public monitoring records",
+  "exercise": {
+    "type": "written",
+    "title": "Compare two project versions",
+    "instructions": "Create two versions of a project-notes.txt file. In the second version, change the project status and add a data-source line. Compare both versions and write down what changed, why it changed, and why a reliable history is more useful than manually named copies.",
+    "expected_answer": "The second version changes the status from Planning to In development and adds the data-source line. Version control records these changes as part of a structured history, making comparisons and recovery easier than managing manual copies."
+  }
+}

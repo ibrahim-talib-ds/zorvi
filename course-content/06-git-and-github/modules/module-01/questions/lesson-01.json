@@ -1,0 +1,75 @@
+{
+  "lesson_slug": "01-01-why-version-control-matters",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "prompt": "What is the primary purpose of version control?",
+      "options": [
+        "To record and manage changes to project files over time",
+        "To replace every backup system",
+        "To automatically publish a website",
+        "To prevent all programming errors"
+      ],
+      "answer": "To record and manage changes to project files over time",
+      "explanation": "Version control records project history so changes can be inspected, compared, and recovered.",
+      "hint": "Think about tracking the evolution of files.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which statement best distinguishes a backup from version control?",
+      "options": [
+        "A backup protects copies; version control records a structured change history",
+        "A backup always records authors and diffs; version control does not",
+        "They are identical systems",
+        "Version control only stores images"
+      ],
+      "answer": "A backup protects copies; version control records a structured change history",
+      "explanation": "Backups help recover data, while version control adds history, comparison, and collaboration features. Both are useful.",
+      "hint": "Consider whether you can inspect exactly what changed.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Which change message is the most useful?",
+      "options": [
+        "update",
+        "final",
+        "Add installation instructions to README",
+        "changes 2"
+      ],
+      "answer": "Add installation instructions to README",
+      "explanation": "A specific message communicates the purpose of the change to future readers.",
+      "hint": "Choose the message that explains what changed.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "Why is version control useful in a team project?",
+      "options": [
+        "It removes the need to communicate",
+        "It supports change history, review, and coordinated work",
+        "It guarantees every change is correct",
+        "It prevents two people from editing files"
+      ],
+      "answer": "It supports change history, review, and coordinated work",
+      "explanation": "Version control provides a shared history and tools for comparing and integrating work. Teams still need communication and review.",
+      "hint": "Think about how teammates understand and combine changes.",
+      "points": 1
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": "A developer deletes a password from the latest file after committing it earlier. What is the safest conclusion?",
+      "options": [
+        "The password is certainly erased from all history",
+        "The repository is now safe automatically",
+        "The secret may remain in earlier commits and must be treated as exposed",
+        "Making the repository private removes the secret from history"
+      ],
+      "answer": "The secret may remain in earlier commits and must be treated as exposed",
+      "explanation": "A later deletion does not erase earlier commits. Revoke or rotate exposed credentials and follow an appropriate history-cleanup procedure.",
+      "hint": "Version control preserves earlier states.",
+      "points": 1
+    }
+  ]
+}

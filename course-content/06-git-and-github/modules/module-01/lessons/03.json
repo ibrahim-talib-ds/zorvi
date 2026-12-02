@@ -1,0 +1,22 @@
+{
+  "lesson_number": 3,
+  "slug": "01-03-git-github-and-other-hosting-platforms",
+  "title": "Git, GitHub, and Other Hosting Platforms",
+  "description": "Distinguish Git from GitHub and understand local tools versus hosted remote repositories.",
+  "duration_minutes": 30,
+  "free_preview_candidate": false,
+  "learning_objectives": [
+    "Distinguish Git from GitHub and understand local tools versus hosted remote repositories.",
+    "Run the demonstrated commands and interpret their output.",
+    "Complete the independent practice task."
+  ],
+  "practice_questions_target": 5,
+  "code_language": "bash",
+  "code_example": "git remote -v\ngit status\ngit log --oneline",
+  "exercise": {
+    "type": "written",
+    "title": "Distinguish local Git from GitHub",
+    "instructions": "Inspect a local Git repository with git remote -v and git status. If no local repository is available, inspect a public GitHub repository in a browser. Identify one feature handled by Git locally and two collaboration features provided by the hosting platform.",
+    "expected_answer": "Git locally records commits, compares changes, and manages branches. GitHub hosts repositories and provides features such as issues, pull requests, code review, access controls, and GitHub Actions. An empty git remote -v result means no remote is configured."
+  }
+}

@@ -80,7 +80,7 @@ def unique_map(items, label):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", nargs="?", type=Path,
-                        default=ROOT / "course-content/web-development-modules-3-to-5.json")
+                        default=ROOT / "course-content/05-web-development-application-engineering/modules/modules-03-to-05-import.json")
     parser.add_argument("--apply", action="store_true", help="Perform API writes; otherwise only show the plan.")
     parser.add_argument("--allow-published", action="store_true",
                         help="Explicitly allow lesson updates when the existing course is published.")

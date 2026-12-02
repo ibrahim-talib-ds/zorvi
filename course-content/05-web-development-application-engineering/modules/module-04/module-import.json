@@ -1,0 +1,219 @@
+{
+  "course": {
+    "title": "Web Development and Application Engineering",
+    "slug": "web-development-application-engineering",
+    "short_description": "Learn responsive CSS, practical JavaScript, and modern React frontend development through guided lessons and projects.",
+    "long_description": "This section of Web Development and Application Engineering takes learners from CSS fundamentals through JavaScript interactions and component-based React applications. Learners build responsive layouts, reason about data and browser events, and organize maintainable frontend interfaces. Each lesson includes teaching material, a worked example, a guided activity, an independent exercise, and answer-keyed knowledge checks.",
+    "difficulty": "beginner_to_intermediate",
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "React",
+      "ibrant Studio"
+    ],
+    "learning_path": "Web Development",
+    "estimated_hours": 30,
+    "duration_weeks": 4
+  },
+  "modules": [
+    {
+      "title": "JavaScript and Interactive Applications",
+      "lessons": [
+        {
+          "title": "JavaScript Fundamentals and Variables",
+          "description": "Browser script loading, console debugging, primitive values, const, let, naming, expressions and template literals.",
+          "content_markdown": "# JavaScript Fundamentals and Variables\n\n## Learning objectives\nLearners will explain and apply the concepts in this lesson, build a working example, test it, and diagnose a common mistake.\n\n## Lesson explanation\nBrowser script loading, console debugging, primitive values, const, let, naming, expressions and template literals.\n\nRead the worked example. Identify the input, the rule or logic being applied, and the visible result. Change one value at a time and predict the result before running the code. This develops debugging skills and prevents copy-and-paste learning.\n\n## Worked example\n```javascript\nconst courseTitle = \"Web Development\";\nlet completedLessons = 0;\nconst isEnrolled = true;\ncompletedLessons += 1;\nconsole.log(courseTitle, completedLessons, isEnrolled);\n```\n\n## Guided activity\nCreate a course-progress script storing learner name, course title, completed lesson count and enrolment status. Increment progress and print a readable message.\n\nDeclare stable values with const; use let for the changing count; increment once; log a readable message; inspect the browser console.\n\nUse browser developer tools or development-server output to check for errors. Record what you changed and why.\n\n## Practical engineering notes\n- Prefer clear names and small, focused rules or functions.\n- Test the expected path and at least one edge case.\n- Keep accessibility, readable structure and maintainability in mind.\n- Never treat user-provided input as trusted HTML or trusted server data.\n\n## Knowledge check\n1. Define the central concept in this lesson and explain why it is useful.\n2. Identify the part of the example that controls the behaviour or presentation.\n3. Describe one likely beginner error and how you would diagnose it.\n4. Name one edge case or accessibility concern that should be tested.\n5. Explain how you would improve the example if the application became larger.\n\n## Completion criteria\n- The worked example is understood and successfully run.\n- The guided activity is completed and tested.\n- The independent exercise is submitted.\n- The learner can explain key implementation decisions without relying only on copied code.\n",
+          "code_example": "const courseTitle = \"Web Development\";\nlet completedLessons = 0;\nconst isEnrolled = true;\ncompletedLessons += 1;\nconsole.log(courseTitle, completedLessons, isEnrolled);",
+          "exercise": "--- QUESTION ---\n\nCreate a course-progress script storing learner name, course title, completed lesson count and enrolment status. Increment progress and print a readable message.\n\n1. Complete the implementation described above.\n2. Test the normal user flow and one edge case.\n3. Submit the source code and a short explanation of your decisions.\n4. Identify one improvement you would make before production use.\n\n--- SOLUTION ---\n\nUse const for learnerName and courseTitle, let for completedLessons, increment with += 1, and print the values with console.log.\n\nEquivalent implementations are acceptable when they meet the requirements and handle the stated edge case.\n",
+          "duration_minutes": 50,
+          "code_language": "javascript",
+          "practical_examples": [
+            {
+              "title": "Guided worked example",
+              "explanation": "Run this example, change one value or rule, and explain the effect before moving on.",
+              "code": "const courseTitle = \"Web Development\";\nlet completedLessons = 0;\nconst isEnrolled = true;\ncompletedLessons += 1;\nconsole.log(courseTitle, completedLessons, isEnrolled);",
+              "language": "javascript",
+              "expected_output": "The example should run without errors and demonstrate the concept described in this lesson."
+            }
+          ],
+          "practice_questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "When should const be preferred?",
+              "options": [
+                "Whenever a variable is never reassigned",
+                "Only for numbers",
+                "When a variable must be reassigned",
+                "Only inside loops"
+              ],
+              "answer": "Whenever a variable is never reassigned",
+              "explanation": "const prevents rebinding and communicates that the variable binding is stable.",
+              "hint": "Ask whether the variable name will be assigned a different value later.",
+              "points": 1
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What does the defer attribute do for an external script?",
+              "options": [
+                "Runs it before HTML parsing",
+                "Waits until HTML parsing is complete before executing",
+                "Turns JavaScript into CSS",
+                "Prevents the browser from downloading it"
+              ],
+              "answer": "Waits until HTML parsing is complete before executing",
+              "explanation": "Deferred scripts execute after parsing and before DOMContentLoaded.",
+              "hint": "Think about the relationship between parsing HTML and running the script.",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "title": "Data Types, Conditions, and Loops",
+          "description": "Primitive and reference types, strict equality, truthy and falsy values, if/else, for, while, for...of and input validation.",
+          "content_markdown": "# Data Types, Conditions, and Loops\n\n## Learning objectives\nLearners will explain and apply the concepts in this lesson, build a working example, test it, and diagnose a common mistake.\n\n## Lesson explanation\nPrimitive and reference types, strict equality, truthy and falsy values, if/else, for, while, for...of and input validation.\n\nRead the worked example. Identify the input, the rule or logic being applied, and the visible result. Change one value at a time and predict the result before running the code. This develops debugging skills and prevents copy-and-paste learning.\n\n## Worked example\n```javascript\nconst scores = [72, 88, 49, 95];\nlet total = 0;\nlet passCount = 0;\nfor (const score of scores) {\n  total += score;\n  if (score >= 50) passCount += 1;\n}\nconst average = scores.length ? total / scores.length : null;\nconsole.log({ passCount, average });\n```\n\n## Guided activity\nWrite a score analyser that counts passing scores of 50 or higher and calculates an average. Define safe behaviour for an empty array.\n\nCreate five numeric scores; iterate with for...of; count passing scores; guard against division by zero; print count and average.\n\nUse browser developer tools or development-server output to check for errors. Record what you changed and why.\n\n## Practical engineering notes\n- Prefer clear names and small, focused rules or functions.\n- Test the expected path and at least one edge case.\n- Keep accessibility, readable structure and maintainability in mind.\n- Never treat user-provided input as trusted HTML or trusted server data.\n\n## Knowledge check\n1. Define the central concept in this lesson and explain why it is useful.\n2. Identify the part of the example that controls the behaviour or presentation.\n3. Describe one likely beginner error and how you would diagnose it.\n4. Name one edge case or accessibility concern that should be tested.\n5. Explain how you would improve the example if the application became larger.\n\n## Completion criteria\n- The worked example is understood and successfully run.\n- The guided activity is completed and tested.\n- The independent exercise is submitted.\n- The learner can explain key implementation decisions without relying only on copied code.\n",
+          "code_example": "const scores = [72, 88, 49, 95];\nlet total = 0;\nlet passCount = 0;\nfor (const score of scores) {\n  total += score;\n  if (score >= 50) passCount += 1;\n}\nconst average = scores.length ? total / scores.length : null;\nconsole.log({ passCount, average });",
+          "exercise": "--- QUESTION ---\n\nWrite a score analyser that counts passing scores of 50 or higher and calculates an average. Define safe behaviour for an empty array.\n\n1. Complete the implementation described above.\n2. Test the normal user flow and one edge case.\n3. Submit the source code and a short explanation of your decisions.\n4. Identify one improvement you would make before production use.\n\n--- SOLUTION ---\n\nUse a total and passCount variable. Loop through scores, add each score to total, increment passCount when score >= 50, and calculate average only when scores.length is non-zero.\n\nEquivalent implementations are acceptable when they meet the requirements and handle the stated edge case.\n",
+          "duration_minutes": 50,
+          "code_language": "javascript",
+          "practical_examples": [
+            {
+              "title": "Guided worked example",
+              "explanation": "Run this example, change one value or rule, and explain the effect before moving on.",
+              "code": "const scores = [72, 88, 49, 95];\nlet total = 0;\nlet passCount = 0;\nfor (const score of scores) {\n  total += score;\n  if (score >= 50) passCount += 1;\n}\nconst average = scores.length ? total / scores.length : null;\nconsole.log({ passCount, average });",
+              "language": "javascript",
+              "expected_output": "The example should run without errors and demonstrate the concept described in this lesson."
+            }
+          ],
+          "practice_questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Which operator checks equality without type coercion?",
+              "options": [
+                "==",
+                "===",
+                "=",
+                "!="
+              ],
+              "answer": "===",
+              "explanation": "Strict equality compares without converting the operand types.",
+              "hint": "Choose the equality operator with three equals signs.",
+              "points": 1
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which loop is especially readable for iterating over array values?",
+              "options": [
+                "for...of",
+                "switch",
+                "try...catch",
+                "if...else"
+              ],
+              "answer": "for...of",
+              "explanation": "for...of iterates over values from an iterable such as an array.",
+              "hint": "Choose the loop syntax designed to visit each value.",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "title": "Functions, Arrays, and Objects",
+          "description": "Function declarations and arrow functions, parameters, return values, array map/filter/find/reduce, object properties, destructuring and immutable updates.",
+          "content_markdown": "# Functions, Arrays, and Objects\n\n## Learning objectives\nLearners will explain and apply the concepts in this lesson, build a working example, test it, and diagnose a common mistake.\n\n## Lesson explanation\nFunction declarations and arrow functions, parameters, return values, array map/filter/find/reduce, object properties, destructuring and immutable updates.\n\nRead the worked example. Identify the input, the rule or logic being applied, and the visible result. Change one value at a time and predict the result before running the code. This develops debugging skills and prevents copy-and-paste learning.\n\n## Worked example\n```javascript\nconst tasks = [{ id: 1, title: \"Read CSS\", done: true }, { id: 2, title: \"Practise JS\", done: false }];\nconst openTasks = items => items.filter(task => !task.done);\nconst titles = openTasks(tasks).map(task => task.title);\nconsole.log(titles);\n```\n\n## Guided activity\nModel learning tasks as objects. Write functions to add a task, find a task by ID and return incomplete tasks. Explain which operations mutate the original array.\n\nCreate task objects; filter incomplete tasks; find a task by ID; return a new array with an added task using spread syntax.\n\nUse browser developer tools or development-server output to check for errors. Record what you changed and why.\n\n## Practical engineering notes\n- Prefer clear names and small, focused rules or functions.\n- Test the expected path and at least one edge case.\n- Keep accessibility, readable structure and maintainability in mind.\n- Never treat user-provided input as trusted HTML or trusted server data.\n\n## Knowledge check\n1. Define the central concept in this lesson and explain why it is useful.\n2. Identify the part of the example that controls the behaviour or presentation.\n3. Describe one likely beginner error and how you would diagnose it.\n4. Name one edge case or accessibility concern that should be tested.\n5. Explain how you would improve the example if the application became larger.\n\n## Completion criteria\n- The worked example is understood and successfully run.\n- The guided activity is completed and tested.\n- The independent exercise is submitted.\n- The learner can explain key implementation decisions without relying only on copied code.\n",
+          "code_example": "const tasks = [{ id: 1, title: \"Read CSS\", done: true }, { id: 2, title: \"Practise JS\", done: false }];\nconst openTasks = items => items.filter(task => !task.done);\nconst titles = openTasks(tasks).map(task => task.title);\nconsole.log(titles);",
+          "exercise": "--- QUESTION ---\n\nModel learning tasks as objects. Write functions to add a task, find a task by ID and return incomplete tasks. Explain which operations mutate the original array.\n\n1. Complete the implementation described above.\n2. Test the normal user flow and one edge case.\n3. Submit the source code and a short explanation of your decisions.\n4. Identify one improvement you would make before production use.\n\n--- SOLUTION ---\n\nUse items.filter(task => !task.done), items.find(task => task.id === id), and [...items, newTask]. These return new values without mutating the original array.\n\nEquivalent implementations are acceptable when they meet the requirements and handle the stated edge case.\n",
+          "duration_minutes": 50,
+          "code_language": "javascript",
+          "practical_examples": [
+            {
+              "title": "Guided worked example",
+              "explanation": "Run this example, change one value or rule, and explain the effect before moving on.",
+              "code": "const tasks = [{ id: 1, title: \"Read CSS\", done: true }, { id: 2, title: \"Practise JS\", done: false }];\nconst openTasks = items => items.filter(task => !task.done);\nconst titles = openTasks(tasks).map(task => task.title);\nconsole.log(titles);",
+              "language": "javascript",
+              "expected_output": "The example should run without errors and demonstrate the concept described in this lesson."
+            }
+          ],
+          "practice_questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "What does Array.prototype.filter() return?",
+              "options": [
+                "The first matching item",
+                "A new array containing matching items",
+                "A number",
+                "The original array after sorting"
+              ],
+              "answer": "A new array containing matching items",
+              "explanation": "filter creates a new array containing items for which the callback returns true.",
+              "hint": "It selects zero or more elements into a result collection.",
+              "points": 1
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Why should a function return a value?",
+              "options": [
+                "So other code can use its result",
+                "To automatically style the page",
+                "To stop the browser",
+                "To create a CSS selector"
+              ],
+              "answer": "So other code can use its result",
+              "explanation": "Returning a value makes a function composable and easier to test.",
+              "hint": "Think about how a caller receives the result of a calculation.",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "title": "DOM Manipulation and Event Handling",
+          "description": "DOM selection, textContent, classList, createElement, event listeners, form submit, preventDefault, event delegation and safe user input.",
+          "content_markdown": "# DOM Manipulation and Event Handling\n\n## Learning objectives\nLearners will explain and apply the concepts in this lesson, build a working example, test it, and diagnose a common mistake.\n\n## Lesson explanation\nDOM selection, textContent, classList, createElement, event listeners, form submit, preventDefault, event delegation and safe user input.\n\nRead the worked example. Identify the input, the rule or logic being applied, and the visible result. Change one value at a time and predict the result before running the code. This develops debugging skills and prevents copy-and-paste learning.\n\n## Worked example\n```javascript\nconst form = document.querySelector(\"#task-form\");\nconst input = document.querySelector(\"#task-title\");\nconst list = document.querySelector(\"#task-list\");\nform.addEventListener(\"submit\", event => {\n  event.preventDefault();\n  const title = input.value.trim();\n  if (!title) return;\n  const item = document.createElement(\"li\");\n  item.textContent = title;\n  list.append(item);\n  form.reset();\n});\n```\n\n## Guided activity\nBuild a task list where users can add non-empty tasks and mark them complete. Use textContent and classList; never insert user input with innerHTML.\n\nCreate a form and list; prevent default submission; trim and validate input; create list items with createElement; add a completion control that toggles a class.\n\nUse browser developer tools or development-server output to check for errors. Record what you changed and why.\n\n## Practical engineering notes\n- Prefer clear names and small, focused rules or functions.\n- Test the expected path and at least one edge case.\n- Keep accessibility, readable structure and maintainability in mind.\n- Never treat user-provided input as trusted HTML or trusted server data.\n\n## Knowledge check\n1. Define the central concept in this lesson and explain why it is useful.\n2. Identify the part of the example that controls the behaviour or presentation.\n3. Describe one likely beginner error and how you would diagnose it.\n4. Name one edge case or accessibility concern that should be tested.\n5. Explain how you would improve the example if the application became larger.\n\n## Completion criteria\n- The worked example is understood and successfully run.\n- The guided activity is completed and tested.\n- The independent exercise is submitted.\n- The learner can explain key implementation decisions without relying only on copied code.\n",
+          "code_example": "const form = document.querySelector(\"#task-form\");\nconst input = document.querySelector(\"#task-title\");\nconst list = document.querySelector(\"#task-list\");\nform.addEventListener(\"submit\", event => {\n  event.preventDefault();\n  const title = input.value.trim();\n  if (!title) return;\n  const item = document.createElement(\"li\");\n  item.textContent = title;\n  list.append(item);\n  form.reset();\n});",
+          "exercise": "--- QUESTION ---\n\nBuild a task list where users can add non-empty tasks and mark them complete. Use textContent and classList; never insert user input with innerHTML.\n\n1. Complete the implementation described above.\n2. Test the normal user flow and one edge case.\n3. Submit the source code and a short explanation of your decisions.\n4. Identify one improvement you would make before production use.\n\n--- SOLUTION ---\n\nHandle submit with preventDefault(), trim the input, return if empty, create an li, set li.textContent, append it and reset the form. Add a button listener that toggles a completed class.\n\nEquivalent implementations are acceptable when they meet the requirements and handle the stated edge case.\n",
+          "duration_minutes": 50,
+          "code_language": "javascript",
+          "practical_examples": [
+            {
+              "title": "Guided worked example",
+              "explanation": "Run this example, change one value or rule, and explain the effect before moving on.",
+              "code": "const form = document.querySelector(\"#task-form\");\nconst input = document.querySelector(\"#task-title\");\nconst list = document.querySelector(\"#task-list\");\nform.addEventListener(\"submit\", event => {\n  event.preventDefault();\n  const title = input.value.trim();\n  if (!title) return;\n  const item = document.createElement(\"li\");\n  item.textContent = title;\n  list.append(item);\n  form.reset();\n});",
+              "language": "javascript",
+              "expected_output": "The example should run without errors and demonstrate the concept described in this lesson."
+            }
+          ],
+          "practice_questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Which property should be used to insert plain user-provided text safely?",
+              "options": [
+                "innerHTML",
+                "textContent",
+                "outerHTML",
+                "document.write"
+              ],
+              "answer": "textContent",
+              "explanation": "textContent treats the value as text rather than parsing it as HTML.",
+              "hint": "Choose the property that does not interpret the input as markup.",
+              "points": 1
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Why call preventDefault() in a JavaScript form submit handler?",
+              "options": [
+                "To prevent the browser's default form navigation or reload",
+                "To disable all buttons",
+                "To delete the form",
+                "To skip validation permanently"
+              ],
+              "answer": "To prevent the browser's default form navigation or reload",
+              "explanation": "It allows the application to handle submission in JavaScript.",
+              "hint": "Think about what the browser normally does when a form is submitted.",
+              "points": 1
+            }
+          ]
+        }
+      ],
+      "description": "Learn JavaScript fundamentals and use data structures, functions, DOM APIs, and browser events to build interactive applications."
+    }
+  ]
+}

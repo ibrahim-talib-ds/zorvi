@@ -1,0 +1,226 @@
+{
+  "course": {
+    "title": "Web Development and Application Engineering",
+    "slug": "web-development-application-engineering",
+    "short_description": "Learn responsive CSS, practical JavaScript, and modern React frontend development through guided lessons and projects.",
+    "long_description": "This section of Web Development and Application Engineering takes learners from CSS fundamentals through JavaScript interactions and component-based React applications. Learners build responsive layouts, reason about data and browser events, and organize maintainable frontend interfaces. Each lesson includes teaching material, a worked example, a guided activity, an independent exercise, and answer-keyed knowledge checks.",
+    "difficulty": "beginner_to_intermediate",
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "React",
+      "ibrant Studio"
+    ],
+    "learning_path": "Web Development",
+    "estimated_hours": 30,
+    "duration_weeks": 4
+  },
+  "modules": [
+    {
+      "title": "CSS and Responsive Web Design",
+      "lessons": [
+        {
+          "title": "CSS Fundamentals and Selectors",
+          "description": "CSS rules, external stylesheets, type, class, ID and descendant selectors, pseudo-classes, cascade, specificity and inheritance.",
+          "content_markdown": "# CSS Fundamentals and Selectors\n\n## Learning objectives\nLearners will explain and apply the concepts in this lesson, build a working example, test it, and diagnose a common mistake.\n\n## Lesson explanation\nCSS rules, external stylesheets, type, class, ID and descendant selectors, pseudo-classes, cascade, specificity and inheritance.\n\nRead the worked example. Identify the input, the rule or logic being applied, and the visible result. Change one value at a time and predict the result before running the code. This develops debugging skills and prevents copy-and-paste learning.\n\n## Worked example\n```css\n.page { max-width: 60rem; margin: 0 auto; padding: 2rem; }\n.page__title { color: #17324d; }\nnav a:hover, nav a:focus-visible { text-decoration: underline; }\n```\n\n## Guided activity\nBuild a profile card using an external stylesheet, reusable classes, a descendant selector, and visible hover and keyboard-focus states.\n\nLink styles.css; style the heading with .profile__title; style paragraphs with p; style links inside nav; add hover and focus-visible rules.\n\nUse browser developer tools or development-server output to check for errors. Record what you changed and why.\n\n## Practical engineering notes\n- Prefer clear names and small, focused rules or functions.\n- Test the expected path and at least one edge case.\n- Keep accessibility, readable structure and maintainability in mind.\n- Never treat user-provided input as trusted HTML or trusted server data.\n\n## Knowledge check\n1. Define the central concept in this lesson and explain why it is useful.\n2. Identify the part of the example that controls the behaviour or presentation.\n3. Describe one likely beginner error and how you would diagnose it.\n4. Name one edge case or accessibility concern that should be tested.\n5. Explain how you would improve the example if the application became larger.\n\n## Completion criteria\n- The worked example is understood and successfully run.\n- The guided activity is completed and tested.\n- The independent exercise is submitted.\n- The learner can explain key implementation decisions without relying only on copied code.\n",
+          "code_example": ".page { max-width: 60rem; margin: 0 auto; padding: 2rem; }\n.page__title { color: #17324d; }\nnav a:hover, nav a:focus-visible { text-decoration: underline; }",
+          "exercise": "--- QUESTION ---\n\nBuild a profile card using an external stylesheet, reusable classes, a descendant selector, and visible hover and keyboard-focus states.\n\n1. Complete the implementation described above.\n2. Test the normal user flow and one edge case.\n3. Submit the source code and a short explanation of your decisions.\n4. Identify one improvement you would make before production use.\n\n--- SOLUTION ---\n\nUse <link rel=\"stylesheet\" href=\"styles.css\">. Apply .profile__title { color: #17324d; }, p { line-height: 1.6; }, nav a { text-decoration: none; }, and nav a:hover, nav a:focus-visible { text-decoration: underline; }.\n\nEquivalent implementations are acceptable when they meet the requirements and handle the stated edge case.\n",
+          "duration_minutes": 50,
+          "code_language": "css",
+          "practical_examples": [
+            {
+              "title": "Guided worked example",
+              "explanation": "Run this example, change one value or rule, and explain the effect before moving on.",
+              "code": ".page { max-width: 60rem; margin: 0 auto; padding: 2rem; }\n.page__title { color: #17324d; }\nnav a:hover, nav a:focus-visible { text-decoration: underline; }",
+              "language": "css",
+              "expected_output": "The example should run without errors and demonstrate the concept described in this lesson."
+            }
+          ],
+          "practice_questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Which selector targets every element with class profile-card?",
+              "options": [
+                "#profile-card",
+                ".profile-card",
+                "profile-card",
+                "*profile-card"
+              ],
+              "answer": ".profile-card",
+              "explanation": "A class selector begins with a dot and can be reused across multiple elements.",
+              "hint": "Remember the punctuation used before a class name in CSS.",
+              "points": 1
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which selector has higher specificity: .card or #main-card?",
+              "options": [
+                ".card",
+                "#main-card",
+                "They are equal",
+                "Source order always wins"
+              ],
+              "answer": "#main-card",
+              "explanation": "An ID selector has higher specificity than a class selector.",
+              "hint": "Compare the selector types, not their position in the file.",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "title": "Colors, Typography, Spacing, and Layout",
+          "description": "Design tokens, CSS custom properties, readable typography, accessible contrast, box sizing, margin, padding, borders and max-width.",
+          "content_markdown": "# Colors, Typography, Spacing, and Layout\n\n## Learning objectives\nLearners will explain and apply the concepts in this lesson, build a working example, test it, and diagnose a common mistake.\n\n## Lesson explanation\nDesign tokens, CSS custom properties, readable typography, accessible contrast, box sizing, margin, padding, borders and max-width.\n\nRead the worked example. Identify the input, the rule or logic being applied, and the visible result. Change one value at a time and predict the result before running the code. This develops debugging skills and prevents copy-and-paste learning.\n\n## Worked example\n```css\n* { box-sizing: border-box; }\n:root { --ink: #172b3a; --muted: #526574; --space: 1rem; }\nbody { color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }\n.card { max-width: 42rem; margin: 2rem auto; padding: 1.5rem; border: 1px solid #d7e0e7; }\n```\n\n## Guided activity\nDesign a course information card with reusable color and spacing tokens. Inspect the box model at 200% zoom.\n\nDefine four custom properties; set a readable font stack and line-height; build a card with padding, border, radius and max-width; inspect computed dimensions.\n\nUse browser developer tools or development-server output to check for errors. Record what you changed and why.\n\n## Practical engineering notes\n- Prefer clear names and small, focused rules or functions.\n- Test the expected path and at least one edge case.\n- Keep accessibility, readable structure and maintainability in mind.\n- Never treat user-provided input as trusted HTML or trusted server data.\n\n## Knowledge check\n1. Define the central concept in this lesson and explain why it is useful.\n2. Identify the part of the example that controls the behaviour or presentation.\n3. Describe one likely beginner error and how you would diagnose it.\n4. Name one edge case or accessibility concern that should be tested.\n5. Explain how you would improve the example if the application became larger.\n\n## Completion criteria\n- The worked example is understood and successfully run.\n- The guided activity is completed and tested.\n- The independent exercise is submitted.\n- The learner can explain key implementation decisions without relying only on copied code.\n",
+          "code_example": "* { box-sizing: border-box; }\n:root { --ink: #172b3a; --muted: #526574; --space: 1rem; }\nbody { color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }\n.card { max-width: 42rem; margin: 2rem auto; padding: 1.5rem; border: 1px solid #d7e0e7; }",
+          "exercise": "--- QUESTION ---\n\nDesign a course information card with reusable color and spacing tokens. Inspect the box model at 200% zoom.\n\n1. Complete the implementation described above.\n2. Test the normal user flow and one edge case.\n3. Submit the source code and a short explanation of your decisions.\n4. Identify one improvement you would make before production use.\n\n--- SOLUTION ---\n\nDefine tokens in :root. Use box-sizing: border-box globally, a system font stack, line-height: 1.6, and a card with max-width, margin, padding and border.\n\nEquivalent implementations are acceptable when they meet the requirements and handle the stated edge case.\n",
+          "duration_minutes": 50,
+          "code_language": "css",
+          "practical_examples": [
+            {
+              "title": "Guided worked example",
+              "explanation": "Run this example, change one value or rule, and explain the effect before moving on.",
+              "code": "* { box-sizing: border-box; }\n:root { --ink: #172b3a; --muted: #526574; --space: 1rem; }\nbody { color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }\n.card { max-width: 42rem; margin: 2rem auto; padding: 1.5rem; border: 1px solid #d7e0e7; }",
+              "language": "css",
+              "expected_output": "The example should run without errors and demonstrate the concept described in this lesson."
+            }
+          ],
+          "practice_questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Which box-model area creates space between content and its border?",
+              "options": [
+                "Margin",
+                "Padding",
+                "Outline",
+                "Gap"
+              ],
+              "answer": "Padding",
+              "explanation": "Padding is inside the border; margin is outside the border.",
+              "hint": "Think about which space is included inside the element's visible box.",
+              "points": 1
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Why is box-sizing: border-box commonly applied globally?",
+              "options": [
+                "It removes all margins",
+                "It includes padding and border in declared width",
+                "It disables inheritance",
+                "It makes every element a grid"
+              ],
+              "answer": "It includes padding and border in declared width",
+              "explanation": "This makes sizing calculations more predictable.",
+              "hint": "Consider how the rendered width relates to the CSS width property.",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "title": "Flexbox and CSS Grid",
+          "description": "Flexbox main and cross axes, alignment, wrapping, gap, Grid rows and columns, repeat(), minmax() and responsive tracks.",
+          "content_markdown": "# Flexbox and CSS Grid\n\n## Learning objectives\nLearners will explain and apply the concepts in this lesson, build a working example, test it, and diagnose a common mistake.\n\n## Lesson explanation\nFlexbox main and cross axes, alignment, wrapping, gap, Grid rows and columns, repeat(), minmax() and responsive tracks.\n\nRead the worked example. Identify the input, the rule or logic being applied, and the visible result. Change one value at a time and predict the result before running the code. This develops debugging skills and prevents copy-and-paste learning.\n\n## Worked example\n```css\n.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }\n```\n\n## Guided activity\nBuild a three-card course catalogue. Use Flexbox for the header and Grid for the cards. Test long labels and narrow widths.\n\nAlign brand and navigation with Flexbox; create cards with Grid and minmax(); use gap instead of child margins; test wide, medium and narrow widths.\n\nUse browser developer tools or development-server output to check for errors. Record what you changed and why.\n\n## Practical engineering notes\n- Prefer clear names and small, focused rules or functions.\n- Test the expected path and at least one edge case.\n- Keep accessibility, readable structure and maintainability in mind.\n- Never treat user-provided input as trusted HTML or trusted server data.\n\n## Knowledge check\n1. Define the central concept in this lesson and explain why it is useful.\n2. Identify the part of the example that controls the behaviour or presentation.\n3. Describe one likely beginner error and how you would diagnose it.\n4. Name one edge case or accessibility concern that should be tested.\n5. Explain how you would improve the example if the application became larger.\n\n## Completion criteria\n- The worked example is understood and successfully run.\n- The guided activity is completed and tested.\n- The independent exercise is submitted.\n- The learner can explain key implementation decisions without relying only on copied code.\n",
+          "code_example": ".toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }",
+          "exercise": "--- QUESTION ---\n\nBuild a three-card course catalogue. Use Flexbox for the header and Grid for the cards. Test long labels and narrow widths.\n\n1. Complete the implementation described above.\n2. Test the normal user flow and one edge case.\n3. Submit the source code and a short explanation of your decisions.\n4. Identify one improvement you would make before production use.\n\n--- SOLUTION ---\n\nUse display:flex with align-items, justify-content, gap and flex-wrap for the toolbar. Use repeat(auto-fit, minmax(14rem, 1fr)) and gap for the card grid.\n\nEquivalent implementations are acceptable when they meet the requirements and handle the stated edge case.\n",
+          "duration_minutes": 50,
+          "code_language": "css",
+          "practical_examples": [
+            {
+              "title": "Guided worked example",
+              "explanation": "Run this example, change one value or rule, and explain the effect before moving on.",
+              "code": ".toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }",
+              "language": "css",
+              "expected_output": "The example should run without errors and demonstrate the concept described in this lesson."
+            }
+          ],
+          "practice_questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "Which layout system is designed to control rows and columns together?",
+              "options": [
+                "Flexbox",
+                "CSS Grid",
+                "Float",
+                "Position: absolute"
+              ],
+              "answer": "CSS Grid",
+              "explanation": "Grid is a two-dimensional layout system.",
+              "hint": "One system is one-dimensional; the other handles both axes.",
+              "points": 1
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "What does flex-wrap: wrap allow?",
+              "options": [
+                "Items to overlap",
+                "Items to move onto another line",
+                "The container to become fixed width",
+                "The main axis to disappear"
+              ],
+              "answer": "Items to move onto another line",
+              "explanation": "Wrapping allows flex items to flow onto additional lines when space is limited.",
+              "hint": "Think about what happens when the row runs out of room.",
+              "points": 1
+            }
+          ]
+        },
+        {
+          "title": "Responsive Design and Mobile-First Development",
+          "description": "Viewport configuration, fluid sizing, responsive images, mobile-first defaults, content-driven media queries and accessible focus states.",
+          "content_markdown": "# Responsive Design and Mobile-First Development\n\n## Learning objectives\nLearners will explain and apply the concepts in this lesson, build a working example, test it, and diagnose a common mistake.\n\n## Lesson explanation\nViewport configuration, fluid sizing, responsive images, mobile-first defaults, content-driven media queries and accessible focus states.\n\nRead the worked example. Identify the input, the rule or logic being applied, and the visible result. Change one value at a time and predict the result before running the code. This develops debugging skills and prevents copy-and-paste learning.\n\n## Worked example\n```css\n.page { width: min(100% - 2rem, 70rem); margin-inline: auto; }\n.hero { display: grid; gap: 1.5rem; }\n.hero img { max-width: 100%; height: auto; }\n@media (min-width: 48rem) {\n  .hero { grid-template-columns: 1.2fr 1fr; }\n}\n```\n\n## Guided activity\nCreate a responsive business landing page with a hero, services and contact action. Start with one column and add a wider layout when content needs it.\n\nAdd viewport meta; constrain page width fluidly; make images responsive; add a content-driven media query; test keyboard navigation and text zoom.\n\nUse browser developer tools or development-server output to check for errors. Record what you changed and why.\n\n## Practical engineering notes\n- Prefer clear names and small, focused rules or functions.\n- Test the expected path and at least one edge case.\n- Keep accessibility, readable structure and maintainability in mind.\n- Never treat user-provided input as trusted HTML or trusted server data.\n\n## Knowledge check\n1. Define the central concept in this lesson and explain why it is useful.\n2. Identify the part of the example that controls the behaviour or presentation.\n3. Describe one likely beginner error and how you would diagnose it.\n4. Name one edge case or accessibility concern that should be tested.\n5. Explain how you would improve the example if the application became larger.\n\n## Completion criteria\n- The worked example is understood and successfully run.\n- The guided activity is completed and tested.\n- The independent exercise is submitted.\n- The learner can explain key implementation decisions without relying only on copied code.\n",
+          "code_example": ".page { width: min(100% - 2rem, 70rem); margin-inline: auto; }\n.hero { display: grid; gap: 1.5rem; }\n.hero img { max-width: 100%; height: auto; }\n@media (min-width: 48rem) {\n  .hero { grid-template-columns: 1.2fr 1fr; }\n}",
+          "exercise": "--- QUESTION ---\n\nCreate a responsive business landing page with a hero, services and contact action. Start with one column and add a wider layout when content needs it.\n\n1. Complete the implementation described above.\n2. Test the normal user flow and one edge case.\n3. Submit the source code and a short explanation of your decisions.\n4. Identify one improvement you would make before production use.\n\n--- SOLUTION ---\n\nUse the viewport meta tag, a fluid page width, images with max-width:100% and height:auto, and a min-width media query to change the hero to two columns.\n\nEquivalent implementations are acceptable when they meet the requirements and handle the stated edge case.\n",
+          "duration_minutes": 50,
+          "code_language": "css",
+          "practical_examples": [
+            {
+              "title": "Mobile viewport configuration",
+              "explanation": "Place this viewport declaration inside the document head so the layout uses the device width.",
+              "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+              "language": "html",
+              "expected_output": "On a mobile browser, the page uses the device viewport width instead of a scaled desktop layout."
+            },
+            {
+              "title": "Fluid mobile-first hero layout",
+              "explanation": "The hero starts in one column and gains two columns when the content has enough room.",
+              "code": ".page { width: min(100% - 2rem, 70rem); margin-inline: auto; }\n.hero { display: grid; gap: 1.5rem; }\n.hero img { max-width: 100%; height: auto; }\n@media (min-width: 48rem) {\n  .hero { grid-template-columns: 1.2fr 1fr; }\n}",
+              "language": "css",
+              "expected_output": "The hero is one column below 48rem and two columns at or above the breakpoint; the image never exceeds its container."
+            }
+          ],
+          "practice_questions": [
+            {
+              "type": "multiple_choice",
+              "prompt": "In mobile-first CSS, which layout should be the default?",
+              "options": [
+                "The narrow-screen layout",
+                "The widest desktop layout",
+                "A fixed 1200px layout",
+                "A layout hidden from mobile"
+              ],
+              "answer": "The narrow-screen layout",
+              "explanation": "Mobile-first starts with a usable narrow layout and adds enhancements at wider breakpoints.",
+              "hint": "Start with the smallest available viewport.",
+              "points": 1
+            },
+            {
+              "type": "multiple_choice",
+              "prompt": "Which rule prevents an image from exceeding its container width?",
+              "options": [
+                "width: 100vw",
+                "max-width: 100%; height: auto",
+                "position: fixed",
+                "overflow: visible"
+              ],
+              "answer": "max-width: 100%; height: auto",
+              "explanation": "The image can shrink to fit while retaining its aspect ratio.",
+              "hint": "Use a maximum width and preserve the intrinsic ratio.",
+              "points": 1
+            }
+          ]
+        }
+      ],
+      "description": "Learn to style semantic HTML with maintainable CSS, build flexible layouts with Flexbox and Grid, and deliver responsive mobile-first pages."
+    }
+  ]
+}
