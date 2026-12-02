@@ -56,28 +56,17 @@ M=[
 M.extend([
 ("Operator Overloading and Object Lifetime",[
 ("What Is Operator Overloading?","Operator overloading lets a class define how an operator works with its objects. Use it only when the meaning is natural and clear.","class Point { public: int x,y; Point(int a,int b):x(a),y(b){} Point operator+(const Point& p) const { return Point(x+p.x,y+p.y); } };"),
-("Follow Operator Overloading Rules","You cannot invent new operator symbols or change operator precedence. At least one operand must be a user-defined type.","// A class can define operator+ for Point objects.
-// It cannot redefine addition for built-in integers."),
+("Follow Operator Overloading Rules","You cannot invent new operator symbols or change operator precedence. At least one operand must be a user-defined type.","// A class can define operator+ for Point objects."),
 ("Understand References and Increment Operators","References let an operator work with an existing object. Prefix increment changes the value and returns the updated object.","class Counter { int value=0; public: Counter& operator++(){ ++value; return *this; } int get() const { return value; } };"),
-("Overload Stream Output","A stream insertion operator can make an object easy to print with cout. It normally returns the output stream by reference.","#include <iostream>
-class Point { public: int x=2,y=3; };
-std::ostream& operator<<(std::ostream& out,const Point& p){ return out << p.x << p.y; }"),
+("Overload Stream Output","A stream insertion operator can make an object easy to print with cout. It normally returns the output stream by reference.","class Point { public: int x=2,y=3; }; std::ostream& operator<<(std::ostream& out,const Point& p){ return out << p.x << p.y; }"),
 ("Understand Const, Destructors, and Copying","A const member function does not modify the object. A destructor runs when an object's lifetime ends. Copy constructors and copy assignment define how objects are copied.","class Student { std::string name; public: Student(const std::string& n):name(n){} const std::string& get_name() const { return name; } ~Student() = default; };")
 ]),
 ("Multidimensional Data and Class Relationships",[
-("Work with Two-Dimensional Arrays","A two-dimensional array stores rows and columns like a grid. Use two indexes to select one element.","int marks[2][3]={{80,75,90},{88,92,84}};
-std::cout << marks[1][2];"),
-("Understand C-Style Strings","A C-style string is a character array ending with a null character. Prefer std::string for normal C++ text because it manages its storage.","char code[] = {67,80,80,0};
-std::cout << code;"),
-("Understand Arrays and Pointers Together","In many expressions an array name converts to a pointer to its first element. The array and pointer are related but are not the same thing.","int values[3]={10,20,30};
-int* first=values;
-std::cout << first[1];"),
-("Use Static Members and Class Relationships","A static member belongs to the class rather than one object. Inheritance models an IS-A relationship; composition models a HAS-A relationship.","class Student { public: inline static int count=0; Student(){ ++count; } };
-class Person { public: void introduce() const {} };
-class Learner: public Person {};"),
-("Design a Small Class-Based Project","A good class protects its data, gives objects a valid starting state, and exposes clear operations. Prefer standard containers and strings before manual memory management.","#include <string>
-#include <vector>
-class Course { std::string title; std::vector<int> marks; public: Course(std::string t):title(std::move(t)){} void add_mark(int m){ if(m>=0 && m<=100) marks.push_back(m); } std::size_t size() const { return marks.size(); } };")
+("Work with Two-Dimensional Arrays","A two-dimensional array stores rows and columns like a grid. Use two indexes to select one element.","int marks[2][3]={{80,75,90},{88,92,84}};"),
+("Understand C-Style Strings","A C-style string is a character array ending with a null character. Prefer std::string for normal C++ text because it manages its storage.","char code[] = {67,80,80,0};"),
+("Understand Arrays and Pointers Together","In many expressions an array name converts to a pointer to its first element. The array and pointer are related but are not the same thing.","int values[3]={10,20,30}; int* first=values; int second=first[1];"),
+("Use Static Members and Class Relationships","A static member belongs to the class rather than one object. Inheritance models an IS-A relationship; composition models a HAS-A relationship.","class Student { public: inline static int count=0; Student(){ ++count; } }; class Person {}; class Learner: public Person {};"),
+("Design a Small Class-Based Project","A good class protects its data, gives objects a valid starting state, and exposes clear operations. Prefer standard containers and strings before manual memory management.","class Course { std::string title; std::vector<int> marks; public: Course(std::string t):title(std::move(t)){} void add_mark(int m){ if(m>=0 && m<=100) marks.push_back(m); } std::size_t size() const { return marks.size(); } };")
 ])
 ])
 def make_md(module,title,idea,code):
