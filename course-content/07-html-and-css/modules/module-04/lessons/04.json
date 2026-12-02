@@ -1,22 +1,23 @@
 {
-  "lesson_number": 4,
-  "slug": "04-04-html-tables-for-real-data",
-  "title": "HTML Tables for Real Data",
-  "description": "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
-  "duration_minutes": 45,
+  "lesson_number": 16,
+  "slug": "16-creating-html-tables",
+  "title": "Creating HTML Tables",
+  "description": "Build a table with table, tr, th, and td.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Build a table with table, tr, th, and td",
+    "Group rows with thead and tbody",
+    "Merge cells with colspan and rowspan",
+    "Explain why tables should not be used for page layout"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<table>\n  <caption>Course schedule</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr></thead>\n  <tbody><tr><td>Monday</td><td>HTML</td></tr></tbody>\n</table>",
+  "code_example": "<table>\n<tr>\n<th>Name</th>\n<th>Score</th>\n</tr>\n<tr>\n<td>Amina</td>\n<td>95</td>\n</tr>\n</table>",
   "exercise": {
     "type": "written",
-    "title": "Practice: HTML Tables for Real Data",
-    "instructions": "Create a weekly study timetable with a caption, three column headings, and at least three data rows. Use th for the headings and td for the timetable values.",
-    "expected_answer": "Use table, caption, thead, tbody, tr, th, and td. Keep each row's number of cells consistent so the columns line up."
+    "title": "Practice: Creating HTML Tables",
+    "instructions": "Create prices.html with a table with two columns, \"Fruit\" and \"Price\", and three rows of fruit. Add a <thead> for the header row and a <tbody> for the data. **Bonus:** Add a row with a cell using colspan=\"2\" that says \"Prices are in somoni\".",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

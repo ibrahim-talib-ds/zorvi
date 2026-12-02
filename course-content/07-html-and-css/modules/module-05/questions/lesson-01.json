@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "05-01-what-css-does-and-how-to-add-it",
+  "lesson_slug": "17-introduction-to-css",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What does CSS stand for?",
       "options": [
-        "CSS means Cascading Style Sheets. It controls how HTML content looks. An external stylesheet keeps design rules separate from page content.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "Computer Style System",
+        "Cascading Style Sheets",
+        "Creative Site Styles"
       ],
-      "answer": "CSS means Cascading Style Sheets. It controls how HTML content looks. An external stylesheet keeps design rules separate from page content.",
-      "explanation": "HTML gives a page its content and structure. CSS controls its appearance. With CSS you can change colours, fonts, spacing, borders, and layout. A separate CSS file keeps the design rules away from the HTML content.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "Cascading Style Sheets",
+      "hint": "Think of the full words represented by the abbreviation.",
+      "explanation": "CSS stands for Cascading Style Sheets.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which method is recommended for real projects?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Inline styles",
+        "Internal style element",
+        "External stylesheet"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Create styles.css in the same folder as index.html. Inside head, add a link element with rel=\"stylesheet\" and href=\"styles.css\". Then write CSS rules in styles.css. The browser follows the link and applies those rules to the HTML elements.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "External stylesheet",
+      "hint": "Look for the method that keeps the CSS rules in a separate file.",
+      "explanation": "An external stylesheet is best for real projects.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What are the two main parts of a CSS declaration?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Selector and comment",
+        "Property and value",
+        "Tag and attribute"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "If no style appears, check the href path and exact file name. The link element belongs in head. CSS rules do not need HTML tags around them.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Property and value",
+      "hint": "A CSS declaration is made from a setting name and the value assigned to it.",
+      "explanation": "A declaration is a property and its value.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "Which rule makes all h1 headings red?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "h1 { color: red; }",
+        "h1 = red",
+        "color: h1 red;"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "h1 { color: red; }",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "This is the correct CSS syntax.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which tag links an external stylesheet?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "<style>",
+        "<link>",
+        "<css>"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "<link>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<link rel=\"stylesheet\" href=\"...\"> links an external file.",
       "points": 1
     }
   ]

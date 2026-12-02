@@ -1,40 +1,33 @@
 {
-  "lesson_slug": "05-01-what-css-does-and-how-to-add-it",
+  "lesson_slug": "17-introduction-to-css",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Create styles.css in the same folder as index.html. Inside head, add a link element with rel=\"stylesheet\" and href=\"styles.css\". Then write CSS rules in styles.css. The browser follows the link and applies those rules to the HTML elements.",
-      "code": "/* styles.css */\nbody {\n  background-color: #f4f6f8;\n  color: #202733;\n  font-family: Arial, sans-serif;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 1: The Three Ways to Add CSS",
+      "explanation": "This example is part of the three ways to add css. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<!-- Inline -->\n<p style=\"color: navy;\">Hello</p>\n\n<!-- Internal, in the head -->\n<style>\np { color: navy; }\n</style>\n\n<!-- External, in the head -->\n<link rel=\"stylesheet\" href=\"style.css\">",
+      "language": "html",
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Create styles.css in the same folder as index.html. Inside head, add a link element with rel=\"stylesheet\" and href=\"styles.css\". Then write CSS rules in styles.css. The browser follows the link and applies those rules to the HTML elements.",
-      "code": "/* styles.css */\nbody {\n  background-color: #f4f6f8;\n  color: #202733;\n  font-family: Arial, sans-serif;\n}",
+      "title": "Example 2: Anatomy of a CSS Rule",
+      "explanation": "This example is part of anatomy of a css rule. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "selector {\nproperty: value;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Create styles.css in the same folder as index.html. Inside head, add a link element with rel=\"stylesheet\" and href=\"styles.css\". Then write CSS rules in styles.css. The browser follows the link and applies those rules to the HTML elements.",
-      "code": "/* styles.css */\nbody {\n  background-color: #f4f6f8;\n  color: #202733;\n  font-family: Arial, sans-serif;\n}",
+      "title": "Example 3: Your First Stylesheet",
+      "explanation": "This example is part of your first stylesheet. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "/* style.css */\nh1 {\ncolor: red;\n}\n\np {\ncolor: navy;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Create styles.css in the same folder as index.html. Inside head, add a link element with rel=\"stylesheet\" and href=\"styles.css\". Then write CSS rules in styles.css. The browser follows the link and applies those rules to the HTML elements.",
-      "code": "/* styles.css */\nbody {\n  background-color: #f4f6f8;\n  color: #202733;\n  font-family: Arial, sans-serif;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Create styles.css in the same folder as index.html. Inside head, add a link element with rel=\"stylesheet\" and href=\"styles.css\". Then write CSS rules in styles.css. The browser follows the link and applies those rules to the HTML elements.",
-      "code": "/* styles.css */\nbody {\n  background-color: #f4f6f8;\n  color: #202733;\n  font-family: Arial, sans-serif;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 4: Your First Stylesheet",
+      "explanation": "This example is part of your first stylesheet. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<head>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>",
+      "language": "html",
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

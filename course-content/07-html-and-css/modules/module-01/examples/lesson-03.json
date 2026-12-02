@@ -2,39 +2,25 @@
   "lesson_slug": "03-the-head-and-title-elements",
   "examples": [
     {
-      "title": "Step-by-step example",
-      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
+      "title": "Example 1: The title Element",
+      "explanation": "This example is part of the title element. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<head>\n<title>My First Page</title>\n</head>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
+      "title": "Example 2: The Character Set",
+      "explanation": "This example is part of the character set. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<meta charset=\"UTF-8\">",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
+      "title": "Example 3: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<head>\n<meta charset=\"UTF-8\">\n<title>My First Page</title>\n</head>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
-    },
-    {
-      "title": "Step-by-step example",
-      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
-      "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
-    },
-    {
-      "title": "Step-by-step example",
-      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n</html>",
-      "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

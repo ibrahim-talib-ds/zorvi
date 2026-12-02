@@ -1,40 +1,26 @@
 {
-  "lesson_slug": "02-01-links-and-navigation",
+  "lesson_slug": "05-headings-and-paragraphs",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Start with an opening a tag. Put href inside it. Write a clear name between the tags, then close the element. Use a full address for another website. Use a file name for another page in your own project. A nav element can group links that help people move around the site.",
-      "code": "<nav aria-label=\"Main navigation\">\n  <a href=\"index.html\">Home</a>\n  <a href=\"about.html\">About</a>\n  <a href=\"contact.html\">Contact</a>\n</nav>",
+      "title": "Example 1: What Headings Do",
+      "explanation": "This example is part of what headings do. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<h1>Main Title</h1>\n<h2>A Section</h2>\n<h3>A Smaller Part</h3>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start with an opening a tag. Put href inside it. Write a clear name between the tags, then close the element. Use a full address for another website. Use a file name for another page in your own project. A nav element can group links that help people move around the site.",
-      "code": "<nav aria-label=\"Main navigation\">\n  <a href=\"index.html\">Home</a>\n  <a href=\"about.html\">About</a>\n  <a href=\"contact.html\">Contact</a>\n</nav>",
+      "title": "Example 2: Paragraphs",
+      "explanation": "This example is part of paragraphs. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<p>This is the first paragraph.</p>\n<p>This is the second paragraph.</p>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start with an opening a tag. Put href inside it. Write a clear name between the tags, then close the element. Use a full address for another website. Use a file name for another page in your own project. A nav element can group links that help people move around the site.",
-      "code": "<nav aria-label=\"Main navigation\">\n  <a href=\"index.html\">Home</a>\n  <a href=\"about.html\">About</a>\n  <a href=\"contact.html\">Contact</a>\n</nav>",
+      "title": "Example 3: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<h1>Visiting Dushanbe</h1>\n<h2>Getting There</h2>\n<p>Most visitors arrive by air.</p>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Start with an opening a tag. Put href inside it. Write a clear name between the tags, then close the element. Use a full address for another website. Use a file name for another page in your own project. A nav element can group links that help people move around the site.",
-      "code": "<nav aria-label=\"Main navigation\">\n  <a href=\"index.html\">Home</a>\n  <a href=\"about.html\">About</a>\n  <a href=\"contact.html\">Contact</a>\n</nav>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Start with an opening a tag. Put href inside it. Write a clear name between the tags, then close the element. Use a full address for another website. Use a file name for another page in your own project. A nav element can group links that help people move around the site.",
-      "code": "<nav aria-label=\"Main navigation\">\n  <a href=\"index.html\">Home</a>\n  <a href=\"about.html\">About</a>\n  <a href=\"contact.html\">Contact</a>\n</nav>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

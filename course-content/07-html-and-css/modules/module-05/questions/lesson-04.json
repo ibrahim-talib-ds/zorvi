@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "05-04-fonts-text-and-readability",
+  "lesson_slug": "20-text-and-typography-styling",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Why list several fonts in font-family?",
       "options": [
-        "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "They make the page slower",
+        "Browsers use the next font if the first is not installed",
+        "Several fonts are required"
       ],
-      "answer": "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
-      "explanation": "Typography is the way text looks on a page. Good typography makes information easier to read. Font family, size, weight, line height, and text width all affect reading comfort.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "Browsers use the next font if the first is not installed",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "The browser moves to the next font if the first one is missing.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What is a generic font family?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "A font chosen by the browser maker",
+        "A fallback group such as serif or sans-serif",
+        "A font for printing only"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Choose a clear font and include a fallback. Use a larger size for main headings than paragraphs. Line height controls the space between lines. A comfortable paragraph line height is often around 1.5 or 1.6. A maximum text width can stop long lines from becoming difficult to follow.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "A fallback group such as serif or sans-serif",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "A generic family is a fallback category.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which value makes text bold?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "font-weight: 700",
+        "font-style: bold",
+        "text-bold: yes"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not use many different fonts without a reason. Do not use very long lines or tiny text. Make sure the text colour is easy to read against its background.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "font-weight: 700",
+      "hint": "Look at the example that uses value and identify the job it performs.",
+      "explanation": "font-weight: 700 makes text bold.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does line-height: 1.5 do?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Makes the text 1.5 times larger",
+        "Sets the space between lines to 1.5 times the font size",
+        "Adds 1.5 pixels of padding"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Sets the space between lines to 1.5 times the font size",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "line-height sets the spacing between lines.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "How do you remove underlines from links?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "text-decoration: none;",
+        "underline: off;",
+        "link-style: none;"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "text-decoration: none;",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "text-decoration: none; removes the underline.",
       "points": 1
     }
   ]

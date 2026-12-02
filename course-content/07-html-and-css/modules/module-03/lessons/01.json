@@ -1,22 +1,23 @@
 {
-  "lesson_number": 1,
-  "slug": "03-01-semantic-elements-header-nav-main-and-footer",
-  "title": "Semantic Elements: header, nav, main, and footer",
-  "description": "Semantic elements explain the purpose of page regions. They help browsers, assistive technology, and developers understand the page.",
-  "duration_minutes": 45,
+  "lesson_number": 9,
+  "slug": "09-html-lists",
+  "title": "HTML Lists",
+  "description": "Create unordered lists with ul and li.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Semantic elements explain the purpose of page regions. They help browsers, assistive technology, and developers understand the page.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Create unordered lists with ul and li",
+    "Create ordered lists with ol",
+    "Nest one list inside another",
+    "Choose the correct list type for the content"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
+  "code_example": "<ul>\n<li>Apples</li>\n<li>Bananas</li>\n<li>Mangoes</li>\n</ul>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Semantic Elements: header, nav, main, and footer",
-    "instructions": "Take your portfolio page and organise it into header, nav, main, and footer. Keep your existing heading and paragraphs, but move each one into the correct region.",
-    "expected_answer": "Put the site heading in header, the navigation links in nav, the page's main information in main, and copyright or contact information in footer. Use one main element for the page's main content."
+    "title": "Practice: HTML Lists",
+    "instructions": "Create shopping.html. Make: - An unordered list of five items you want to buy - An ordered list with three steps to make tea - A nested list with one category and three items inside it",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

@@ -1,40 +1,33 @@
 {
-  "lesson_slug": "08-01-responsive-design-and-the-viewport",
+  "lesson_slug": "29-understanding-responsive-design",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Add the viewport meta element inside head. It tells the mobile browser to use the device's width as the page width. This does not create the layout by itself, but it gives responsive CSS the correct starting point.",
-      "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "title": "Example 1: The Viewport Meta Tag",
+      "explanation": "This example is part of the viewport meta tag. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Add the viewport meta element inside head. It tells the mobile browser to use the device's width as the page width. This does not create the layout by itself, but it gives responsive CSS the correct starting point.",
-      "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 2: Flexible Units",
+      "explanation": "This example is part of flexible units. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "width: 800px;                                       width: 90%; with max-width: 800px;\n\nfont-size: 16px;                                    font-size: 1rem;",
+      "language": "css",
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Add the viewport meta element inside head. It tells the mobile browser to use the device's width as the page width. This does not create the layout by itself, but it gives responsive CSS the correct starting point.",
-      "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 3: Centring a Container",
+      "explanation": "This example is part of centring a container. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".container {\nwidth: 90%;\nmax-width: 1100px;\nmargin: 0 auto;\n}",
+      "language": "css",
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Add the viewport meta element inside head. It tells the mobile browser to use the device's width as the page width. This does not create the layout by itself, but it gives responsive CSS the correct starting point.",
-      "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "title": "Example 4: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "width=device-width                                   Matches the viewport to the device width",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Add the viewport meta element inside head. It tells the mobile browser to use the device's width as the page width. This does not create the layout by itself, but it gives responsive CSS the correct starting point.",
-      "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

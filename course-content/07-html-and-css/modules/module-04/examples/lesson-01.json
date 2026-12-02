@@ -1,40 +1,40 @@
 {
-  "lesson_slug": "04-01-form-basics-and-labels",
+  "lesson_slug": "13-creating-html-forms",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Start with a form element. Add a label for each field. The label's for value must match the input's id. Add a name to the input so its value can be sent. A submit button sends the form. The action tells the browser where to send it; a real website needs a server endpoint to receive the data.",
-      "code": "<form action=\"/contact\" method=\"post\">\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" name=\"name\" type=\"text\">\n  <button type=\"submit\">Send</button>\n</form>",
+      "title": "Example 1: The form Element",
+      "explanation": "This example is part of the form element. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<form action=\"/subscribe\" method=\"POST\">",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start with a form element. Add a label for each field. The label's for value must match the input's id. Add a name to the input so its value can be sent. A submit button sends the form. The action tells the browser where to send it; a real website needs a server endpoint to receive the data.",
-      "code": "<form action=\"/contact\" method=\"post\">\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" name=\"name\" type=\"text\">\n  <button type=\"submit\">Send</button>\n</form>",
+      "title": "Example 2: The form Element",
+      "explanation": "This example is part of the form element. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "</form>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start with a form element. Add a label for each field. The label's for value must match the input's id. Add a name to the input so its value can be sent. A submit button sends the form. The action tells the browser where to send it; a real website needs a server endpoint to receive the data.",
-      "code": "<form action=\"/contact\" method=\"post\">\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" name=\"name\" type=\"text\">\n  <button type=\"submit\">Send</button>\n</form>",
+      "title": "Example 3: Labels and Inputs",
+      "explanation": "This example is part of labels and inputs. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<label for=\"email\">Email:</label>\n<input type=\"email\" id=\"email\" name=\"email\">",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start with a form element. Add a label for each field. The label's for value must match the input's id. Add a name to the input so its value can be sent. A submit button sends the form. The action tells the browser where to send it; a real website needs a server endpoint to receive the data.",
-      "code": "<form action=\"/contact\" method=\"post\">\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" name=\"name\" type=\"text\">\n  <button type=\"submit\">Send</button>\n</form>",
+      "title": "Example 4: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<form action=\"/subscribe\" method=\"POST\">\n<label for=\"email\">Email:</label>\n<input type=\"email\" id=\"email\" name=\"email\">\n<button type=\"submit\">Subscribe</button>\n</form>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start with a form element. Add a label for each field. The label's for value must match the input's id. Add a name to the input so its value can be sent. A submit button sends the form. The action tells the browser where to send it; a real website needs a server endpoint to receive the data.",
-      "code": "<form action=\"/contact\" method=\"post\">\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" name=\"name\" type=\"text\">\n  <button type=\"submit\">Send</button>\n</form>",
+      "title": "Example 5: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "name=\"email\"                                           The name the server uses for this value",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

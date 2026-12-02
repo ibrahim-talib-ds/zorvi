@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "02-02-images-and-accessible-alternative-text",
+  "lesson_slug": "06-text-formatting-elements",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which tag is preferred for important text?",
       "options": [
-        "The img element displays an image. The alt attribute gives a text alternative when the image cannot be seen or loaded.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "<b>",
+        "<strong>",
+        "<i>"
       ],
-      "answer": "The img element displays an image. The alt attribute gives a text alternative when the image cannot be seen or loaded.",
-      "explanation": "An image makes a page more useful when it shows something the words cannot explain as clearly. The img element displays an image. The src attribute gives the file location. The alt attribute describes the image for someone who cannot see it or when the image cannot load.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "<strong>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<strong> carries meaning (importance). <b> only changes the look.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What does <em> usually look like in a browser?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Bold",
+        "Italic",
+        "Underlined"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Put the image file in your project folder. A common way is to create a folder called images. If the file is named campus.jpg, its path is images/campus.jpg. Write img with src and alt. The img element does not need a closing tag. Write alt text that explains the important information in the picture, not just the file name.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Italic",
+      "hint": "Look at the example that uses <em> and identify the job it performs.",
+      "explanation": "<em> is italic by default and signals emphasis.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which tag shows text that is no longer accurate, with a line through it?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "<ins>",
+        "<mark>",
+        "<del>"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Check the spelling and file extension. The image path starts from the HTML file. Do not leave out alt. Do not write a long paragraph in alt; describe the useful information briefly.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "<del>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<del> marks removed or outdated text with a strikethrough.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What is the purpose of <mark>?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "To make text a heading",
+        "To highlight text",
+        "To remove text"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "To highlight text",
+      "hint": "Look at the example that uses <mark> and identify the job it performs.",
+      "explanation": "<mark> highlights text, often for search matches.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which tag should you use for a warning that the reader must notice?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "<strong>",
+        "<small>",
+        "<i>"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "<strong>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<strong> tells readers and screen readers the warning matters.",
       "points": 1
     }
   ]

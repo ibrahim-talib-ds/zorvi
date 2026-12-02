@@ -1,22 +1,23 @@
 {
-  "lesson_number": 1,
-  "slug": "05-01-what-css-does-and-how-to-add-it",
-  "title": "What CSS Does and How to Add It",
-  "description": "CSS means Cascading Style Sheets. It controls how HTML content looks. An external stylesheet keeps design rules separate from page content.",
-  "duration_minutes": 45,
+  "lesson_number": 17,
+  "slug": "17-introduction-to-css",
+  "title": "Introduction to CSS",
+  "description": "Explain what CSS does and how it works with HTML.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "CSS means Cascading Style Sheets. It controls how HTML content looks. An external stylesheet keeps design rules separate from page content.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Explain what CSS does and how it works with HTML",
+    "Add CSS in three ways: inline, internal, and external",
+    "Identify the parts of a CSS rule",
+    "Write your first CSS rule and link a stylesheet"
   ],
   "practice_questions_target": 5,
-  "code_language": "css",
-  "code_example": "/* styles.css */\nbody {\n  background-color: #f4f6f8;\n  color: #202733;\n  font-family: Arial, sans-serif;\n}",
+  "code_language": "html",
+  "code_example": "<!-- Inline -->\n<p style=\"color: navy;\">Hello</p>\n\n<!-- Internal, in the head -->\n<style>\np { color: navy; }\n</style>\n\n<!-- External, in the head -->\n<link rel=\"stylesheet\" href=\"style.css\">",
   "exercise": {
     "type": "written",
-    "title": "Practice: What CSS Does and How to Add It",
-    "instructions": "Connect styles.css to index.html. Add a rule that changes the body text colour and font. Refresh the browser and confirm that the page changes.",
-    "expected_answer": "Use <link rel=\"stylesheet\" href=\"styles.css\"> inside head. In styles.css, write a body rule with color and font-family."
+    "title": "Practice: Introduction to CSS",
+    "instructions": "- Create style.css and link it to index.html. - Make all h1 headings a colour of your choice. - Make all p paragraphs a different colour. - Add a comment above each rule explaining what it does.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

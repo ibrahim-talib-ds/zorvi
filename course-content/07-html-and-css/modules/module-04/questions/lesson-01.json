@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "04-01-form-basics-and-labels",
+  "lesson_slug": "13-creating-html-forms",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What does the action attribute specify?",
       "options": [
-        "A form groups controls used to collect information. Every input should have a label so users know what to enter.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "The button colour",
+        "The address where form data is sent",
+        "The page title"
       ],
-      "answer": "A form groups controls used to collect information. Every input should have a label so users know what to enter.",
-      "explanation": "A form gives visitors a way to send information. A form can contain text fields, email fields, choices, and buttons. The label tells the visitor what to enter. The name attribute identifies the value when the form is submitted.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "The address where form data is sent",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "action sets the destination URL for the form data.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which method puts the data in the web address?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "POST",
+        "GET",
+        "SEND"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Start with a form element. Add a label for each field. The label's for value must match the input's id. Add a name to the input so its value can be sent. A submit button sends the form. The action tells the browser where to send it; a real website needs a server endpoint to receive the data.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "GET",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "GET places data in the URL. POST sends it in the request body.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Why must each input have a name?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "To make it bigger",
+        "So the data is sent with the form",
+        "To set the colour"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not use placeholder as the only label. Do not repeat IDs. HTML can display and submit a form, but it does not save the information without a server.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "So the data is sent with the form",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "Inputs without a name are not included when the form is sent.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "Why use <label for=\"...\">?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "It hides the input",
+        "It connects the label to the input for accessibility and easier clicking",
+        "It sends the form"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "It connects the label to the input for accessibility and easier clicking",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "for and id link the label to the input.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which button type sends a form by default?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "type=\"reset\"",
+        "type=\"submit\"",
+        "type=\"send\""
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "type=\"submit\"",
+      "hint": "Look at the example that uses type and identify the job it performs.",
+      "explanation": "type=\"submit\" sends the form.",
       "points": 1
     }
   ]

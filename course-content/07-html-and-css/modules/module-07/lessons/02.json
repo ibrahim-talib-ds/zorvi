@@ -1,22 +1,23 @@
 {
-  "lesson_number": 2,
-  "slug": "07-02-flexbox-wrapping-sizing-and-alignment",
-  "title": "Flexbox Wrapping, Sizing, and Alignment",
-  "description": "Flex items can grow, shrink, and wrap. Use gap for consistent space between items instead of adding margins everywhere.",
-  "duration_minutes": 45,
+  "lesson_number": 26,
+  "slug": "26-flexbox-alignment-and-layout",
+  "title": "Flexbox Alignment and Layout",
+  "description": "Align items on the main axis with justify-content.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Flex items can grow, shrink, and wrap. Use gap for consistent space between items instead of adding margins everywhere.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Align items on the main axis with justify-content",
+    "Align items on the cross axis with align-items",
+    "Allow items to wrap with flex-wrap",
+    "Grow an item to fill space with flex"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n.card {\n  flex: 1 1 220px;\n}",
+  "code_example": ".header {\ndisplay: flex;\njustify-content: space-between;\nalign-items: center;\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: Flexbox Wrapping, Sizing, and Alignment",
-    "instructions": "Create three cards in a flex container. Let them wrap when the page becomes narrow. Give each card a starting size around 220px and allow it to grow.",
-    "expected_answer": "Use .cards { display: flex; flex-wrap: wrap; gap: 1rem; } and .card { flex: 1 1 220px; }."
+    "title": "Practice: Flexbox Alignment and Layout",
+    "instructions": "- Build a header with a logo on the left and links on the right, using space-between. - Create a box of 300px height and centre a heading in it using both alignment properties. - Create a gallery of eight boxes that wraps onto multiple rows.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

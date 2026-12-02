@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "08-02-media-queries-and-mobile-first-css",
+  "lesson_slug": "30-media-queries-and-mobile-first-design",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What is the basic syntax of a media query?",
       "options": [
-        "A media query applies styles when a condition is true. Mobile-first CSS starts with small screens and adds layout changes for wider screens.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "@media (condition) { rules }",
+        "media: rules;",
+        "@query (size) { }"
       ],
-      "answer": "A media query applies styles when a condition is true. Mobile-first CSS starts with small screens and adds layout changes for wider screens.",
-      "explanation": "A media query applies CSS only when a condition is true. It lets you change a layout at different screen widths.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "@media (condition) { rules }",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "@media (condition) { rules } is the syntax.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What does mobile-first mean?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Design for desktops, then shrink",
+        "Write base CSS for small screens, then add styles for larger screens",
+        "Use only phone-specific files"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Mobile-first design starts with the layout for a small screen. Then use min-width media queries to add columns and wider spacing when more room is available. Choose a breakpoint when the content needs it, not only because a device has a certain name.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Write base CSS for small screens, then add styles for larger screens",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Mobile-first writes base CSS for small screens, then enhances it.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which condition does a mobile-first approach use?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "max-width",
+        "min-width",
+        "screen-only"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not design only for a large screen. Check narrow widths and make sure there is no horizontal page scrolling.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "min-width",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "min-width is used in a mobile-first approach.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What is a breakpoint?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "A broken link",
+        "The screen width where the layout changes",
+        "A type of font"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "The screen width where the layout changes",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "A breakpoint is where a layout changes.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "At 900px wide, how many columns does the example grid show?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "One",
+        "Two",
+        "Three"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Two",
+      "hint": "Look at the example that uses grid and identify the job it performs.",
+      "explanation": "Two columns, because 900px is between 768px and 1200px.",
       "points": 1
     }
   ]

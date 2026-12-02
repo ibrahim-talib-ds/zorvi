@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "02-04-file-paths-folders-and-page-links",
+  "lesson_slug": "08-images-and-alternative-text",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Does <img> have a closing tag?",
       "options": [
-        "A path tells the browser where a file is. Relative paths start from the current file; absolute URLs include a full address.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "Yes, </img>",
+        "No, it is a void element",
+        "Only in HTML5"
       ],
-      "answer": "A path tells the browser where a file is. Relative paths start from the current file; absolute URLs include a full address.",
-      "explanation": "A path tells the browser where a file is saved. A relative path starts from the folder containing the current HTML file. A root-relative path starts from the website root. A full URL points to a location on the internet.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "No, it is a void element",
+      "hint": "Look at the example that uses <img> and identify the job it performs.",
+      "explanation": "<img> is a void element, so it has no closing tag.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which attribute holds the image location?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "alt",
+        "src",
+        "href"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Keep your project organised. Put HTML pages in the project folder and images in an images folder. From index.html, the path images/logo.png means open the images folder and find logo.png. If a page is inside pages, use pages/about.html. To move up one folder, use ../, but avoid confusing folder structures.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "src",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "src holds the image path. href is for links.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Why is alt important?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "It makes the image bigger",
+        "It describes the image for screen readers and when images fail to load",
+        "It adds a border"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "When a link or image fails, check the path one folder at a time. Check spelling, letter case, and file extension. Do not assume the file is in the same folder.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "It describes the image for screen readers and when images fail to load",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "Alt text supports accessibility and displays when images fail.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What should alt be for a purely decorative image?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "A long description",
+        "An empty string, alt=\"\"",
+        "The file name"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "An empty string, alt=\"\"",
+      "hint": "Look at the example that uses alt and identify the job it performs.",
+      "explanation": "alt=\"\" tells screen readers to skip decorative images.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which tag correctly shows a logo named logo.png with alt text \"Company logo\"?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "<img src=\"logo.png\" alt=\"Company logo\">",
+        "<image logo.png>",
+        "<img href=\"logo.png\" alt=\"Company logo\">"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "<img src=\"logo.png\" alt=\"Company logo\">",
+      "hint": "Look at the example that uses alt and identify the job it performs.",
+      "explanation": "This is the correct syntax with src and alt.",
       "points": 1
     }
   ]

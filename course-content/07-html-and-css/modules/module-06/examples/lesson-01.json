@@ -1,40 +1,12 @@
 {
-  "lesson_slug": "06-01-the-css-box-model",
+  "lesson_slug": "21-understanding-the-css-box-model",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
-      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
+      "title": "Example 1: The Four Layers",
+      "explanation": "This example is part of the four layers. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".box {\npadding: 20px;\nborder: 2px solid black;\nmargin: 10px;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
-      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
-      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
-      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
-      "code": ".card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     }
   ]
 }

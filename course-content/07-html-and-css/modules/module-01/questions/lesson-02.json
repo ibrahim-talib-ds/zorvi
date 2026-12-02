@@ -3,72 +3,67 @@
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement is correct?",
+      "prompt": "What does <!DOCTYPE html> tell the browser?",
       "options": [
-        "Understand the doctype instruction and the html element that contains the whole page.",
-        "This part is only used to decorate a page.",
-        "This part replaces the browser.",
-        "This part is not used in an HTML document."
+        "The page title",
+        "Which HTML version to use",
+        "To create a heading"
       ],
-      "answer": "Understand the doctype instruction and the html element that contains the whole page.",
-      "explanation": "Look at the first line: <!doctype html>. This is called the doctype declaration. It tells the browser that this page uses modern HTML. Write it once, at the very top of the file. It is not a normal HTML element, so it does not need a closing tag.\n\nThe next line is <html lang=\"en\">. This is the opening html tag. The html element is the outside container for the whole page. All the page's HTML elements will be written inside it.\n\nThe last line is </html>. This is the closing html tag. The forward slash means that the element is finished.\n\nYou can see one new detail: lang=\"en\". This is an attribute. An attribute gives extra information about an element. Here, lang tells the browser the language of the page. Use en for English. For a Tajik-language page, use tg.",
-      "hint": "Think about the job this lesson teaches.",
+      "answer": "Which HTML version to use",
+      "hint": "Look at the example that uses <!DOCTYPE html> and identify the job it performs.",
+      "explanation": "It tells the browser to use modern HTML rules. It is not a title or a heading.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Where should you put the code taught in this lesson?",
+      "prompt": "Which element wraps the whole page?",
       "options": [
-        "Follow the location shown in the lesson example.",
-        "Put every tag at the top before the doctype.",
-        "Put all HTML inside the title element.",
-        "Put all content after the closing html tag."
+        "<body>",
+        "<html>",
+        "<head>"
       ],
-      "answer": "Follow the location shown in the lesson example.",
-      "explanation": "Read the example from top to bottom. First the browser sees the doctype. Then the html element starts. The lang attribute says the page language is English. At the bottom, the html element closes. The opening and closing tags make a container.",
-      "hint": "Look at which element contains the new part.",
+      "answer": "<html>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<html> is the root element that wraps the whole page.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What should you do after editing the HTML file?",
+      "prompt": "In <html lang=\"en\">, what is lang?",
       "options": [
-        "Save it and refresh the browser.",
-        "Close the editor without saving.",
-        "Rename it to a text file.",
-        "Delete the opening tags."
+        "An element",
+        "An attribute",
+        "A tag name"
       ],
-      "answer": "Save it and refresh the browser.",
-      "explanation": "The browser displays the saved file. Refresh to see your latest changes.",
-      "hint": "The browser needs to load the updated file.",
+      "answer": "An attribute",
+      "hint": "Look at the example that uses <html lang=\"en\"> and identify the job it performs.",
+      "explanation": "lang is an attribute. Attributes add information to a tag.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which is a useful first check when the page does not look right?",
+      "prompt": "Which line must come first in an HTML file?",
       "options": [
-        "Check spelling, tag order, and matching opening and closing tags.",
-        "Add random tags until the page changes.",
-        "Remove the doctype.",
-        "Ignore the result."
+        "<body>",
+        "<!DOCTYPE html>",
+        "<title>"
       ],
-      "answer": "Check spelling, tag order, and matching opening and closing tags.",
-      "explanation": "Do not put the doctype after the html opening tag. Do not write a closing doctype. Do not forget the slash in </html>. Keep all page elements between the opening and closing html tags.",
-      "hint": "Check the exact code you typed.",
+      "answer": "<!DOCTYPE html>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<!DOCTYPE html> must be the first line, so the browser knows the document type before reading anything else.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How can you check that you understand this lesson?",
+      "prompt": "Why do we indent nested tags?",
       "options": [
-        "Make the example with your own text and explain what each new part does.",
-        "Memorise the example without opening it.",
-        "Skip the practice task.",
-        "Copy code from another website without reading it."
+        "The browser needs it to display the page",
+        "It makes the code easier for people to read",
+        "It makes the text bigger"
       ],
-      "answer": "Make the example with your own text and explain what each new part does.",
-      "explanation": "You understand the idea when you can use it yourself and explain the result.",
-      "hint": "Choose the action that shows independent understanding.",
+      "answer": "It makes the code easier for people to read",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "The browser ignores indentation. It helps humans read nested structure.",
       "points": 1
     }
   ]

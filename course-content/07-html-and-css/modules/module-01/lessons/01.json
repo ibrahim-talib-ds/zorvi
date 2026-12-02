@@ -2,21 +2,22 @@
   "lesson_number": 1,
   "slug": "01-create-your-first-html-file",
   "title": "Create Your First HTML File",
-  "description": "Create a folder, make an HTML file, and open it in a browser.",
-  "duration_minutes": 20,
+  "description": "Explain what HTML is and what it is used for.",
+  "duration_minutes": 30,
   "free_preview_candidate": true,
   "learning_objectives": [
-    "Create a folder, make an HTML file, and open it in a browser.",
-    "Read the code example and explain its parts.",
-    "Complete the task and check it in a browser."
+    "Explain what HTML is and what it is used for",
+    "Create a folder and an .html file",
+    "Open an HTML file in a web browser",
+    "Write a heading and a paragraph and see them displayed"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<!doctype html>\n<html>\n</html>",
+  "code_example": "<h1>Hello, World!</h1>",
   "exercise": {
     "type": "written",
     "title": "Practice: Create Your First HTML File",
-    "instructions": "Create the my-first-website folder and index.html file. Type the example, save it, and open it in your browser. Then add an empty line between the html tags and save again.",
-    "expected_answer": "Your file should be named index.html and contain the doctype line followed by an opening html tag and a closing html tag. The browser should open the file without displaying an error."
+    "instructions": "Task: Make a simple page about yourself. Replace your code with this structure, then fill in your own information: ```html <h1>Your Name</h1> <p>One sentence about why you want to learn web development.</p> <p>Your favorite food.</p> ``` **Check:** You should see one large heading and two paragraphs. **Bonus:** Add another <h1> at the bottom. Compare how it looks to the first one.",
+    "expected_answer": "You should see one large heading and two paragraphs."
   }
 }

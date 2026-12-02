@@ -1,22 +1,23 @@
 {
-  "lesson_number": 3,
-  "slug": "08-03-responsive-images-and-fluid-layouts",
-  "title": "Responsive Images and Fluid Layouts",
-  "description": "Flexible images should not overflow their containers. Fluid widths and max-width help content fit different screens.",
-  "duration_minutes": 45,
+  "lesson_number": 31,
+  "slug": "31-responsive-images-and-page-layouts",
+  "title": "Responsive Images and Page Layouts",
+  "description": "Keep images from overflowing their containers.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Flexible images should not overflow their containers. Fluid widths and max-width help content fit different screens.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Keep images from overflowing their containers",
+    "Use srcset and sizes to provide several image sizes",
+    "Use picture for different image sources",
+    "Crop images with object-fit"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": "img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n.container {\n  width: min(100% - 2rem, 1100px);\n  margin-inline: auto;\n}",
+  "code_example": "img {\nmax-width: 100%;\nheight: auto;\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: Responsive Images and Fluid Layouts",
-    "instructions": "Add an image to your page and make it responsive. Wrap the main content in a container that has a maximum width. Test the page at phone and desktop sizes.",
-    "expected_answer": "Use img { max-width: 100%; height: auto; } and a container with width: 90%; max-width: 1100px; margin: 0 auto."
+    "title": "Practice: Responsive Images and Page Layouts",
+    "instructions": "- Add max-width: 100% and height: auto to all images on your page. - Create a hero section with an image set to 300px height and object-fit: cover. - Resize the browser and confirm the image never overflows the page.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

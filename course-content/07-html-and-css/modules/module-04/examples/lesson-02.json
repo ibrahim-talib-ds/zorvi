@@ -1,40 +1,26 @@
 {
-  "lesson_slug": "04-02-input-types-and-built-in-validation",
+  "lesson_slug": "14-input-types-and-form-validation",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
-      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
+      "title": "Example 1: Checkboxes and Radio Buttons",
+      "explanation": "This example is part of checkboxes and radio buttons. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<input type=\"checkbox\" id=\"news\" name=\"news\">\n<label for=\"news\">Send me news</label>\n\n<input type=\"radio\" id=\"free\" name=\"plan\" value=\"free\">\n<label for=\"free\">Free</label>\n<input type=\"radio\" id=\"pro\" name=\"plan\" value=\"pro\">\n<label for=\"pro\">Pro</label>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
-      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
+      "title": "Example 2: Validation Attributes",
+      "explanation": "This example is part of validation attributes. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "min=\"1\" / max=\"120\"                                 Smallest and largest allowed numbers\n\n<input type=\"text\" name=\"username\" required minlength=\"3\">\n<input type=\"number\" name=\"age\" min=\"1\" max=\"120\">",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
-      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
+      "title": "Example 3: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "type=\"text\"                                         A normal text box\n\nname=\"username\"                                     The key sent to the server",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
-      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
-      "code": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

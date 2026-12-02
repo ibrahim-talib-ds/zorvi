@@ -1,40 +1,26 @@
 {
-  "lesson_slug": "03-02-sections-articles-and-content-grouping",
+  "lesson_slug": "10-working-with-file-paths",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Give a section a heading so visitors know what the group is about. An article can sit inside a section. For example, a Latest News section can contain several separate articles. If a piece of content could be shared by itself and still make sense, article may be a good choice.",
-      "code": "<main>\n  <section aria-labelledby=\"news-title\">\n    <h2 id=\"news-title\">Latest News</h2>\n    <article>\n      <h3>New Library Opens</h3>\n      <p>The library opened on Monday.</p>\n    </article>\n  </section>\n</main>",
+      "title": "Example 1: Relative Paths",
+      "explanation": "This example is part of relative paths. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<img src=\"images/logo.png\" alt=\"Logo\">",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Give a section a heading so visitors know what the group is about. An article can sit inside a section. For example, a Latest News section can contain several separate articles. If a piece of content could be shared by itself and still make sense, article may be a good choice.",
-      "code": "<main>\n  <section aria-labelledby=\"news-title\">\n    <h2 id=\"news-title\">Latest News</h2>\n    <article>\n      <h3>New Library Opens</h3>\n      <p>The library opened on Monday.</p>\n    </article>\n  </section>\n</main>",
+      "title": "Example 2: Moving Between Folders",
+      "explanation": "This example is part of moving between folders. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<a href=\"../index.html\">Home</a>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Give a section a heading so visitors know what the group is about. An article can sit inside a section. For example, a Latest News section can contain several separate articles. If a piece of content could be shared by itself and still make sense, article may be a good choice.",
-      "code": "<main>\n  <section aria-labelledby=\"news-title\">\n    <h2 id=\"news-title\">Latest News</h2>\n    <article>\n      <h3>New Library Opens</h3>\n      <p>The library opened on Monday.</p>\n    </article>\n  </section>\n</main>",
+      "title": "Example 3: Absolute Paths",
+      "explanation": "This example is part of absolute paths. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<img src=\"https://www.example.com/images/logo.png\" alt=\"Logo\">",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Give a section a heading so visitors know what the group is about. An article can sit inside a section. For example, a Latest News section can contain several separate articles. If a piece of content could be shared by itself and still make sense, article may be a good choice.",
-      "code": "<main>\n  <section aria-labelledby=\"news-title\">\n    <h2 id=\"news-title\">Latest News</h2>\n    <article>\n      <h3>New Library Opens</h3>\n      <p>The library opened on Monday.</p>\n    </article>\n  </section>\n</main>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Give a section a heading so visitors know what the group is about. An article can sit inside a section. For example, a Latest News section can contain several separate articles. If a piece of content could be shared by itself and still make sense, article may be a good choice.",
-      "code": "<main>\n  <section aria-labelledby=\"news-title\">\n    <h2 id=\"news-title\">Latest News</h2>\n    <article>\n      <h3>New Library Opens</h3>\n      <p>The library opened on Monday.</p>\n    </article>\n  </section>\n</main>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

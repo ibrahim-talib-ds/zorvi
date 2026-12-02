@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "04-04-html-tables-for-real-data",
+  "lesson_slug": "16-creating-html-tables",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which element creates a table row?",
       "options": [
-        "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "<td>",
+        "<tr>",
+        "<row>"
       ],
-      "answer": "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
-      "explanation": "A table presents information arranged in rows and columns. Use a table for data such as a timetable or price list, not to position parts of a website. A heading cell tells visitors what a column or row means.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "<tr>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<tr> creates a table row.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What is the difference between <th> and <td>?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "<th> is a header cell, <td> is a data cell",
+        "<th> is a data cell, <td> is a header cell",
+        "They are the same"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Use table to contain the data. Use caption to give the table a name. Use thead for the heading row and tbody for the data rows. Use tr for each row, th for a heading cell, and td for a normal data cell. Add scope=\"col\" to column headings to make their purpose clearer.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "<th> is a header cell, <td> is a data cell",
+      "hint": "Compare what each choice allows the visitor or browser to do.",
+      "explanation": "<th> is a header cell and <td> is a data cell.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What does colspan=\"2\" do?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Makes the cell span two rows",
+        "Makes the cell span two columns",
+        "Adds two spaces"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not use a table to create the page layout. Do not use td for every cell; use th for headings. Give the table a caption or another clear label.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Makes the cell span two columns",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "colspan merges cells horizontally across columns.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "Why should tables not be used for page layout?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Tables are too slow",
+        "It is harder for screen readers and mobile layouts, and CSS is the better tool",
+        "Tables cannot contain text"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "It is harder for screen readers and mobile layouts, and CSS is the better tool",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "Tables are for data. CSS Flexbox and Grid are better for layout.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which code creates a row with \"Apple\" and \"1.20\"?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "<tr><td>Apple</td><td>1.20</td></tr>",
+        "<row>Apple, 1.20</row>",
+        "<tr><th>Apple</th><th>1.20</th></tr>"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "<tr><td>Apple</td><td>1.20</td></tr>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Each cell uses <td> inside a <tr> row.",
       "points": 1
     }
   ]

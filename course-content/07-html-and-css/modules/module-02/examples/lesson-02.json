@@ -1,40 +1,19 @@
 {
-  "lesson_slug": "02-02-images-and-accessible-alternative-text",
+  "lesson_slug": "06-text-formatting-elements",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Put the image file in your project folder. A common way is to create a folder called images. If the file is named campus.jpg, its path is images/campus.jpg. Write img with src and alt. The img element does not need a closing tag. Write alt text that explains the important information in the picture, not just the file name.",
-      "code": "<img src=\"images/mountain.jpg\" alt=\"Snow-covered mountain above a lake\">",
+      "title": "Example 1: Strong and Emphasis",
+      "explanation": "This example is part of strong and emphasis. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<p>Please <strong>do not</strong> touch the wires.</p>\n<p>I <em>really</em> want to visit Khujand.</p>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Put the image file in your project folder. A common way is to create a folder called images. If the file is named campus.jpg, its path is images/campus.jpg. Write img with src and alt. The img element does not need a closing tag. Write alt text that explains the important information in the picture, not just the file name.",
-      "code": "<img src=\"images/mountain.jpg\" alt=\"Snow-covered mountain above a lake\">",
+      "title": "Example 2: Highlighting, Deleted, and Added Text",
+      "explanation": "This example is part of highlighting, deleted, and added text. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<p>Price: <del>$20</del> <ins>$15</ins></p>\n<p>Search result: a <mark>cat</mark> on a sofa.</p>\n<p><small>Prices include tax.</small></p>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Put the image file in your project folder. A common way is to create a folder called images. If the file is named campus.jpg, its path is images/campus.jpg. Write img with src and alt. The img element does not need a closing tag. Write alt text that explains the important information in the picture, not just the file name.",
-      "code": "<img src=\"images/mountain.jpg\" alt=\"Snow-covered mountain above a lake\">",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Put the image file in your project folder. A common way is to create a folder called images. If the file is named campus.jpg, its path is images/campus.jpg. Write img with src and alt. The img element does not need a closing tag. Write alt text that explains the important information in the picture, not just the file name.",
-      "code": "<img src=\"images/mountain.jpg\" alt=\"Snow-covered mountain above a lake\">",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Put the image file in your project folder. A common way is to create a folder called images. If the file is named campus.jpg, its path is images/campus.jpg. Write img with src and alt. The img element does not need a closing tag. Write alt text that explains the important information in the picture, not just the file name.",
-      "code": "<img src=\"images/mountain.jpg\" alt=\"Snow-covered mountain above a lake\">",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "03-03-accessibility-basics-and-meaningful-html",
+  "lesson_slug": "11-semantic-html-elements",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What does a semantic element do?",
       "options": [
-        "Accessibility means making a website usable by people with different needs. Good headings, labels, alt text, and keyboard-friendly links are a strong start.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "Its tag name describes its meaning",
+        "It changes the color of text",
+        "It loads faster"
       ],
-      "answer": "Accessibility means making a website usable by people with different needs. Good headings, labels, alt text, and keyboard-friendly links are a strong start.",
-      "explanation": "Accessibility means making a website usable by people with different abilities and ways of browsing. Good HTML is a strong starting point. Clear headings help people understand the page. Labels explain form fields. Alt text describes useful images. Links and buttons should work with a keyboard.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "Its tag name describes its meaning",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "A semantic element's name describes its purpose.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which element holds the main navigation links?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "<menu>",
+        "<nav>",
+        "<links>"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "<nav>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<nav> holds the main navigation.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What is the difference between <section> and <div>?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "They are identical",
+        "<section> has meaning, <div> does not",
+        "<div> has meaning, <section> does not"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not use placeholder text instead of a label. Do not remove focus outlines without providing a clear replacement. Do not use a link when the user is performing an action.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "<section> has meaning, <div> does not",
+      "hint": "Compare what each choice allows the visitor or browser to do.",
+      "explanation": "<section> is a meaningful group; <div> is a generic container.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "Which element holds the primary content of the page?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "<main>",
+        "<body>",
+        "<aside>"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "<main>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<main> holds the primary content.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which is a benefit of semantic HTML?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Screen readers understand the structure better",
+        "The page uses more memory",
+        "Images load automatically"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Screen readers understand the structure better",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Semantic structure helps screen readers and search engines.",
       "points": 1
     }
   ]

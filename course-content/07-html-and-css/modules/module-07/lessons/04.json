@@ -1,22 +1,23 @@
 {
-  "lesson_number": 4,
-  "slug": "07-04-grid-areas-and-practical-page-layouts",
-  "title": "Grid Areas and Practical Page Layouts",
-  "description": "Grid areas give names to parts of a layout. They make complex page structure easier to read and adjust.",
-  "duration_minutes": 45,
+  "lesson_number": 28,
+  "slug": "28-grid-areas-and-advanced-layouts",
+  "title": "Grid Areas and Advanced Layouts",
+  "description": "Name layout regions with grid-template-areas.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Grid areas give names to parts of a layout. They make complex page structure easier to read and adjust.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Name layout regions with grid-template-areas",
+    "Place items in named areas with grid-area",
+    "Span items across several columns with grid-column",
+    "Create responsive columns with minmax and auto-fit"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": ".layout {\n  display: grid;\n  grid-template-columns: 220px 1fr;\n  grid-template-areas: \"side content\";\n  gap: 1rem;\n}\n.sidebar { grid-area: side; }\n.content { grid-area: content; }",
+  "code_example": ".page {\ndisplay: grid;\ngrid-template-columns: 200px 1fr;",
   "exercise": {
     "type": "written",
-    "title": "Practice: Grid Areas and Practical Page Layouts",
-    "instructions": "Build a page with a sidebar and main content. Give the sidebar and content their own grid areas. On a narrow screen, change the layout to one column.",
-    "expected_answer": "Use grid-template-areas: \"side content\"; on the parent, then set grid-area: side and grid-area: content on the matching children."
+    "title": "Practice: Grid Areas and Advanced Layouts",
+    "instructions": "- Build a page with header, sidebar, main, and footer using named areas. - Make the header span the full width with grid-column: 1 / 3. - Create a card grid using repeat(auto-fit, minmax(200px, 1fr)) and resize your browser window.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

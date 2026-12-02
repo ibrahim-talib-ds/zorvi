@@ -1,40 +1,26 @@
 {
-  "lesson_slug": "07-03-css-grid-rows-columns-and-gaps",
+  "lesson_slug": "27-introduction-to-css-grid",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Put display: grid on the parent. Use grid-template-columns to choose the columns. The repeat function can create equal columns. The fr unit shares available space. Use gap for space between rows and columns.",
-      "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}",
+      "title": "Example 1: Creating Columns",
+      "explanation": "This example is part of creating columns. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".gallery {\ndisplay: grid;\ngrid-template-columns: repeat(3, 1fr);\ngap: 12px;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Put display: grid on the parent. Use grid-template-columns to choose the columns. The repeat function can create equal columns. The fr unit shares available space. Use gap for space between rows and columns.",
-      "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}",
+      "title": "Example 2: The fr Unit",
+      "explanation": "This example is part of the fr unit. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".layout {\ndisplay: grid;\ngrid-template-columns: 1fr 2fr;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Put display: grid on the parent. Use grid-template-columns to choose the columns. The repeat function can create equal columns. The fr unit shares available space. Use gap for space between rows and columns.",
-      "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Put display: grid on the parent. Use grid-template-columns to choose the columns. The repeat function can create equal columns. The fr unit shares available space. Use gap for space between rows and columns.",
-      "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Put display: grid on the parent. Use grid-template-columns to choose the columns. The repeat function can create equal columns. The fr unit shares available space. Use gap for space between rows and columns.",
-      "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 3: Placing Items",
+      "explanation": "This example is part of placing items. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<div class=\"gallery\">\n<img src=\"1.jpg\" alt=\"Photo 1\">\n<img src=\"2.jpg\" alt=\"Photo 2\">\n<img src=\"3.jpg\" alt=\"Photo 3\">\n<img src=\"4.jpg\" alt=\"Photo 4\">\n</div>",
+      "language": "html",
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

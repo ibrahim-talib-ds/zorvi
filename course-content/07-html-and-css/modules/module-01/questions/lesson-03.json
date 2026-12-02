@@ -3,72 +3,67 @@
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement is correct?",
+      "prompt": "Which element sets the text shown in the browser tab?",
       "options": [
-        "Add the head section and give your page a name in the browser tab.",
-        "This part is only used to decorate a page.",
-        "This part replaces the browser.",
-        "This part is not used in an HTML document."
+        "<head>",
+        "<title>",
+        "<meta>"
       ],
-      "answer": "Add the head section and give your page a name in the browser tab.",
-      "explanation": "Our page now has an outside container. Next, we will add information about the page.\n\nInside html, write <head>. The head element contains information that the browser needs about the page. Much of this information is not displayed as text in the page itself.\n\nInside head, write <title>. The title gives the page its name. You can see this name in the browser tab at the top of the window.\n\nFor example, if the title says My First Website, the browser tab will show My First Website. If you change the title to About Me and refresh the page, the tab will show About Me.\n\nNotice where the title is written: it is inside head. Do not put your visible page heading here. We will add visible words in the body in the next lesson.",
-      "hint": "Think about the job this lesson teaches.",
+      "answer": "<title>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<title> sets the tab text. <head> is the container and <meta> holds settings.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Where should you put the code taught in this lesson?",
+      "prompt": "Is the content of the head visible on the page?",
       "options": [
-        "Follow the location shown in the lesson example.",
-        "Put every tag at the top before the doctype.",
-        "Put all HTML inside the title element.",
-        "Put all content after the closing html tag."
+        "Yes",
+        "No",
+        "Only on phones"
       ],
-      "answer": "Follow the location shown in the lesson example.",
-      "explanation": "The head element starts after the html opening tag. The title element is inside head. The words My First Website are the title's text. Then title closes, followed by head. Indentation helps us see that title belongs inside head.",
-      "hint": "Look at which element contains the new part.",
+      "answer": "No",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "No. The head holds information about the page, not visible content.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What should you do after editing the HTML file?",
+      "prompt": "Why do we include <meta charset=\"UTF-8\">?",
       "options": [
-        "Save it and refresh the browser.",
-        "Close the editor without saving.",
-        "Rename it to a text file.",
-        "Delete the opening tags."
+        "It changes the text color",
+        "It makes characters display correctly",
+        "It adds a title to the page"
       ],
-      "answer": "Save it and refresh the browser.",
-      "explanation": "The browser displays the saved file. Refresh to see your latest changes.",
-      "hint": "The browser needs to load the updated file.",
+      "answer": "It makes characters display correctly",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "The charset tells the browser how to read letters and symbols.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which is a useful first check when the page does not look right?",
+      "prompt": "Where does the <title> element go?",
       "options": [
-        "Check spelling, tag order, and matching opening and closing tags.",
-        "Add random tags until the page changes.",
-        "Remove the doctype.",
-        "Ignore the result."
+        "Inside <body>",
+        "Inside <head>",
+        "After </html>"
       ],
-      "answer": "Check spelling, tag order, and matching opening and closing tags.",
-      "explanation": "Do not put title outside head. Do not confuse the browser tab title with a heading that visitors read inside the page. Do not forget the closing title and head tags.",
-      "hint": "Check the exact code you typed.",
+      "answer": "Inside <head>",
+      "hint": "Look at the example that uses <title> and identify the job it performs.",
+      "explanation": "<title> belongs in <head>.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How can you check that you understand this lesson?",
+      "prompt": "What is the correct structure?",
       "options": [
-        "Make the example with your own text and explain what each new part does.",
-        "Memorise the example without opening it.",
-        "Skip the practice task.",
-        "Copy code from another website without reading it."
+        "<body> inside <head>",
+        "<head> and then <body>, both inside <html>",
+        "<html> inside <body>"
       ],
-      "answer": "Make the example with your own text and explain what each new part does.",
-      "explanation": "You understand the idea when you can use it yourself and explain the result.",
-      "hint": "Choose the action that shows independent understanding.",
+      "answer": "<head> and then <body>, both inside <html>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "The head and body sit side by side inside <html>.",
       "points": 1
     }
   ]

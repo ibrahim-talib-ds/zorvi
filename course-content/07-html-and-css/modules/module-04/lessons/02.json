@@ -1,22 +1,23 @@
 {
-  "lesson_number": 2,
-  "slug": "04-02-input-types-and-built-in-validation",
-  "title": "Input Types and Built-in Validation",
-  "description": "Input types describe the data expected. Required and type attributes provide basic browser validation.",
-  "duration_minutes": 45,
+  "lesson_number": 14,
+  "slug": "14-input-types-and-form-validation",
+  "title": "Input Types and Form Validation",
+  "description": "Choose the correct type for each input.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Input types describe the data expected. Required and type attributes provide basic browser validation.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Choose the correct type for each input",
+    "Use checkboxes and radio buttons correctly",
+    "Apply required, minlength, min, and max rules",
+    "Explain why browser validation is not enough on its own"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"age\">Age</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\">",
+  "code_example": "<input type=\"checkbox\" id=\"news\" name=\"news\">\n<label for=\"news\">Send me news</label>\n\n<input type=\"radio\" id=\"free\" name=\"plan\" value=\"free\">\n<label for=\"free\">Free</label>\n<input type=\"radio\" id=\"pro\" name=\"plan\" value=\"pro\">\n<label for=\"pro\">Pro</label>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Input Types and Built-in Validation",
-    "instructions": "Add a required email field, a number field for age with a sensible minimum and maximum, and a date field. Test the form with an empty email and with a value that is not an email address.",
-    "expected_answer": "Use type=\"email\" required for email. Use type=\"number\" min=\"1\" max=\"120\" for age. Use type=\"date\" for a date. Add a label to each field."
+    "title": "Practice: Input Types and Form Validation",
+    "instructions": "Add to your contact.html form: - A required username with a minimum length of 3 - A number field for age, between 1 and 120 - Two radio buttons for \"Student\" and \"Teacher\" in the same group - A checkbox for \"Subscribe to newsletter\"",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

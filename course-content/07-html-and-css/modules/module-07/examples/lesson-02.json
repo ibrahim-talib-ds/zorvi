@@ -1,40 +1,33 @@
 {
-  "lesson_slug": "07-02-flexbox-wrapping-sizing-and-alignment",
+  "lesson_slug": "26-flexbox-alignment-and-layout",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Use flex-wrap: wrap on the parent. The flex property on each child controls grow, shrink, and the starting size. A flexible starting size helps cards fit different screen widths. Use gap to keep equal space between cards.",
-      "code": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n.card {\n  flex: 1 1 220px;\n}",
+      "title": "Example 1: align-items",
+      "explanation": "This example is part of align-items. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".header {\ndisplay: flex;\njustify-content: space-between;\nalign-items: center;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Use flex-wrap: wrap on the parent. The flex property on each child controls grow, shrink, and the starting size. A flexible starting size helps cards fit different screen widths. Use gap to keep equal space between cards.",
-      "code": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n.card {\n  flex: 1 1 220px;\n}",
+      "title": "Example 2: Wrapping",
+      "explanation": "This example is part of wrapping. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".gallery {\ndisplay: flex;\nflex-wrap: wrap;\ngap: 10px;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Use flex-wrap: wrap on the parent. The flex property on each child controls grow, shrink, and the starting size. A flexible starting size helps cards fit different screen widths. Use gap to keep equal space between cards.",
-      "code": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n.card {\n  flex: 1 1 220px;\n}",
+      "title": "Example 3: Growing Items with flex",
+      "explanation": "This example is part of growing items with flex. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".main {\nflex: 1;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Use flex-wrap: wrap on the parent. The flex property on each child controls grow, shrink, and the starting size. A flexible starting size helps cards fit different screen widths. Use gap to keep equal space between cards.",
-      "code": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n.card {\n  flex: 1 1 220px;\n}",
+      "title": "Example 4: Centring Both Ways",
+      "explanation": "This example is part of centring both ways. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".centre-box {\ndisplay: flex;\njustify-content: center;\nalign-items: center;\nheight: 300px;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use flex-wrap: wrap on the parent. The flex property on each child controls grow, shrink, and the starting size. A flexible starting size helps cards fit different screen widths. Use gap to keep equal space between cards.",
-      "code": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n.card {\n  flex: 1 1 220px;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     }
   ]
 }

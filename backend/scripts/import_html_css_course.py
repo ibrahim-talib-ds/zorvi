@@ -64,8 +64,12 @@ def main():
         raise SystemExit("Refusing import: expected exactly 8 modules and 32 lessons.")
     for module_spec in data["modules"]:
         for lesson_spec in module_spec["lessons"]:
-            if len(lesson_spec.get("practice_questions", [])) != 5 or len(lesson_spec.get("practical_examples", [])) != 5:
-                raise SystemExit(f"Refusing import: {lesson_spec.get('title')} must have 5 questions and 5 examples.")
+            examples = lesson_spec.get("practical_examples", [])
+            if len(lesson_spec.get("practice_questions", [])) != 5 or not (1 <= len(examples) <= 5):
+                raise SystemExit(f"Refusing import: {lesson_spec.get('title')} must have 5 questions and 1–5 examples.")
+            example_codes = [item.get("code", "").strip() for item in examples]
+            if any(not code for code in example_codes) or len(set(example_codes)) != len(example_codes):
+                raise SystemExit(f"Refusing import: missing or duplicate examples in {lesson_spec.get('title')}.")
             content = lesson_spec.get("content_markdown", "")
             if content.count("```") % 2:
                 raise SystemExit(f"Refusing import: unbalanced code fences in {lesson_spec.get('title')}.")
@@ -93,6 +97,8 @@ def main():
         if course.get("title") != course_spec["title"]:
             raise SystemExit("A different course already uses this slug. No changes made.")
         allowed_modules = {key(m["title"]) for m in data["modules"]}
+        # Accept the previous title of module 8 so it can be renamed in place by sort order.
+        allowed_modules.add(key("Responsive Design and Complete Projects"))
         unexpected = [m.get("title") for m in (course.get("modules") or []) if key(m.get("title", "")) not in allowed_modules]
         if unexpected:
             raise SystemExit(f"Existing course contains modules outside this curriculum: {unexpected}. No changes made.")
@@ -107,6 +113,8 @@ def main():
     creates = updates = 0
     for index, spec in enumerate(data["modules"], start=1):
         existing = modules.get(key(spec["title"]))
+        if existing is None:
+            existing = next((m for m in (course.get("modules") or []) if m.get("sort_order") == index), None)
         existing_list = (existing or {}).get("lessons") or []
         existing_lessons = unique(existing_list, "lesson")
         lessons = []
@@ -148,6 +156,8 @@ def main():
             })
         else:
             patch = {}
+            if module.get("title") != spec["title"]:
+                patch["title"] = spec["title"]
             if module.get("description") != spec.get("description", ""):
                 patch["description"] = spec.get("description", "")
             if module.get("sort_order") != spec.get("sort_order", index):

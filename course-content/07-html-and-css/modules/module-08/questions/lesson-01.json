@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "08-01-responsive-design-and-the-viewport",
+  "lesson_slug": "29-understanding-responsive-design",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What does the viewport meta tag do?",
       "options": [
-        "Responsive design makes a page adapt to different screen sizes. The viewport meta tag tells mobile browsers how to size the page.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "Changes the page colour",
+        "Matches the page width to the device width",
+        "Adds a title"
       ],
-      "answer": "Responsive design makes a page adapt to different screen sizes. The viewport meta tag tells mobile browsers how to size the page.",
-      "explanation": "Responsive design makes a page work on different screen sizes. A visitor should be able to read the content on a phone without zooming or scrolling sideways.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "Matches the page width to the device width",
+      "hint": "Look at the example that uses viewport and identify the job it performs.",
+      "explanation": "The viewport tag matches the page to the device width.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Why are fixed pixel widths a problem on phones?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "They make text blurry",
+        "They can overflow small screens",
+        "They slow the page"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Add the viewport meta element inside head. It tells the mobile browser to use the device's width as the page width. This does not create the layout by itself, but it gives responsive CSS the correct starting point.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "They can overflow small screens",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "Fixed widths can overflow small screens.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What does margin: 0 auto; do?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Removes all margins",
+        "Centres a block element horizontally",
+        "Adds space above and below"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not forget the viewport meta element. Then test the actual layout; the meta element alone does not make fixed-width content responsive.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Centres a block element horizontally",
+      "hint": "Look at the example that uses margin and identify the job it performs.",
+      "explanation": "margin: 0 auto; centres a block element horizontally.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What tool helps you test responsive layouts in Chrome?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "The device toolbar in Developer Tools",
+        "The print preview",
+        "The bookmarks bar"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "The device toolbar in Developer Tools",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "The device toolbar in Developer Tools tests different screen sizes.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Why combine width: 90% with max-width?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "It makes the page slower",
+        "It stays flexible on small screens and does not stretch too wide on large ones",
+        "It hides the content"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "It stays flexible on small screens and does not stretch too wide on large ones",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "The combination is flexible and bounded.",
       "points": 1
     }
   ]

@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "06-04-borders-backgrounds-shadows-and-states",
+  "lesson_slug": "24-borders-shadows-and-visual-styling",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which border shorthand gives a 2px dashed red border?",
       "options": [
-        "Visual details help users understand components. Use borders, backgrounds, and shadows with restraint and provide clear focus styles.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "border: 2px dashed red;",
+        "border: dashed 2px red;",
+        "border: red 2px;"
       ],
-      "answer": "Visual details help users understand components. Use borders, backgrounds, and shadows with restraint and provide clear focus styles.",
-      "explanation": "CSS can give a component a background, border, rounded corners, and shadow. A state style shows how an element responds to actions such as hover or keyboard focus.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "border: 2px dashed red;",
+      "hint": "Look at the example that uses border and identify the job it performs.",
+      "explanation": "Width, style, and colour in that order: border: 2px dashed red; is valid.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What does border-radius: 50% do to a square?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Makes it a circle",
+        "Makes it bigger",
+        "Removes the border"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Start with a simple background and border. Use border-radius to round corners. Use box-shadow gently. For interactive elements, style hover and focus-visible states. Keyboard users need to see which link or button currently has focus.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Makes it a circle",
+      "hint": "Look at the example that uses border and identify the job it performs.",
+      "explanation": "50% on a square creates a circle.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which is NOT a part of the box-shadow value?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Horizontal offset",
+        "Blur",
+        "Font size"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not remove the focus outline without adding a visible replacement. Do not use colour alone to communicate an important state.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Font size",
+      "hint": "Look at the example that uses value and identify the job it performs.",
+      "explanation": "Font size is not part of box-shadow.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What range does opacity use?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "0 to 100",
+        "0 to 1",
+        "1 to 10"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "0 to 1",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Opacity ranges from 0 to 1.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "What does opacity: 0 mean?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Fully opaque",
+        "Fully transparent",
+        "Half transparent"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Fully transparent",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Opacity 0 is fully transparent.",
       "points": 1
     }
   ]

@@ -1,22 +1,23 @@
 {
-  "lesson_number": 4,
-  "slug": "06-04-borders-backgrounds-shadows-and-states",
-  "title": "Borders, Backgrounds, Shadows, and States",
-  "description": "Visual details help users understand components. Use borders, backgrounds, and shadows with restraint and provide clear focus styles.",
-  "duration_minutes": 45,
+  "lesson_number": 24,
+  "slug": "24-borders-shadows-and-visual-styling",
+  "title": "Borders, Shadows, and Visual Styling",
+  "description": "Write border shorthand with width, style, and colour.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Visual details help users understand components. Use borders, backgrounds, and shadows with restraint and provide clear focus styles.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Write border shorthand with width, style, and colour",
+    "Round corners with border-radius",
+    "Add a shadow with box-shadow",
+    "Control transparency with opacity"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": ".button {\n  background: #2457a6;\n  color: white;\n  border: 0;\n  border-radius: 0.5rem;\n  padding: 0.75rem 1rem;\n}\n.button:focus-visible { outline: 3px solid orange; }",
+  "code_example": ".card {\nborder: 1px solid #ddd;\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: Borders, Backgrounds, Shadows, and States",
-    "instructions": "Create a button with a background colour, readable text, rounded corners, and padding. Add a hover style and a visible focus outline. Test it with a mouse and with the Tab key.",
-    "expected_answer": "Use .button:hover for the mouse state and .button:focus-visible for keyboard focus. Keep a clear outline so keyboard users can see the active control."
+    "title": "Practice: Borders, Shadows, and Visual Styling",
+    "instructions": "- Create a card with a 2px dashed red border. - Give the card rounded corners and a soft shadow. - Create a circular image box using border-radius: 50%.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

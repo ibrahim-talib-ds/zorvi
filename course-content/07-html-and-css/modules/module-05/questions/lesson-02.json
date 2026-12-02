@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "05-02-css-selectors-and-declarations",
+  "lesson_slug": "18-css-selectors",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which symbol selects a class?",
       "options": [
-        "A selector chooses which HTML elements to style. A declaration is a property and its value inside curly braces.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "#",
+        ".",
+        "*"
       ],
-      "answer": "A selector chooses which HTML elements to style. A declaration is a property and its value inside curly braces.",
-      "explanation": "A selector tells CSS which HTML elements to style. A declaration tells the browser what change to make. A declaration contains a property and a value.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": ".",
+      "hint": "Look at the example that uses class and identify the job it performs.",
+      "explanation": "The dot . selects a class.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which symbol selects an id?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "#",
+        ".",
+        "@"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Write the selector first. Add an opening curly brace. Inside, write property, colon, value, and semicolon. Finish with a closing curly brace. A type selector such as p selects all paragraphs. A class selector begins with a dot. An ID selector begins with a hash sign.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "#",
+      "hint": "Look at the example that uses id and identify the job it performs.",
+      "explanation": "The hash # selects an id.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Why should an id be unique on a page?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Because ids are slower",
+        "Because each id identifies one element, and duplicates cause conflicts",
+        "Because ids cannot be styled"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Check every brace, colon, and semicolon. In HTML, write class=\"note\" without the dot. The dot belongs in the CSS selector.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Because each id identifies one element, and duplicates cause conflicts",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "Ids identify a single element. Duplicates cause problems.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does nav a select?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Every nav element",
+        "Every link inside a nav element",
+        "Only the first link on the page"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Every link inside a nav element",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "nav a selects links inside a nav element.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which selector matches an element with class=\"btn\" and id=\"submit\"?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        ".btn#submit",
+        "#btn.submit",
+        "btn submit"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": ".btn#submit",
+      "hint": "Look at the example that uses selector and identify the job it performs.",
+      "explanation": ".btn#submit matches the element with both the class and the id.",
       "points": 1
     }
   ]

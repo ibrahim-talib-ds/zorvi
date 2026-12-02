@@ -2,39 +2,32 @@
   "lesson_slug": "01-create-your-first-html-file",
   "examples": [
     {
-      "title": "Step-by-step example",
-      "explanation": "The first line is written before the html element. The opening html tag is followed by the closing html tag. The closing tag has a slash. Everything we add to this page will go between those two html tags.",
-      "code": "<!doctype html>\n<html>\n</html>",
+      "title": "Example 1: Write Your First Code",
+      "explanation": "This example is part of write your first code. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<h1>Hello, World!</h1>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "The first line is written before the html element. The opening html tag is followed by the closing html tag. The closing tag has a slash. Everything we add to this page will go between those two html tags.",
-      "code": "<!doctype html>\n<html>\n</html>",
+      "title": "Example 2: Understand the Code Line by Line",
+      "explanation": "This example is part of understand the code line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<tag>content</tag>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "The first line is written before the html element. The opening html tag is followed by the closing html tag. The closing tag has a slash. Everything we add to this page will go between those two html tags.",
-      "code": "<!doctype html>\n<html>\n</html>",
+      "title": "Example 3: Understand the Code Line by Line",
+      "explanation": "This example is part of understand the code line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<p>I am learning HTML.</p>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "The first line is written before the html element. The opening html tag is followed by the closing html tag. The closing tag has a slash. Everything we add to this page will go between those two html tags.",
-      "code": "<!doctype html>\n<html>\n</html>",
+      "title": "Example 4: Understand the Code Line by Line",
+      "explanation": "This example is part of understand the code line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<h1>Your Name</h1>\n<p>One sentence about why you want to learn web development.</p>\n<p>Your favorite food.</p>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
-    },
-    {
-      "title": "Step-by-step example",
-      "explanation": "The first line is written before the html element. The opening html tag is followed by the closing html tag. The closing tag has a slash. Everything we add to this page will go between those two html tags.",
-      "code": "<!doctype html>\n<html>\n</html>",
-      "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

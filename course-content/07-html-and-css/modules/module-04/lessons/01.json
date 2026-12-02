@@ -1,22 +1,23 @@
 {
-  "lesson_number": 1,
-  "slug": "04-01-form-basics-and-labels",
-  "title": "Form Basics and Labels",
-  "description": "A form groups controls used to collect information. Every input should have a label so users know what to enter.",
-  "duration_minutes": 45,
+  "lesson_number": 13,
+  "slug": "13-creating-html-forms",
+  "title": "Creating HTML Forms",
+  "description": "Explain what a form does and how data travels from it.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "A form groups controls used to collect information. Every input should have a label so users know what to enter.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Explain what a form does and how data travels from it",
+    "Use the form, action, and method attributes",
+    "Connect labels to inputs with for and id",
+    "Explain why each input needs a name"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<form action=\"/contact\" method=\"post\">\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" name=\"name\" type=\"text\">\n  <button type=\"submit\">Send</button>\n</form>",
+  "code_example": "<form action=\"/subscribe\" method=\"POST\">",
   "exercise": {
     "type": "written",
-    "title": "Practice: Form Basics and Labels",
-    "instructions": "Build a contact form with a name field, an email field, and a Send button. Connect each label to its field. Give each input a different id and a useful name.",
-    "expected_answer": "Use form, label, input, and button. Match label for=\"name\" with input id=\"name\". Match label for=\"email\" with input id=\"email\". Give the button type=\"submit\"."
+    "title": "Practice: Creating HTML Forms",
+    "instructions": "Create contact.html. Build a form with: - A text field for name, with a label - An email field, with a label - A submit button labelled \"Send\" **Check:** Click the label \"Name\". The cursor should move into the text field.",
+    "expected_answer": "Click the label \"Name\". The cursor should move into the text field."
   }
 }

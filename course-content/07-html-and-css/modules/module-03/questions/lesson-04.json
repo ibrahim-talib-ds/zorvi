@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "03-04-metadata-titles-and-search-friendly-pages",
+  "lesson_slug": "12-building-page-sections",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which section usually sits at the bottom of a page?",
       "options": [
-        "Metadata describes a page. A useful title and description help people understand the page in browser tabs and search results.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "<header>",
+        "<footer>",
+        "<nav>"
       ],
-      "answer": "Metadata describes a page. A useful title and description help people understand the page in browser tabs and search results.",
-      "explanation": "Metadata is information about a page. It is placed inside head. The title appears in the browser tab and is often used as the clickable title in search results. A description can summarise the page for search engines and visitors.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "<footer>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "The footer holds copyright and contact information.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What must an id be?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Shared by many elements",
+        "Unique on the page",
+        "A number only"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Every page should have a useful title. Write a short description that honestly explains the page. Add the viewport meta element so mobile browsers use the device width. Use the character encoding declaration so text is read correctly. Metadata does not replace good page content.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Unique on the page",
+      "hint": "Look at the example that uses id and identify the job it performs.",
+      "explanation": "Each id must be unique so links can find the right element.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which href jumps to <section id=\"posts\">?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "href=\"posts\"",
+        "href=\"#posts\"",
+        "href=\"/posts.html\""
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not put metadata in body. Do not repeat the same title on every page if the pages have different purposes. Do not write a description that does not match the page.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "href=\"#posts\"",
+      "hint": "Look at the example that uses href and identify the job it performs.",
+      "explanation": "The # symbol links to an id on the same page.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does &copy; display?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "©",
+        "C",
+        "&copy"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "©",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "&copy; displays the copyright symbol.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which element usually holds the main content of the page?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "<main>",
+        "<nav>",
+        "<footer>"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "<main>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<main> holds the primary content.",
       "points": 1
     }
   ]

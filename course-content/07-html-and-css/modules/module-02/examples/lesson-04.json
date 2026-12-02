@@ -1,40 +1,33 @@
 {
-  "lesson_slug": "02-04-file-paths-folders-and-page-links",
+  "lesson_slug": "08-images-and-alternative-text",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Keep your project organised. Put HTML pages in the project folder and images in an images folder. From index.html, the path images/logo.png means open the images folder and find logo.png. If a page is inside pages, use pages/about.html. To move up one folder, use ../, but avoid confusing folder structures.",
-      "code": "<!-- Project files: index.html and images/logo.png -->\n<img src=\"images/logo.png\" alt=\"Site logo\">\n<a href=\"pages/about.html\">About us</a>",
+      "title": "Example 1: The img Element",
+      "explanation": "This example is part of the img element. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<img src=\"images/cat.jpg\" alt=\"An orange cat sleeping on a sofa\">",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Keep your project organised. Put HTML pages in the project folder and images in an images folder. From index.html, the path images/logo.png means open the images folder and find logo.png. If a page is inside pages, use pages/about.html. To move up one folder, use ../, but avoid confusing folder structures.",
-      "code": "<!-- Project files: index.html and images/logo.png -->\n<img src=\"images/logo.png\" alt=\"Site logo\">\n<a href=\"pages/about.html\">About us</a>",
+      "title": "Example 2: Width and Height",
+      "explanation": "This example is part of width and height. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<img src=\"images/cat.jpg\" alt=\"An orange cat sleeping on a sofa\" width=\"400\" height=\"300\">",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Keep your project organised. Put HTML pages in the project folder and images in an images folder. From index.html, the path images/logo.png means open the images folder and find logo.png. If a page is inside pages, use pages/about.html. To move up one folder, use ../, but avoid confusing folder structures.",
-      "code": "<!-- Project files: index.html and images/logo.png -->\n<img src=\"images/logo.png\" alt=\"Site logo\">\n<a href=\"pages/about.html\">About us</a>",
+      "title": "Example 3: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "src=\"images/cat.jpg\"                                 Where the image file is\n\nalt=\"...\"                                            A text description for screen readers and broken",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Keep your project organised. Put HTML pages in the project folder and images in an images folder. From index.html, the path images/logo.png means open the images folder and find logo.png. If a page is inside pages, use pages/about.html. To move up one folder, use ../, but avoid confusing folder structures.",
-      "code": "<!-- Project files: index.html and images/logo.png -->\n<img src=\"images/logo.png\" alt=\"Site logo\">\n<a href=\"pages/about.html\">About us</a>",
+      "title": "Example 4: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "width=\"400\"                                          Display width in pixels\n\nheight=\"300\"                                         Display height in pixels",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Keep your project organised. Put HTML pages in the project folder and images in an images folder. From index.html, the path images/logo.png means open the images folder and find logo.png. If a page is inside pages, use pages/about.html. To move up one folder, use ../, but avoid confusing folder structures.",
-      "code": "<!-- Project files: index.html and images/logo.png -->\n<img src=\"images/logo.png\" alt=\"Site logo\">\n<a href=\"pages/about.html\">About us</a>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "05-03-colors-units-and-measurements",
+  "lesson_slug": "19-colors-backgrounds-and-units",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which of these is an INVALID colour value?",
       "options": [
-        "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "red",
+        "#gg0000",
+        "rgb(255, 0, 0)"
       ],
-      "answer": "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
-      "explanation": "CSS can use colour names, hexadecimal colours, and other colour formats. Measurements tell the browser how large or far apart something should be. Different units are useful for different jobs.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "#gg0000",
+      "hint": "Look at the example that uses value and identify the job it performs.",
+      "explanation": "#gg0000 is invalid. Hex colours only use the digits 0 to 9 and the letters a to f.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What does background-color control?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "The text colour",
+        "The background colour behind an element",
+        "The border width"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Use px for a fixed small measurement such as a border. Use rem for text and spacing that should scale with the root font size. Use percentages when an element should take a share of its parent's width. Use max-width to stop content from becoming too wide.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "The background colour behind an element",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "background-color sets the background colour.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What is the difference between px and rem?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "px is fixed, rem scales with the root font size",
+        "px scales, rem is fixed",
+        "They are identical"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not make text too small. Check colour contrast. Avoid fixed widths for large page containers because they can cause horizontal scrolling.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "px is fixed, rem scales with the root font size",
+      "hint": "Compare what each choice allows the visitor or browser to do.",
+      "explanation": "px is fixed and rem depends on the root font size.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does vw measure?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Percent of the viewport width",
+        "Pixels of the viewport",
+        "Width of the window border"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Percent of the viewport width",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "vw is a percentage of the viewport width.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which unit is recommended for font sizes?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "px",
+        "rem",
+        "vw"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "rem",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "rem scales consistently for fonts and spacing.",
       "points": 1
     }
   ]

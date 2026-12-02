@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "06-02-box-sizing-width-and-overflow",
+  "lesson_slug": "22-width-height-and-box-sizing",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What is the default box-sizing value?",
       "options": [
-        "With border-box, the declared width includes padding and border. Overflow controls content that does not fit inside its box.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "border-box",
+        "content-box",
+        "padding-box"
       ],
-      "answer": "With border-box, the declared width includes padding and border. Overflow controls content that does not fit inside its box.",
-      "explanation": "Width and height control the size of an element. The box-sizing property changes how the browser calculates that size. Overflow controls what happens when content does not fit.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "content-box",
+      "hint": "Look at the example that uses value and identify the job it performs.",
+      "explanation": "content-box is the default.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What changes with border-box?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "The text becomes bold",
+        "Padding and border are included in the set width",
+        "The element becomes invisible"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "With content-box, the declared width applies to the content and padding and border are added. With border-box, the declared width includes content, padding, and border. Many projects set box-sizing: border-box on every element. Use max-width: 100% to stop an element from becoming wider than its parent.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Padding and border are included in the set width",
+      "hint": "Look at the example that uses border and identify the job it performs.",
+      "explanation": "border-box includes padding and border within the set width.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Why is max-width: 100% useful?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "It makes the image shiny",
+        "It stops an element overflowing its container on small screens",
+        "It doubles the size"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "If the page scrolls sideways, inspect fixed widths, large padding, and wide images. Use overflow only when you understand what content may be hidden or scrolled.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "It stops an element overflowing its container on small screens",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "max-width stops elements overflowing on small screens.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "If width is 200px, padding is 20px on each side, and box-sizing is content-box, what is the total width?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "200px",
+        "240px",
+        "220px"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "240px",
+      "hint": "Look at the example that uses padding and identify the job it performs.",
+      "explanation": "200 plus 20 plus 20 equals 240px with content-box.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "What does margin: 0 auto; do?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Adds space on all sides",
+        "Centres a block element horizontally",
+        "Removes the margin"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Centres a block element horizontally",
+      "hint": "Look at the example that uses margin and identify the job it performs.",
+      "explanation": "margin: 0 auto; centres a block element.",
       "points": 1
     }
   ]

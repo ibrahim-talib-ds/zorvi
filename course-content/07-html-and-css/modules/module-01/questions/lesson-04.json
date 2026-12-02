@@ -3,72 +3,67 @@
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement is correct?",
+      "prompt": "Which part of the page contains visible content?",
       "options": [
-        "Add the body element and write your first visible heading and paragraph.",
-        "This part is only used to decorate a page.",
-        "This part replaces the browser.",
-        "This part is not used in an HTML document."
+        "<head>",
+        "<body>",
+        "<!DOCTYPE html>"
       ],
-      "answer": "Add the body element and write your first visible heading and paragraph.",
-      "explanation": "We have given the page a name, but it still has no visible content. The body element is where we put the words and other content that visitors see.\n\nWrite <body> after the closing head tag. At the bottom of the body content, write </body>. The body belongs inside html, just like head.\n\nInside body, we have written two new elements. The h1 element creates the main heading on the page. The p element creates a paragraph. The words between the opening and closing tags are displayed by the browser.\n\nThis is the first time our page has visible content. Save the file and refresh the browser. You should see a large heading and a paragraph underneath it.\n\nRemember the difference:\n- title is inside head and appears in the browser tab.\n- h1 is inside body and appears as the main heading on the page.\n- p is inside body and displays a paragraph.",
-      "hint": "Think about the job this lesson teaches.",
+      "answer": "<body>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "The body holds everything visible on the page.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Where should you put the code taught in this lesson?",
+      "prompt": "How does the browser display five spaces between two words?",
       "options": [
-        "Follow the location shown in the lesson example.",
-        "Put every tag at the top before the doctype.",
-        "Put all HTML inside the title element.",
-        "Put all content after the closing html tag."
+        "It shows five spaces",
+        "It shows one space",
+        "It shows an error"
       ],
-      "answer": "Follow the location shown in the lesson example.",
-      "explanation": "The browser reads the document from top to bottom. It finds head and reads the page title. Then it finds body and displays the h1 and p content. The closing body tag marks the end of the visible page content. The closing html tag ends the whole document.",
-      "hint": "Look at which element contains the new part.",
+      "answer": "It shows one space",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "The browser collapses extra spaces into one.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What should you do after editing the HTML file?",
+      "prompt": "Which tag creates a line break inside text?",
       "options": [
-        "Save it and refresh the browser.",
-        "Close the editor without saving.",
-        "Rename it to a text file.",
-        "Delete the opening tags."
+        "<break>",
+        "<br>",
+        "<line>"
       ],
-      "answer": "Save it and refresh the browser.",
-      "explanation": "The browser displays the saved file. Refresh to see your latest changes.",
-      "hint": "The browser needs to load the updated file.",
+      "answer": "<br>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<br> creates a line break. It has no closing tag.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which is a useful first check when the page does not look right?",
+      "prompt": "Which element belongs in the body?",
       "options": [
-        "Check spelling, tag order, and matching opening and closing tags.",
-        "Add random tags until the page changes.",
-        "Remove the doctype.",
-        "Ignore the result."
+        "<title>",
+        "<p>",
+        "<meta>"
       ],
-      "answer": "Check spelling, tag order, and matching opening and closing tags.",
-      "explanation": "Put h1 and p inside body, not inside head. Make sure body is inside html. Every opening h1 and p tag must have a matching closing tag.",
-      "hint": "Check the exact code you typed.",
+      "answer": "<p>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<p> is visible content. <title> and <meta> belong in the head.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How can you check that you understand this lesson?",
+      "prompt": "How do two paragraphs in the body appear?",
       "options": [
-        "Make the example with your own text and explain what each new part does.",
-        "Memorise the example without opening it.",
-        "Skip the practice task.",
-        "Copy code from another website without reading it."
+        "Side by side",
+        "One below the other, top to bottom",
+        "Overlapping"
       ],
-      "answer": "Make the example with your own text and explain what each new part does.",
-      "explanation": "You understand the idea when you can use it yourself and explain the result.",
-      "hint": "Choose the action that shows independent understanding.",
+      "answer": "One below the other, top to bottom",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Block elements such as paragraphs stack vertically in the order they appear.",
       "points": 1
     }
   ]

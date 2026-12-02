@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "07-04-grid-areas-and-practical-page-layouts",
+  "lesson_slug": "28-grid-areas-and-advanced-layouts",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which property defines named layout areas?",
       "options": [
-        "Grid areas give names to parts of a layout. They make complex page structure easier to read and adjust.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "grid-area",
+        "grid-template-areas",
+        "grid-names"
       ],
-      "answer": "Grid areas give names to parts of a layout. They make complex page structure easier to read and adjust.",
-      "explanation": "Grid areas let you give names to parts of a layout. This can make a page with a sidebar and main content easier to understand.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "grid-template-areas",
+      "hint": "Look at the example that uses property and identify the job it performs.",
+      "explanation": "grid-template-areas defines named regions.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What does grid-column: 1 / 3 do?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Makes the element span two columns",
+        "Makes the element three columns wide",
+        "Adds three columns"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "First, set display: grid on the parent. Then write a layout using names in grid-template-areas. Give each child the matching grid-area name. The names must match exactly. You can change the named layout inside a media query for smaller screens.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Makes the element span two columns",
+      "hint": "Look at the example that uses grid and identify the job it performs.",
+      "explanation": "grid-column: 1 / 3 spans two columns.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What does minmax(200px, 1fr) mean?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "The column is at least 200px and can grow to fill space",
+        "The column is exactly 200px",
+        "The column is 1fr only"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Check that every area name matches exactly. Avoid making the sidebar too wide on small screens.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "The column is at least 200px and can grow to fill space",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "minmax sets a minimum and a flexible maximum.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "How do you place an element in a named area?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "area: name;",
+        "grid-area: name;",
+        "grid-place: name;"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "grid-area: name;",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "grid-area assigns an item to a named area.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "What is auto-fit used for?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Fitting a single item",
+        "Creating as many columns as fit in the container",
+        "Shrinking images"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Creating as many columns as fit in the container",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "auto-fit fills the row with as many columns as fit.",
       "points": 1
     }
   ]

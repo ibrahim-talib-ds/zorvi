@@ -1,40 +1,19 @@
 {
-  "lesson_slug": "08-04-build-and-review-a-responsive-website",
+  "lesson_slug": "32-building-a-complete-responsive-website",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Build the HTML first. Add a title, header, navigation, main content, sections, and footer. Make sure links go to the correct page or section. Connect an external stylesheet. Add typography, spacing, and a layout. Finish by testing different widths and keyboard navigation.",
-      "code": "<header><h1>My Portfolio</h1></header>\n<main>\n  <section aria-labelledby=\"projects-title\">\n    <h2 id=\"projects-title\">Projects</h2>\n    <article><h3>Project One</h3><p>A short project summary.</p></article>\n  </section>\n</main>\n<footer><p>Contact: hello@example.com</p></footer>",
+      "title": "Example 1: The Complete HTML Page",
+      "explanation": "This example is part of the complete html page. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>My Portfolio</title>\n<link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n<header><h1>Ali's Portfolio</h1></header>\n<nav>\n<a href=\"#about\">About</a>\n<a href=\"#work\">Work</a>\n<a href=\"#contact\">Contact</a>\n</nav>\n<main>\n<section id=\"about\">\n<h2>About</h2>\n<p>I build websites.</p>\n</section>\n<section id=\"work\">\n<h2>Work</h2>\n\n<div class=\"grid\">\n<article><h3>Project One</h3><p>A small website.</p></article>\n<article><h3>Project Two</h3><p>A landing page.</p></article>\n<article><h3>Project Three</h3><p>A photo gallery.</p></article>\n</div>\n</section>\n<section id=\"contact\">\n<h2>Contact</h2>\n<a href=\"mailto:ali@example.com\">Email me</a>\n</section>\n</main>\n<footer><p>&copy; 2026 Ali</p></footer>\n</body>\n</html>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Build the HTML first. Add a title, header, navigation, main content, sections, and footer. Make sure links go to the correct page or section. Connect an external stylesheet. Add typography, spacing, and a layout. Finish by testing different widths and keyboard navigation.",
-      "code": "<header><h1>My Portfolio</h1></header>\n<main>\n  <section aria-labelledby=\"projects-title\">\n    <h2 id=\"projects-title\">Projects</h2>\n    <article><h3>Project One</h3><p>A short project summary.</p></article>\n  </section>\n</main>\n<footer><p>Contact: hello@example.com</p></footer>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Build the HTML first. Add a title, header, navigation, main content, sections, and footer. Make sure links go to the correct page or section. Connect an external stylesheet. Add typography, spacing, and a layout. Finish by testing different widths and keyboard navigation.",
-      "code": "<header><h1>My Portfolio</h1></header>\n<main>\n  <section aria-labelledby=\"projects-title\">\n    <h2 id=\"projects-title\">Projects</h2>\n    <article><h3>Project One</h3><p>A short project summary.</p></article>\n  </section>\n</main>\n<footer><p>Contact: hello@example.com</p></footer>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Build the HTML first. Add a title, header, navigation, main content, sections, and footer. Make sure links go to the correct page or section. Connect an external stylesheet. Add typography, spacing, and a layout. Finish by testing different widths and keyboard navigation.",
-      "code": "<header><h1>My Portfolio</h1></header>\n<main>\n  <section aria-labelledby=\"projects-title\">\n    <h2 id=\"projects-title\">Projects</h2>\n    <article><h3>Project One</h3><p>A short project summary.</p></article>\n  </section>\n</main>\n<footer><p>Contact: hello@example.com</p></footer>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Build the HTML first. Add a title, header, navigation, main content, sections, and footer. Make sure links go to the correct page or section. Connect an external stylesheet. Add typography, spacing, and a layout. Finish by testing different widths and keyboard navigation.",
-      "code": "<header><h1>My Portfolio</h1></header>\n<main>\n  <section aria-labelledby=\"projects-title\">\n    <h2 id=\"projects-title\">Projects</h2>\n    <article><h3>Project One</h3><p>A short project summary.</p></article>\n  </section>\n</main>\n<footer><p>Contact: hello@example.com</p></footer>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 2: The Complete CSS File",
+      "explanation": "This example is part of the complete css file. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "/* Reset */\n* {\nbox-sizing: border-box;\n}\n\n/* Base styles: phones first */\nbody {\nfont-family: Arial, Helvetica, sans-serif;\nline-height: 1.6;\ncolor: #222;\nmargin: 0;\n}\n\nheader, footer {\nbackground-color: #1f4e79;\ncolor: #ffffff;\npadding: 1rem;\ntext-align: center;\n}\n\nnav {\ndisplay: flex;\n\njustify-content: center;\ngap: 16px;\npadding: 1rem;\n}\n\nnav a {\ntext-decoration: none;\ncolor: #1f4e79;\nfont-weight: 700;\n}\n\nmain {\nwidth: 90%;\nmax-width: 1100px;\nmargin: 0 auto;\npadding: 1rem 0;\n}\n\nsection {\nmargin-bottom: 2rem;\n}\n\n.grid {\ndisplay: grid;\ngrid-template-columns: 1fr;\ngap: 16px;\n}\n\narticle {\nborder: 1px solid #ddd;\nborder-radius: 8px;\npadding: 1rem;\n}\n\nimg {\nmax-width: 100%;\nheight: auto;\n}\n\n/* Tablets and up */\n@media (min-width: 768px) {\n.grid {\ngrid-template-columns: repeat(2, 1fr);\n}\n\n}\n\n/* Desktops and up */\n@media (min-width: 1200px) {\n.grid {\ngrid-template-columns: repeat(3, 1fr);\n}\n}",
+      "language": "css",
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     }
   ]
 }

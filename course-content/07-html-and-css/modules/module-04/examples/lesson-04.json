@@ -1,40 +1,26 @@
 {
-  "lesson_slug": "04-04-html-tables-for-real-data",
+  "lesson_slug": "16-creating-html-tables",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Use table to contain the data. Use caption to give the table a name. Use thead for the heading row and tbody for the data rows. Use tr for each row, th for a heading cell, and td for a normal data cell. Add scope=\"col\" to column headings to make their purpose clearer.",
-      "code": "<table>\n  <caption>Course schedule</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr></thead>\n  <tbody><tr><td>Monday</td><td>HTML</td></tr></tbody>\n</table>",
+      "title": "Example 1: The Basic Parts",
+      "explanation": "This example is part of the basic parts. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<table>\n<tr>\n<th>Name</th>\n<th>Score</th>\n</tr>\n<tr>\n<td>Amina</td>\n<td>95</td>\n</tr>\n</table>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Use table to contain the data. Use caption to give the table a name. Use thead for the heading row and tbody for the data rows. Use tr for each row, th for a heading cell, and td for a normal data cell. Add scope=\"col\" to column headings to make their purpose clearer.",
-      "code": "<table>\n  <caption>Course schedule</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr></thead>\n  <tbody><tr><td>Monday</td><td>HTML</td></tr></tbody>\n</table>",
+      "title": "Example 2: Grouping Rows",
+      "explanation": "This example is part of grouping rows. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<table>\n<thead>\n<tr><th>Name</th><th>Score</th></tr>\n</thead>\n<tbody>\n<tr><td>Amina</td><td>95</td></tr>\n<tr><td>Karim</td><td>88</td></tr>\n</tbody>\n</table>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Use table to contain the data. Use caption to give the table a name. Use thead for the heading row and tbody for the data rows. Use tr for each row, th for a heading cell, and td for a normal data cell. Add scope=\"col\" to column headings to make their purpose clearer.",
-      "code": "<table>\n  <caption>Course schedule</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr></thead>\n  <tbody><tr><td>Monday</td><td>HTML</td></tr></tbody>\n</table>",
+      "title": "Example 3: Merging Cells",
+      "explanation": "This example is part of merging cells. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<tr>\n<td colspan=\"2\">Total for both players</td>\n</tr>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use table to contain the data. Use caption to give the table a name. Use thead for the heading row and tbody for the data rows. Use tr for each row, th for a heading cell, and td for a normal data cell. Add scope=\"col\" to column headings to make their purpose clearer.",
-      "code": "<table>\n  <caption>Course schedule</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr></thead>\n  <tbody><tr><td>Monday</td><td>HTML</td></tr></tbody>\n</table>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use table to contain the data. Use caption to give the table a name. Use thead for the heading row and tbody for the data rows. Use tr for each row, th for a heading cell, and td for a normal data cell. Add scope=\"col\" to column headings to make their purpose clearer.",
-      "code": "<table>\n  <caption>Course schedule</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr></thead>\n  <tbody><tr><td>Monday</td><td>HTML</td></tr></tbody>\n</table>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

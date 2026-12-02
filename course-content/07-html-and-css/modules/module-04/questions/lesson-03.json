@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "04-03-select-menus-textareas-and-buttons",
+  "lesson_slug": "15-select-textarea-and-buttons",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which element creates a dropdown?",
       "options": [
-        "Use select for a choice list, textarea for longer text, and buttons for actions. Give each control a clear label.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "<dropdown>",
+        "<select>",
+        "<list>"
       ],
-      "answer": "Use select for a choice list, textarea for longer text, and buttons for actions. Give each control a clear label.",
-      "explanation": "A select menu lets a visitor choose one option from a list. A textarea is for longer text, such as a message. A button performs an action, such as submitting a form.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "<select>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<select> creates a dropdown.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What does <option> represent?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "A single choice inside a dropdown",
+        "A page section",
+        "A heading"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Put option elements inside select. Each option should have a value and readable text. Give textarea a label and a name. Use a button with type submit to send a form. Use type button for a button that should not submit the form.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "A single choice inside a dropdown",
+      "hint": "Look at the example that uses <option> and identify the job it performs.",
+      "explanation": "Each <option> is one choice.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which element is for long, multi-line text?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "<input>",
+        "<textarea>",
+        "<text>"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not put options outside select. Do not use a button without thinking about its type inside a form. Do not forget labels.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "<textarea>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<textarea> is for multi-line text.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does type=\"reset\" do?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Sends the form",
+        "Clears the fields back to their starting values",
+        "Closes the page"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Clears the fields back to their starting values",
+      "hint": "Look at the example that uses type and identify the job it performs.",
+      "explanation": "Reset returns fields to their starting values.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "How do you pre-select an option?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Add the selected attribute",
+        "Add the default attribute",
+        "Use the bold tag"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Add the selected attribute",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "The selected attribute pre-selects an option.",
       "points": 1
     }
   ]

@@ -1,40 +1,33 @@
 {
-  "lesson_slug": "05-04-fonts-text-and-readability",
+  "lesson_slug": "20-text-and-typography-styling",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Choose a clear font and include a fallback. Use a larger size for main headings than paragraphs. Line height controls the space between lines. A comfortable paragraph line height is often around 1.5 or 1.6. A maximum text width can stop long lines from becoming difficult to follow.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}\nh1 { line-height: 1.2; }\np { max-width: 65ch; }",
+      "title": "Example 1: Font Families",
+      "explanation": "This example is part of font families. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "body {\nfont-family: Arial, Helvetica, sans-serif;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Choose a clear font and include a fallback. Use a larger size for main headings than paragraphs. Line height controls the space between lines. A comfortable paragraph line height is often around 1.5 or 1.6. A maximum text width can stop long lines from becoming difficult to follow.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}\nh1 { line-height: 1.2; }\np { max-width: 65ch; }",
+      "title": "Example 2: Size, Weight, and Style",
+      "explanation": "This example is part of size, weight, and style. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "h1 {\nfont-size: 2.5rem;\nfont-weight: 700;\nfont-style: normal;\n}\n\nem {\nfont-style: italic;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Choose a clear font and include a fallback. Use a larger size for main headings than paragraphs. Line height controls the space between lines. A comfortable paragraph line height is often around 1.5 or 1.6. A maximum text width can stop long lines from becoming difficult to follow.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}\nh1 { line-height: 1.2; }\np { max-width: 65ch; }",
+      "title": "Example 3: Line Height and Alignment",
+      "explanation": "This example is part of line height and alignment. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "body {\nline-height: 1.6;\n}\n\nh1 {\ntext-align: center;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Choose a clear font and include a fallback. Use a larger size for main headings than paragraphs. Line height controls the space between lines. A comfortable paragraph line height is often around 1.5 or 1.6. A maximum text width can stop long lines from becoming difficult to follow.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}\nh1 { line-height: 1.2; }\np { max-width: 65ch; }",
+      "title": "Example 4: Decoration and Case",
+      "explanation": "This example is part of decoration and case. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "a {\ntext-decoration: none;\n}\n\nh2 {\ntext-transform: uppercase;\nletter-spacing: 0.05em;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Choose a clear font and include a fallback. Use a larger size for main headings than paragraphs. Line height controls the space between lines. A comfortable paragraph line height is often around 1.5 or 1.6. A maximum text width can stop long lines from becoming difficult to follow.",
-      "code": "body {\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}\nh1 { line-height: 1.2; }\np { max-width: 65ch; }",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     }
   ]
 }

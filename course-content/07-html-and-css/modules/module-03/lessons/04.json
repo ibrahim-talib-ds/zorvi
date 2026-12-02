@@ -1,22 +1,23 @@
 {
-  "lesson_number": 4,
-  "slug": "03-04-metadata-titles-and-search-friendly-pages",
-  "title": "Metadata, Titles, and Search-Friendly Pages",
-  "description": "Metadata describes a page. A useful title and description help people understand the page in browser tabs and search results.",
-  "duration_minutes": 45,
+  "lesson_number": 12,
+  "slug": "12-building-page-sections",
+  "title": "Building Page Sections",
+  "description": "Build a complete page using semantic sections.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Metadata describes a page. A useful title and description help people understand the page in browser tabs and search results.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Build a complete page using semantic sections",
+    "Use id attributes to name sections",
+    "Link to sections with anchor links",
+    "Write a copyright footer using the &copy; character reference"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Beginner lessons for learning HTML and CSS.\">\n  <title>HTML and CSS Lessons</title>\n</head>",
+  "code_example": "<section id=\"about\">\n<h2>About</h2>\n<p>I build websites.</p>\n</section>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Metadata, Titles, and Search-Friendly Pages",
-    "instructions": "Write a title and description for your student portfolio. Add the character encoding and viewport meta elements inside head. Open the page and check the browser tab.",
-    "expected_answer": "Use <meta charset=\"UTF-8\">, a clear title element, a description meta element, and <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">."
+    "title": "Practice: Building Page Sections",
+    "instructions": "Build a blog homepage with the standard layout above. Include: - A header, nav with two anchor links, and a footer - Two sections with unique ids - At least one article with a heading and a paragraph - A copyright line with &copy; **Check:** Clicking each nav link should jump to the matching section.",
+    "expected_answer": "Clicking each nav link should jump to the matching section."
   }
 }

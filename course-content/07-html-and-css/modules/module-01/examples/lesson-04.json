@@ -2,39 +2,25 @@
   "lesson_slug": "04-the-body-element-show-words-on-the-page",
   "examples": [
     {
-      "title": "Step-by-step example",
-      "explanation": "The browser reads the document from top to bottom. It finds head and reads the page title. Then it finds body and displays the h1 and p content. The closing body tag marks the end of the visible page content. The closing html tag ends the whole document.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n<body>\n  <h1>Hello! I am learning HTML.</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
+      "title": "Example 1: Wrap Your Text in Elements",
+      "explanation": "This example is part of wrap your text in elements. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<body>\n<h1>My Name</h1>\n<p>I am learning HTML.</p>\n</body>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "The browser reads the document from top to bottom. It finds head and reads the page title. Then it finds body and displays the h1 and p content. The closing body tag marks the end of the visible page content. The closing html tag ends the whole document.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n<body>\n  <h1>Hello! I am learning HTML.</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
+      "title": "Example 2: Spaces and Line Breaks Are Collapsed",
+      "explanation": "This example is part of spaces and line breaks are collapsed. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<p>Hello                  world</p>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "The browser reads the document from top to bottom. It finds head and reads the page title. Then it finds body and displays the h1 and p content. The closing body tag marks the end of the visible page content. The closing html tag ends the whole document.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n<body>\n  <h1>Hello! I am learning HTML.</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
+      "title": "Example 3: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<body>\n<h1>My Recipe</h1>\n<p>Mix flour and water.</p>\n<p>Bake for 20 minutes.</p>\n</body>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
-    },
-    {
-      "title": "Step-by-step example",
-      "explanation": "The browser reads the document from top to bottom. It finds head and reads the page title. Then it finds body and displays the h1 and p content. The closing body tag marks the end of the visible page content. The closing html tag ends the whole document.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n<body>\n  <h1>Hello! I am learning HTML.</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
-      "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
-    },
-    {
-      "title": "Step-by-step example",
-      "explanation": "The browser reads the document from top to bottom. It finds head and reads the page title. Then it finds body and displays the h1 and p content. The closing body tag marks the end of the visible page content. The closing html tag ends the whole document.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>My First Website</title>\n</head>\n<body>\n  <h1>Hello! I am learning HTML.</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>",
-      "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

@@ -1,22 +1,23 @@
 {
-  "lesson_number": 3,
-  "slug": "02-03-ordered-lists-unordered-lists-and-description-lists",
-  "title": "Ordered Lists, Unordered Lists, and Description Lists",
-  "description": "Use ul for a list where order does not matter, ol for steps, and dl for terms with descriptions.",
-  "duration_minutes": 45,
+  "lesson_number": 7,
+  "slug": "07-links-and-navigation",
+  "title": "Links and Navigation",
+  "description": "Create links with the a element and href attribute.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Use ul for a list where order does not matter, ol for steps, and dl for terms with descriptions.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Create links with the a element and href attribute",
+    "Link to other pages, websites, email addresses, phone numbers, and sections",
+    "Open links in a new tab safely",
+    "Write link text that describes its destination"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<h2>Things to learn</h2>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>\n<h2>Steps</h2>\n<ol>\n  <li>Create a file</li>\n  <li>Write HTML</li>\n  <li>Open it in a browser</li>\n</ol>",
+  "code_example": "<a href=\"about.html\">About us</a>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Ordered Lists, Unordered Lists, and Description Lists",
-    "instructions": "Make an unordered list of five subjects. Make an ordered list of the steps for opening your HTML page. Add a description list with three web terms and their meanings.",
-    "expected_answer": "Use ul with five li elements for subjects. Use ol with three or more li elements for the steps. Use dl with dt and dd pairs for the terms and definitions."
+    "title": "Practice: Links and Navigation",
+    "instructions": "In index.html, create: - A link to about.html with text that describes it - A mailto: link with your own email address - A link to any website, opened with target=\"_blank\" - A <section id=\"contact\"> on the page, and a #contact link that jumps to it",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

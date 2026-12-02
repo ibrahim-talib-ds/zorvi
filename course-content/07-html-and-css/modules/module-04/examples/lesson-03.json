@@ -1,40 +1,40 @@
 {
-  "lesson_slug": "04-03-select-menus-textareas-and-buttons",
+  "lesson_slug": "15-select-textarea-and-buttons",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Put option elements inside select. Each option should have a value and readable text. Give textarea a label and a name. Use a button with type submit to send a form. Use type button for a button that should not submit the form.",
-      "code": "<label for=\"topic\">Choose a topic</label>\n<select id=\"topic\" name=\"topic\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n</select>\n<label for=\"message\">Message</label>\n<textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>",
+      "title": "Example 1: Dropdown Lists",
+      "explanation": "This example is part of dropdown lists. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<label for=\"country\">Country:</label>\n<select id=\"country\" name=\"country\">\n<option value=\"\">Choose one</option>\n<option value=\"tj\">Tajikistan</option>\n<option value=\"uk\">United Kingdom</option>\n</select>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Put option elements inside select. Each option should have a value and readable text. Give textarea a label and a name. Use a button with type submit to send a form. Use type button for a button that should not submit the form.",
-      "code": "<label for=\"topic\">Choose a topic</label>\n<select id=\"topic\" name=\"topic\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n</select>\n<label for=\"message\">Message</label>\n<textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>",
+      "title": "Example 2: Pre-selecting an Option",
+      "explanation": "This example is part of pre-selecting an option. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<option value=\"uk\" selected>United Kingdom</option>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Put option elements inside select. Each option should have a value and readable text. Give textarea a label and a name. Use a button with type submit to send a form. Use type button for a button that should not submit the form.",
-      "code": "<label for=\"topic\">Choose a topic</label>\n<select id=\"topic\" name=\"topic\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n</select>\n<label for=\"message\">Message</label>\n<textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>",
+      "title": "Example 3: Multi-line Text with textarea",
+      "explanation": "This example is part of multi-line text with textarea. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<label for=\"message\">Message:</label>\n<textarea id=\"message\" name=\"message\" rows=\"4\" cols=\"40\"></textarea>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Put option elements inside select. Each option should have a value and readable text. Give textarea a label and a name. Use a button with type submit to send a form. Use type button for a button that should not submit the form.",
-      "code": "<label for=\"topic\">Choose a topic</label>\n<select id=\"topic\" name=\"topic\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n</select>\n<label for=\"message\">Message</label>\n<textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>",
+      "title": "Example 4: Multi-line Text with textarea",
+      "explanation": "This example is part of multi-line text with textarea. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "rows=\"4\"                                            Visible height in lines\n\ncols=\"40\"                                           Visible width in characters",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Put option elements inside select. Each option should have a value and readable text. Give textarea a label and a name. Use a button with type submit to send a form. Use type button for a button that should not submit the form.",
-      "code": "<label for=\"topic\">Choose a topic</label>\n<select id=\"topic\" name=\"topic\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n</select>\n<label for=\"message\">Message</label>\n<textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>",
+      "title": "Example 5: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<select name=\"plan\">\n<option value=\"free\" selected>Free</option>\n<option value=\"pro\">Pro</option>\n</select>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

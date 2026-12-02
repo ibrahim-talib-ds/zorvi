@@ -1,40 +1,33 @@
 {
-  "lesson_slug": "03-01-semantic-elements-header-nav-main-and-footer",
+  "lesson_slug": "09-html-lists",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
-      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
+      "title": "Example 1: Unordered Lists",
+      "explanation": "This example is part of unordered lists. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<ul>\n<li>Apples</li>\n<li>Bananas</li>\n<li>Mangoes</li>\n</ul>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
-      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
+      "title": "Example 2: Ordered Lists",
+      "explanation": "This example is part of ordered lists. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<ol>\n<li>Open the editor</li>\n<li>Create the file</li>\n<li>Open it in the browser</li>\n</ol>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
-      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
+      "title": "Example 3: Nested Lists",
+      "explanation": "This example is part of nested lists. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<ul>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
-      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
+      "title": "Example 4: Nested Lists",
+      "explanation": "This example is part of nested lists. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<ul>\n<li>Apple</li>\n<li>Mango</li>\n</ul>\n</li>\n<li>Vegetables</li>\n</ul>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
-      "code": "<header><h1>City Guide</h1></header>\n<nav aria-label=\"Main\"><a href=\"index.html\">Home</a></nav>\n<main><p>Explore the city.</p></main>\n<footer><p>© 2026 City Guide</p></footer>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

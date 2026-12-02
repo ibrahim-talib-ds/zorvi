@@ -1,40 +1,19 @@
 {
-  "lesson_slug": "08-02-media-queries-and-mobile-first-css",
+  "lesson_slug": "30-media-queries-and-mobile-first-design",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Mobile-first design starts with the layout for a small screen. Then use min-width media queries to add columns and wider spacing when more room is available. Choose a breakpoint when the content needs it, not only because a device has a certain name.",
-      "code": ".cards { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 700px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
+      "title": "Example 1: What Is a Media Query?",
+      "explanation": "This example is part of what is a media query?. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "@media (min-width: 768px) {\n/* rules that apply at 768px and wider */\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Mobile-first design starts with the layout for a small screen. Then use min-width media queries to add columns and wider spacing when more room is available. Choose a breakpoint when the content needs it, not only because a device has a certain name.",
-      "code": ".cards { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 700px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
+      "title": "Example 2: A Responsive Grid",
+      "explanation": "This example is part of a responsive grid. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "/* Base: phones, one column */\n.grid {\ndisplay: grid;\ngrid-template-columns: 1fr;\ngap: 16px;\n}\n\n/* Tablets and up: two columns */\n@media (min-width: 768px) {\n.grid {\ngrid-template-columns: repeat(2, 1fr);\n}\n}\n\n/* Desktops and up: three columns */\n@media (min-width: 1200px) {\n.grid {\ngrid-template-columns: repeat(3, 1fr);\n}\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Mobile-first design starts with the layout for a small screen. Then use min-width media queries to add columns and wider spacing when more room is available. Choose a breakpoint when the content needs it, not only because a device has a certain name.",
-      "code": ".cards { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 700px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Mobile-first design starts with the layout for a small screen. Then use min-width media queries to add columns and wider spacing when more room is available. Choose a breakpoint when the content needs it, not only because a device has a certain name.",
-      "code": ".cards { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 700px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Mobile-first design starts with the layout for a small screen. Then use min-width media queries to add columns and wider spacing when more room is available. Choose a breakpoint when the content needs it, not only because a device has a certain name.",
-      "code": ".cards { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 700px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     }
   ]
 }

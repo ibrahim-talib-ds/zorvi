@@ -1,24 +1,24 @@
 {
   "module_number": 4,
   "title": "HTML Forms and Tables",
-  "description": "Collect user input and present structured information clearly.",
+  "description": "Collect information with accessible forms and present data in clear tables.",
   "learning_outcomes": [
-    "Explain the key ideas in html forms and tables.",
-    "Build and test a practical HTML or CSS example.",
-    "Find and correct common beginner mistakes."
+    "Collect information with accessible forms and present data in clear tables.",
+    "Complete the guided practice tasks and explain the code.",
+    "Check your understanding with lesson-specific questions."
   ],
   "assessment": {
     "type": "module_quiz",
-    "question_count": 10,
+    "question_count": 20,
     "pass_mark_percent": 70
   },
   "lessons": [
     {
       "lesson_number": 1,
-      "slug": "04-01-form-basics-and-labels",
-      "title": "Form Basics and Labels",
-      "description": "A form groups controls used to collect information. Every input should have a label so users know what to enter.",
-      "duration_minutes": 45,
+      "slug": "13-creating-html-forms",
+      "title": "Creating HTML Forms",
+      "description": "Explain what a form does and how data travels from it.",
+      "duration_minutes": 30,
       "content_file": "lessons/01.md",
       "metadata_file": "lessons/01.json",
       "questions_file": "questions/lesson-01.json",
@@ -26,10 +26,10 @@
     },
     {
       "lesson_number": 2,
-      "slug": "04-02-input-types-and-built-in-validation",
-      "title": "Input Types and Built-in Validation",
-      "description": "Input types describe the data expected. Required and type attributes provide basic browser validation.",
-      "duration_minutes": 45,
+      "slug": "14-input-types-and-form-validation",
+      "title": "Input Types and Form Validation",
+      "description": "Choose the correct type for each input.",
+      "duration_minutes": 30,
       "content_file": "lessons/02.md",
       "metadata_file": "lessons/02.json",
       "questions_file": "questions/lesson-02.json",
@@ -37,10 +37,10 @@
     },
     {
       "lesson_number": 3,
-      "slug": "04-03-select-menus-textareas-and-buttons",
-      "title": "Select Menus, Textareas, and Buttons",
-      "description": "Use select for a choice list, textarea for longer text, and buttons for actions. Give each control a clear label.",
-      "duration_minutes": 45,
+      "slug": "15-select-textarea-and-buttons",
+      "title": "Select, Textarea, and Buttons",
+      "description": "Create dropdown lists with select and option.",
+      "duration_minutes": 30,
       "content_file": "lessons/03.md",
       "metadata_file": "lessons/03.json",
       "questions_file": "questions/lesson-03.json",
@@ -48,10 +48,10 @@
     },
     {
       "lesson_number": 4,
-      "slug": "04-04-html-tables-for-real-data",
-      "title": "HTML Tables for Real Data",
-      "description": "Tables are for data arranged in rows and columns, not for page layout. Use header cells to explain each column.",
-      "duration_minutes": 45,
+      "slug": "16-creating-html-tables",
+      "title": "Creating HTML Tables",
+      "description": "Build a table with table, tr, th, and td.",
+      "duration_minutes": 30,
       "content_file": "lessons/04.md",
       "metadata_file": "lessons/04.json",
       "questions_file": "questions/lesson-04.json",

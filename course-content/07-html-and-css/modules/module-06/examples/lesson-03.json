@@ -1,40 +1,19 @@
 {
-  "lesson_slug": "06-03-display-position-and-visibility",
+  "lesson_slug": "23-display-and-position-properties",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Block elements normally start on a new line. Inline elements stay inside a line of text. Inline-block elements can sit in a line while accepting width and height. Position can be static, relative, absolute, fixed, or sticky. Start with normal document flow and use positioning only when needed.",
-      "code": ".block { display: block; }\n.inline { display: inline; }\n.badge { display: inline-block; }\n.sticky-note { position: sticky; top: 1rem; }",
+      "title": "Example 1: The display Property",
+      "explanation": "This example is part of the display property. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".badge {\ndisplay: inline-block;\nwidth: 80px;\n}\n\n.hidden {\ndisplay: none;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Block elements normally start on a new line. Inline elements stay inside a line of text. Inline-block elements can sit in a line while accepting width and height. Position can be static, relative, absolute, fixed, or sticky. Start with normal document flow and use positioning only when needed.",
-      "code": ".block { display: block; }\n.inline { display: inline; }\n.badge { display: inline-block; }\n.sticky-note { position: sticky; top: 1rem; }",
+      "title": "Example 2: Offsets",
+      "explanation": "This example is part of offsets. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".popup {\nposition: fixed;\nbottom: 20px;\nright: 20px;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Block elements normally start on a new line. Inline elements stay inside a line of text. Inline-block elements can sit in a line while accepting width and height. Position can be static, relative, absolute, fixed, or sticky. Start with normal document flow and use positioning only when needed.",
-      "code": ".block { display: block; }\n.inline { display: inline; }\n.badge { display: inline-block; }\n.sticky-note { position: sticky; top: 1rem; }",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Block elements normally start on a new line. Inline elements stay inside a line of text. Inline-block elements can sit in a line while accepting width and height. Position can be static, relative, absolute, fixed, or sticky. Start with normal document flow and use positioning only when needed.",
-      "code": ".block { display: block; }\n.inline { display: inline; }\n.badge { display: inline-block; }\n.sticky-note { position: sticky; top: 1rem; }",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Block elements normally start on a new line. Inline elements stay inside a line of text. Inline-block elements can sit in a line while accepting width and height. Position can be static, relative, absolute, fixed, or sticky. Start with normal document flow and use positioning only when needed.",
-      "code": ".block { display: block; }\n.inline { display: inline; }\n.badge { display: inline-block; }\n.sticky-note { position: sticky; top: 1rem; }",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     }
   ]
 }

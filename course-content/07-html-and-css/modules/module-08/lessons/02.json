@@ -1,22 +1,23 @@
 {
-  "lesson_number": 2,
-  "slug": "08-02-media-queries-and-mobile-first-css",
-  "title": "Media Queries and Mobile-First CSS",
-  "description": "A media query applies styles when a condition is true. Mobile-first CSS starts with small screens and adds layout changes for wider screens.",
-  "duration_minutes": 45,
+  "lesson_number": 30,
+  "slug": "30-media-queries-and-mobile-first-design",
+  "title": "Media Queries and Mobile-First Design",
+  "description": "Write a media query with min-width.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "A media query applies styles when a condition is true. Mobile-first CSS starts with small screens and adds layout changes for wider screens.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Write a media query with min-width",
+    "Explain the mobile-first approach",
+    "Choose breakpoints for layout changes",
+    "Adjust a grid for small, medium, and large screens"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": ".cards { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 700px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1000px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}",
+  "code_example": "@media (min-width: 768px) {\n/* rules that apply at 768px and wider */\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: Media Queries and Mobile-First CSS",
-    "instructions": "Make a card collection use one column on a phone. At a wider screen, make it two columns. At an even wider screen, make it three columns. Test just below and above each breakpoint.",
-    "expected_answer": "Start with grid-template-columns: 1fr. Add @media (min-width: 700px) for two columns and @media (min-width: 1000px) for three columns."
+    "title": "Practice: Media Queries and Mobile-First Design",
+    "instructions": "- Create a grid of six cards: one column on phones, two columns from 768px, and three columns from 1200px. - Resize the browser slowly and confirm the layout changes at each breakpoint.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

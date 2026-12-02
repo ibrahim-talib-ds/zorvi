@@ -1,8 +1,8 @@
 {
   "title": "HTML and CSS",
   "slug": "html-and-css",
-  "short_description": "Learn HTML and CSS step by step, from your first web page to responsive, professional websites.",
-  "long_description": "A complete beginner-friendly HTML and CSS course. Learn page structure, text, links, images, semantic HTML, accessible forms, tables, CSS selectors, colors, typography, the box model, Flexbox, Grid, responsive design, and complete website projects. Every lesson uses simple English, clear definitions, practical examples, guided tasks, hints, answers, and explanations. No JavaScript is included.",
+  "short_description": "Learn HTML and CSS from your first web page to a complete responsive website.",
+  "long_description": "A practical, beginner-friendly course built around eight modules and 32 step-by-step lessons. Learn HTML page structure, text, links, images, lists, semantic elements, forms and tables, then move into CSS styling, the box model, Flexbox, Grid and responsive design. Each lesson includes simple explanations, code examples, a hands-on task, five questions with hints and explanations, and a short summary. JavaScript is not included.",
   "difficulty": "beginner",
   "technologies": [
     "HTML5",
@@ -11,6 +11,6 @@
     "Visual Studio Code"
   ],
   "learning_path": "Web Development",
-  "estimated_hours": 32,
+  "estimated_hours": 20,
   "duration_weeks": 8
 }

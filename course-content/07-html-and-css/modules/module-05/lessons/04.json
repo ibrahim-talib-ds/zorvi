@@ -1,22 +1,23 @@
 {
-  "lesson_number": 4,
-  "slug": "05-04-fonts-text-and-readability",
-  "title": "Fonts, Text, and Readability",
-  "description": "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
-  "duration_minutes": 45,
+  "lesson_number": 20,
+  "slug": "20-text-and-typography-styling",
+  "title": "Text and Typography Styling",
+  "description": "Set font families with fallback fonts.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Typography affects how easy content is to read. Choose a clear font, comfortable line height, and sensible text width.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Set font families with fallback fonts",
+    "Change font size, weight, and style",
+    "Control line height, alignment, and text decoration",
+    "Remove link underlines and change text case"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": "body {\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}\nh1 { line-height: 1.2; }\np { max-width: 65ch; }",
+  "code_example": "body {\nfont-family: Arial, Helvetica, sans-serif;\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: Fonts, Text, and Readability",
-    "instructions": "Style the body with a readable font and line height. Make the main heading larger. Limit paragraph width so each line is not too long. Check the result on a laptop and a phone.",
-    "expected_answer": "Use font-family: Arial, sans-serif; line-height: 1.6; and a paragraph max-width such as 65ch. Set the h1 font-size larger than the body text."
+    "title": "Practice: Text and Typography Styling",
+    "instructions": "- Set the body font to a sans-serif family with fallbacks. - Make the main heading centred, uppercase, and 2.5rem. - Remove underlines from links and set the line height to 1.6.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

@@ -1,22 +1,23 @@
 {
-  "lesson_number": 3,
-  "slug": "04-03-select-menus-textareas-and-buttons",
-  "title": "Select Menus, Textareas, and Buttons",
-  "description": "Use select for a choice list, textarea for longer text, and buttons for actions. Give each control a clear label.",
-  "duration_minutes": 45,
+  "lesson_number": 15,
+  "slug": "15-select-textarea-and-buttons",
+  "title": "Select, Textarea, and Buttons",
+  "description": "Create dropdown lists with select and option.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Use select for a choice list, textarea for longer text, and buttons for actions. Give each control a clear label.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Create dropdown lists with select and option",
+    "Create multi-line text areas with textarea",
+    "Use button types submit, reset, and button",
+    "Pre-select an option with selected"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<label for=\"topic\">Choose a topic</label>\n<select id=\"topic\" name=\"topic\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n</select>\n<label for=\"message\">Message</label>\n<textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>",
+  "code_example": "<label for=\"country\">Country:</label>\n<select id=\"country\" name=\"country\">\n<option value=\"\">Choose one</option>\n<option value=\"tj\">Tajikistan</option>\n<option value=\"uk\">United Kingdom</option>\n</select>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Select Menus, Textareas, and Buttons",
-    "instructions": "Add a select menu for choosing HTML, CSS, or both. Add a textarea for a message. Add a submit button. Connect a label to each control.",
-    "expected_answer": "Use select with three option elements, textarea with a matching label, and button type=\"submit\". Make sure every field has a name if its value should be submitted."
+    "title": "Practice: Select, Textarea, and Buttons",
+    "instructions": "Add to contact.html: - A dropdown titled \"Topic\" with at least three options - A textarea called \"message\" with 5 rows - A submit button labelled \"Send\" and a reset button labelled \"Clear\"",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

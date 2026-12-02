@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "08-03-responsive-images-and-fluid-layouts",
+  "lesson_slug": "31-responsive-images-and-page-layouts",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which CSS keeps an image from overflowing its container?",
       "options": [
-        "Flexible images should not overflow their containers. Fluid widths and max-width help content fit different screens.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "img { max-width: 100%; height: auto; }",
+        "img { overflow: hidden; }",
+        "img { size: large; }"
       ],
-      "answer": "Flexible images should not overflow their containers. Fluid widths and max-width help content fit different screens.",
-      "explanation": "An image should fit its container without becoming stretched. A container should keep the page content at a comfortable width on large screens.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "img { max-width: 100%; height: auto; }",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "max-width: 100% with height: auto keeps images inside their container.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What does srcset do?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Changes the image colour",
+        "Lets the browser choose the best image file for the screen",
+        "Adds a border"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Use max-width: 100% so an image cannot grow wider than its parent. Use height: auto to keep the image's proportions. A centred container can use a percentage width and a maximum width. This gives the page room on small screens but stops lines from becoming too wide on large screens.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Lets the browser choose the best image file for the screen",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "srcset lets the browser pick the best file.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What is the picture element used for?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Adding captions",
+        "Providing different image sources for different conditions",
+        "Drawing shapes"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not force an image to a fixed width larger than its parent. Do not set width and height in a way that stretches the image.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Providing different image sources for different conditions",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "picture gives different sources for different conditions.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does object-fit: cover do?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Stretches the image",
+        "Fills the box and crops the excess",
+        "Hides the image"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Fills the box and crops the excess",
+      "hint": "Look at the example that uses object-fit and identify the job it performs.",
+      "explanation": "object-fit: cover fills the box and crops the excess.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Why include alt on responsive images?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "It makes them load faster",
+        "Accessibility and fallback text",
+        "It is required for CSS"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Accessibility and fallback text",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "Alt text supports accessibility and displays when images fail.",
       "points": 1
     }
   ]

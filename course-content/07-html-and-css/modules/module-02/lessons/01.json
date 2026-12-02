@@ -1,22 +1,23 @@
 {
-  "lesson_number": 1,
-  "slug": "02-01-links-and-navigation",
-  "title": "Links and Navigation",
-  "description": "The a element creates a link. The href attribute tells the browser where the link goes. Use clear link text.",
-  "duration_minutes": 45,
+  "lesson_number": 5,
+  "slug": "05-headings-and-paragraphs",
+  "title": "Headings and Paragraphs",
+  "description": "Use heading levels h1 to h6 to build a page outline.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "The a element creates a link. The href attribute tells the browser where the link goes. Use clear link text.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Use heading levels h1 to h6 to build a page outline",
+    "Follow the rules for using headings correctly",
+    "Create paragraphs with the p element",
+    "Explain why headings should be chosen by meaning, not size"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<nav aria-label=\"Main navigation\">\n  <a href=\"index.html\">Home</a>\n  <a href=\"about.html\">About</a>\n  <a href=\"contact.html\">Contact</a>\n</nav>",
+  "code_example": "<h1>Main Title</h1>\n<h2>A Section</h2>\n<h3>A Smaller Part</h3>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Links and Navigation",
-    "instructions": "Make three pages named index.html, about.html, and contact.html. Add links between them. Add a nav section to index.html with links named Home, About, and Contact.",
-    "expected_answer": "Use href=\"about.html\" for the About page and href=\"contact.html\" for the Contact page. The link text should describe the destination. Keep all three files in the same folder for this exercise."
+    "title": "Practice: Headings and Paragraphs",
+    "instructions": "Create city.html with the full skeleton from Lesson 2. Inside the body, build a short page about a city you know: - One <h1> with the city name - Two <h2> sections, such as \"History\" and \"Food\" - One or two <p> paragraphs under each section **Check:** Your outline should read top to bottom: one h1, then h2 sections, each with paragraphs.",
+    "expected_answer": "Your outline should read top to bottom: one h1, then h2 sections, each with paragraphs."
   }
 }

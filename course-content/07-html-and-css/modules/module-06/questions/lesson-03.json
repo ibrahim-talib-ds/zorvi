@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "06-03-display-position-and-visibility",
+  "lesson_slug": "23-display-and-position-properties",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which display value makes an element take the full width?",
       "options": [
-        "Display controls the layout behavior of an element. Position changes how an element is placed. Use these properties only when the layout needs them.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "inline",
+        "block",
+        "none"
       ],
-      "answer": "Display controls the layout behavior of an element. Position changes how an element is placed. Use these properties only when the layout needs them.",
-      "explanation": "The display property changes how an element takes up space. Position changes where an element is placed. These properties affect how content flows on the page.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "block",
+      "hint": "Look at the example that uses value and identify the job it performs.",
+      "explanation": "block takes the full width and starts a new line.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What does display: none do?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Makes the text invisible but still takes space",
+        "Hides the element completely with no space",
+        "Makes the element transparent"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Block elements normally start on a new line. Inline elements stay inside a line of text. Inline-block elements can sit in a line while accepting width and height. Position can be static, relative, absolute, fixed, or sticky. Start with normal document flow and use positioning only when needed.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Hides the element completely with no space",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "none hides the element and removes its space.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What is the default position value?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "absolute",
+        "relative",
+        "static"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not use absolute positioning for the whole page. It can cause elements to overlap when text size or screen width changes. Flexbox and Grid are usually better for page layout.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "static",
+      "hint": "Look at the example that uses value and identify the job it performs.",
+      "explanation": "static is the default position.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "How does position: fixed behave when scrolling?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "It moves with the page",
+        "It stays in the same place on the screen",
+        "It disappears"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "It stays in the same place on the screen",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "fixed stays in place on the screen.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which position value places an element relative to its nearest positioned ancestor?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "absolute",
+        "static",
+        "sticky"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "absolute",
+      "hint": "Look at the example that uses value and identify the job it performs.",
+      "explanation": "absolute is positioned relative to a positioned ancestor.",
       "points": 1
     }
   ]

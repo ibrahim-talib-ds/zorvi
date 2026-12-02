@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "07-03-css-grid-rows-columns-and-gaps",
+  "lesson_slug": "27-introduction-to-css-grid",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Is CSS Grid one-dimensional or two-dimensional?",
       "options": [
-        "Grid creates two-dimensional layouts with rows and columns. Use grid-template-columns to define the columns and gap to set spacing.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "One-dimensional",
+        "Two-dimensional",
+        "Zero-dimensional"
       ],
-      "answer": "Grid creates two-dimensional layouts with rows and columns. Use grid-template-columns to define the columns and gap to set spacing.",
-      "explanation": "CSS Grid is useful when you need rows and columns together. It is often used for image galleries, card collections, and page layouts.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "Two-dimensional",
+      "hint": "Look at the example that uses Grid and identify the job it performs.",
+      "explanation": "Grid works in two dimensions.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which property defines the columns?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "grid-columns",
+        "grid-template-columns",
+        "column-count"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Put display: grid on the parent. Use grid-template-columns to choose the columns. The repeat function can create equal columns. The fr unit shares available space. Use gap for space between rows and columns.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "grid-template-columns",
+      "hint": "Look at the example that uses property and identify the job it performs.",
+      "explanation": "grid-template-columns defines columns.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What does 1fr mean?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "One pixel",
+        "One fraction of the available space",
+        "One fixed rem"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "If the columns are too narrow, use fewer columns or a responsive rule. Grid affects the direct children of the grid container.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "One fraction of the available space",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "1fr is one share of the available space.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does repeat(3, 1fr) create?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Three rows",
+        "Three equal columns",
+        "One column with three items"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Three equal columns",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "repeat(3, 1fr) creates three equal columns.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which code creates two equal columns with a 20px gap?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "display: grid; grid-template-columns: 1fr 1fr; gap: 20px;",
+        "display: flex; columns: 2; gap: 20px;",
+        "display: grid; columns: 2fr;"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "display: grid; grid-template-columns: 1fr 1fr; gap: 20px;",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Two 1fr columns with a 20px gap is the correct grid setup.",
       "points": 1
     }
   ]

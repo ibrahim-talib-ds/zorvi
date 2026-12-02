@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "03-01-semantic-elements-header-nav-main-and-footer",
+  "lesson_slug": "09-html-lists",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which element creates a bullet list?",
       "options": [
-        "Semantic elements explain the purpose of page regions. They help browsers, assistive technology, and developers understand the page.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "<ol>",
+        "<ul>",
+        "<li>"
       ],
-      "answer": "Semantic elements explain the purpose of page regions. They help browsers, assistive technology, and developers understand the page.",
-      "explanation": "Semantic HTML uses elements that describe the job of each part of a page. header introduces a page or section. nav groups important navigation links. main contains the main content. footer contains closing information such as contact details or copyright.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "<ul>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<ul> creates an unordered list with bullets.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which element represents each item in a list?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "<item>",
+        "<li>",
+        "<list>"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Start by dividing your page into its large parts. Put the site name or page introduction in header. Put the main navigation links in nav. Put the unique content of the page in main. Put closing information in footer. These elements do not automatically create a design; CSS will control their appearance later.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "<li>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<li> is a list item.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "When should you use <ol> instead of <ul>?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "When the items are fruit",
+        "When the order of the items matters",
+        "When the list is long"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not use main for every section. Do not choose a semantic element only because it looks different. Its purpose is to describe the content.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "When the order of the items matters",
+      "hint": "Look at the example that uses <ol> and identify the job it performs.",
+      "explanation": "Use <ol> when order matters, such as steps.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "Can lists be nested inside other lists?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "No",
+        "Yes",
+        "Only ordered lists"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Yes",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Lists can be nested inside list items.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which code is a valid unordered list with two items?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "<ul><li>Tea</li><li>Coffee</li></ul>",
+        "<ul>Tea, Coffee</ul>",
+        "<list><item>Tea</item></list>"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "<ul><li>Tea</li><li>Coffee</li></ul>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "This uses ul and li correctly.",
       "points": 1
     }
   ]

@@ -2,21 +2,22 @@
   "lesson_number": 2,
   "slug": "02-the-doctype-and-html-element",
   "title": "The DOCTYPE and HTML Element",
-  "description": "Understand the doctype instruction and the html element that contains the whole page.",
-  "duration_minutes": 20,
+  "description": "Explain what <!DOCTYPE html> does.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Understand the doctype instruction and the html element that contains the whole page.",
-    "Read the code example and explain its parts.",
-    "Complete the task and check it in a browser."
+    "Explain what <!DOCTYPE html> does",
+    "Identify the <html> element as the root of the page",
+    "Use the lang attribute correctly",
+    "Write a complete starter skeleton"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<!doctype html>\n<html lang=\"en\">\n</html>",
+  "code_example": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n</head>\n<body>\n</body>\n</html>",
   "exercise": {
     "type": "written",
     "title": "Practice: The DOCTYPE and HTML Element",
-    "instructions": "Add the doctype and html element to your file. Set the language to English. Then change en to tg and save. Change it back to en when you finish.",
-    "expected_answer": "The first line is <!doctype html>. The next line is <html lang=\"en\">. The final line is </html>. The language value can be changed to tg for Tajik."
+    "instructions": "Create a new file named about.html in your my-first-website folder. Type the full skeleton, then put an <h1> with the text \"About Me\" inside the body. **Check:** Open the file in your browser and confirm the heading appears.",
+    "expected_answer": "Open the file in your browser and confirm the heading appears."
   }
 }

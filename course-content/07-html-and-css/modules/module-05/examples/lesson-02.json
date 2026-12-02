@@ -1,40 +1,33 @@
 {
-  "lesson_slug": "05-02-css-selectors-and-declarations",
+  "lesson_slug": "18-css-selectors",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Write the selector first. Add an opening curly brace. Inside, write property, colon, value, and semicolon. Finish with a closing curly brace. A type selector such as p selects all paragraphs. A class selector begins with a dot. An ID selector begins with a hash sign.",
-      "code": "h1 {\n  color: navy;\n  font-size: 2rem;\n}\n.note {\n  background-color: lightyellow;\n}\n#main-title {\n  text-align: center;\n}",
+      "title": "Example 1: Element Selectors",
+      "explanation": "This example is part of element selectors. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "p {\nline-height: 1.5;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Write the selector first. Add an opening curly brace. Inside, write property, colon, value, and semicolon. Finish with a closing curly brace. A type selector such as p selects all paragraphs. A class selector begins with a dot. An ID selector begins with a hash sign.",
-      "code": "h1 {\n  color: navy;\n  font-size: 2rem;\n}\n.note {\n  background-color: lightyellow;\n}\n#main-title {\n  text-align: center;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 2: Class Selectors",
+      "explanation": "This example is part of class selectors. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".highlight {\nbackground-color: yellow;\n}\n\n<p class=\"highlight\">Important!</p>\n<p class=\"highlight\">Also important.</p>",
+      "language": "html",
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Write the selector first. Add an opening curly brace. Inside, write property, colon, value, and semicolon. Finish with a closing curly brace. A type selector such as p selects all paragraphs. A class selector begins with a dot. An ID selector begins with a hash sign.",
-      "code": "h1 {\n  color: navy;\n  font-size: 2rem;\n}\n.note {\n  background-color: lightyellow;\n}\n#main-title {\n  text-align: center;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 3: ID Selectors",
+      "explanation": "This example is part of id selectors. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "#main-title {\nfont-size: 2rem;\n}\n\n<h1 id=\"main-title\">Welcome</h1>",
+      "language": "html",
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Write the selector first. Add an opening curly brace. Inside, write property, colon, value, and semicolon. Finish with a closing curly brace. A type selector such as p selects all paragraphs. A class selector begins with a dot. An ID selector begins with a hash sign.",
-      "code": "h1 {\n  color: navy;\n  font-size: 2rem;\n}\n.note {\n  background-color: lightyellow;\n}\n#main-title {\n  text-align: center;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Write the selector first. Add an opening curly brace. Inside, write property, colon, value, and semicolon. Finish with a closing curly brace. A type selector such as p selects all paragraphs. A class selector begins with a dot. An ID selector begins with a hash sign.",
-      "code": "h1 {\n  color: navy;\n  font-size: 2rem;\n}\n.note {\n  background-color: lightyellow;\n}\n#main-title {\n  text-align: center;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 4: Descendant Selectors",
+      "explanation": "This example is part of descendant selectors. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "nav a {\ntext-decoration: none;\n}",
+      "language": "html",
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

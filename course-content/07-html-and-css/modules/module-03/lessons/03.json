@@ -1,22 +1,23 @@
 {
-  "lesson_number": 3,
-  "slug": "03-03-accessibility-basics-and-meaningful-html",
-  "title": "Accessibility Basics and Meaningful HTML",
-  "description": "Accessibility means making a website usable by people with different needs. Good headings, labels, alt text, and keyboard-friendly links are a strong start.",
-  "duration_minutes": 45,
+  "lesson_number": 11,
+  "slug": "11-semantic-html-elements",
+  "title": "Semantic HTML Elements",
+  "description": "Explain what semantic HTML means.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Accessibility means making a website usable by people with different needs. Good headings, labels, alt text, and keyboard-friendly links are a strong start.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Explain what semantic HTML means",
+    "Use header, nav, main, article, section, aside, and footer",
+    "Explain the difference between a div and a semantic element",
+    "Name two benefits of semantic HTML"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
+  "code_example": "<!-- Not semantic -->\n<div class=\"top\">Site name</div>\n<div class=\"menu\">Links</div>\n\n<!-- Semantic -->\n<header>Site name</header>\n<nav>Links</nav>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Accessibility Basics and Meaningful HTML",
-    "instructions": "Review your portfolio. Check the heading order, add useful alt text to informative images, connect labels to form fields, and test the links by using the Tab and Enter keys.",
-    "expected_answer": "A good review fixes heading order, adds accurate alt descriptions, connects every label to its input, and ensures each link can receive keyboard focus. A button should perform an action."
+    "title": "Practice: Semantic HTML Elements",
+    "instructions": "Take your index.html from earlier lessons and reorganise it using <header>, <nav>, <main>, and <footer>. Put your heading in the header, your links in the nav, your paragraphs in the main, and your copyright line in the footer.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

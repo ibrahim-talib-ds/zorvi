@@ -3,72 +3,67 @@
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement is correct?",
+      "prompt": "What does HTML stand for?",
       "options": [
-        "Create a folder, make an HTML file, and open it in a browser.",
-        "This part is only used to decorate a page.",
-        "This part replaces the browser.",
-        "This part is not used in an HTML document."
+        "HyperText Markup Language",
+        "High Tech Modern Language",
+        "Home Tool Markup Language"
       ],
-      "answer": "Create a folder, make an HTML file, and open it in a browser.",
-      "explanation": "Before writing a website, you need a place to save it. A website can contain many files, but today we will make only one.\n\n1. Create a folder on your computer. Name it my-first-website.\n2. Open your code editor.\n3. Open the folder you just created.\n4. Create a new file named index.html.\n\nThe name index.html is common for a website's first page. The ending .html tells the computer that this file contains HTML.\n\nNow type the two lines in the example. Save the file. Open index.html in your browser. You will see a blank page. That is correct. We have made an HTML document, but we have not put any visible words on it yet.\n\nHTML is written with tags. A tag is written between angle brackets. The first line is a special instruction for the browser. The second line starts the HTML document. The last line closes it.",
-      "hint": "Think about the job this lesson teaches.",
+      "answer": "HyperText Markup Language",
+      "hint": "Think of the full words represented by the abbreviation.",
+      "explanation": "HyperText Markup Language.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Where should you put the code taught in this lesson?",
+      "prompt": "Which file name is correct for a web page?",
       "options": [
-        "Follow the location shown in the lesson example.",
-        "Put every tag at the top before the doctype.",
-        "Put all HTML inside the title element.",
-        "Put all content after the closing html tag."
+        "mypage.txt",
+        "mypage.html",
+        "mypage.html.doc"
       ],
-      "answer": "Follow the location shown in the lesson example.",
-      "explanation": "The first line is written before the html element. The opening html tag is followed by the closing html tag. The closing tag has a slash. Everything we add to this page will go between those two html tags.",
-      "hint": "Look at which element contains the new part.",
+      "answer": "mypage.html",
+      "hint": "Look at the example that uses name and identify the job it performs.",
+      "explanation": "mypage.html. The .html ending tells the computer it is a web page.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What should you do after editing the HTML file?",
+      "prompt": "Which tag creates a paragraph?",
       "options": [
-        "Save it and refresh the browser.",
-        "Close the editor without saving.",
-        "Rename it to a text file.",
-        "Delete the opening tags."
+        "<para>",
+        "<p>",
+        "<text>"
       ],
-      "answer": "Save it and refresh the browser.",
-      "explanation": "The browser displays the saved file. Refresh to see your latest changes.",
-      "hint": "The browser needs to load the updated file.",
+      "answer": "<p>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<p>. The letter p stands for paragraph.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which is a useful first check when the page does not look right?",
+      "prompt": "In <h1>Welcome</h1>, which part is the closing tag?",
       "options": [
-        "Check spelling, tag order, and matching opening and closing tags.",
-        "Add random tags until the page changes.",
-        "Remove the doctype.",
-        "Ignore the result."
+        "<h1>",
+        "Welcome",
+        "</h1>"
       ],
-      "answer": "Check spelling, tag order, and matching opening and closing tags.",
-      "explanation": "Make sure the file is named index.html, not index.html.txt. Save the file before opening it. If the browser displays the code as words, check the file extension.",
-      "hint": "Check the exact code you typed.",
+      "answer": "</h1>",
+      "hint": "Look at the example that uses <h1> and identify the job it performs.",
+      "explanation": "</h1>. The slash shows it is a closing tag.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How can you check that you understand this lesson?",
+      "prompt": "You saved your file, but the browser shows the old version. What do you do?",
       "options": [
-        "Make the example with your own text and explain what each new part does.",
-        "Memorise the example without opening it.",
-        "Skip the practice task.",
-        "Copy code from another website without reading it."
+        "Delete the folder",
+        "Refresh the browser page",
+        "Restart your computer"
       ],
-      "answer": "Make the example with your own text and explain what each new part does.",
-      "explanation": "You understand the idea when you can use it yourself and explain the result.",
-      "hint": "Choose the action that shows independent understanding.",
+      "answer": "Refresh the browser page",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Refresh the page. The browser does not update automatically when you save.",
       "points": 1
     }
   ]

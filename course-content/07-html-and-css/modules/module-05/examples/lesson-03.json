@@ -1,40 +1,19 @@
 {
-  "lesson_slug": "05-03-colors-units-and-measurements",
+  "lesson_slug": "19-colors-backgrounds-and-units",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Use px for a fixed small measurement such as a border. Use rem for text and spacing that should scale with the root font size. Use percentages when an element should take a share of its parent's width. Use max-width to stop content from becoming too wide.",
-      "code": "body { color: #263238; }\n.card { width: 80%; padding: 1.5rem; }\nh1 { font-size: 2rem; }\nsmall { font-size: 0.875rem; }",
+      "title": "Example 1: Text and Background Colour",
+      "explanation": "This example is part of text and background colour. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "body {\ncolor: #222;\nbackground-color: #f5f5f5;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     },
     {
-      "title": "Worked example",
-      "explanation": "Use px for a fixed small measurement such as a border. Use rem for text and spacing that should scale with the root font size. Use percentages when an element should take a share of its parent's width. Use max-width to stop content from becoming too wide.",
-      "code": "body { color: #263238; }\n.card { width: 80%; padding: 1.5rem; }\nh1 { font-size: 2rem; }\nsmall { font-size: 0.875rem; }",
+      "title": "Example 2: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".card {\npadding: 1.5rem;\nwidth: 80%;\nbackground-color: #ffffff;\ncolor: #222222;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use px for a fixed small measurement such as a border. Use rem for text and spacing that should scale with the root font size. Use percentages when an element should take a share of its parent's width. Use max-width to stop content from becoming too wide.",
-      "code": "body { color: #263238; }\n.card { width: 80%; padding: 1.5rem; }\nh1 { font-size: 2rem; }\nsmall { font-size: 0.875rem; }",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use px for a fixed small measurement such as a border. Use rem for text and spacing that should scale with the root font size. Use percentages when an element should take a share of its parent's width. Use max-width to stop content from becoming too wide.",
-      "code": "body { color: #263238; }\n.card { width: 80%; padding: 1.5rem; }\nh1 { font-size: 2rem; }\nsmall { font-size: 0.875rem; }",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use px for a fixed small measurement such as a border. Use rem for text and spacing that should scale with the root font size. Use percentages when an element should take a share of its parent's width. Use max-width to stop content from becoming too wide.",
-      "code": "body { color: #263238; }\n.card { width: 80%; padding: 1.5rem; }\nh1 { font-size: 2rem; }\nsmall { font-size: 0.875rem; }",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     }
   ]
 }

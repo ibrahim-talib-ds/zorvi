@@ -1,40 +1,19 @@
 {
-  "lesson_slug": "03-03-accessibility-basics-and-meaningful-html",
+  "lesson_slug": "11-semantic-html-elements",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
-      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
+      "title": "Example 1: What Does Semantic Mean?",
+      "explanation": "This example is part of what does semantic mean?. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<!-- Not semantic -->\n<div class=\"top\">Site name</div>\n<div class=\"menu\">Links</div>\n\n<!-- Semantic -->\n<header>Site name</header>\n<nav>Links</nav>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
-      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
+      "title": "Example 2: Line by Line",
+      "explanation": "This example is part of line by line. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<main>\n<article>\n<h2>My Trip</h2>\n<p>We visited Hisor Fortress.</p>\n</article>\n</main>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
-      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
-      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Use headings in a logical order. Give every form control a label connected by for and id. Write alt text for informative images. Use a real button for an action and a real link for navigation. Keep the keyboard focus visible so people can see which control is selected.",
-      "code": "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\">\n<button type=\"submit\">Send</button>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

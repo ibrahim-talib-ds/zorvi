@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "07-02-flexbox-wrapping-sizing-and-alignment",
+  "lesson_slug": "26-flexbox-alignment-and-layout",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which property aligns items along the main axis?",
       "options": [
-        "Flex items can grow, shrink, and wrap. Use gap for consistent space between items instead of adding margins everywhere.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "align-items",
+        "justify-content",
+        "flex-wrap"
       ],
-      "answer": "Flex items can grow, shrink, and wrap. Use gap for consistent space between items instead of adding margins everywhere.",
-      "explanation": "Flexbox can wrap items onto another line when there is not enough room. It can also let items grow or shrink to share the available space.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "justify-content",
+      "hint": "Look at the example that uses property and identify the job it performs.",
+      "explanation": "justify-content works along the main axis.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which property vertically centres items in a row?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "justify-content: center;",
+        "align-items: center;",
+        "flex-direction: center;"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Use flex-wrap: wrap on the parent. The flex property on each child controls grow, shrink, and the starting size. A flexible starting size helps cards fit different screen widths. Use gap to keep equal space between cards.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "align-items: center;",
+      "hint": "Look at the example that uses property and identify the job it performs.",
+      "explanation": "align-items: center; centres items on the cross axis.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What does space-between do?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Puts all items in the centre",
+        "Puts the first item at the start, last at the end, and spaces the rest evenly",
+        "Adds space around the container"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "A fixed width can make cards overflow. Test with different screen sizes and let the items wrap.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Puts the first item at the start, last at the end, and spaces the rest evenly",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "space-between pushes the first and last items to the edges.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does flex-wrap: wrap do?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Makes items overlap",
+        "Allows items to move to a new line when space runs out",
+        "Removes the gap"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Allows items to move to a new line when space runs out",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "flex-wrap lets items move to a new line.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "How do you centre an item horizontally and vertically inside a flex container?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "justify-content: center; align-items: center;",
+        "margin: center;",
+        "text-align: center; flex-wrap: wrap;"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "justify-content: center; align-items: center;",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Use justify-content and align-items together on the container.",
       "points": 1
     }
   ]

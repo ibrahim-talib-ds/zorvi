@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "04-02-input-types-and-built-in-validation",
+  "lesson_slug": "14-input-types-and-form-validation",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which attribute makes a field mandatory?",
       "options": [
-        "Input types describe the data expected. Required and type attributes provide basic browser validation.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "mandatory",
+        "required",
+        "must"
       ],
-      "answer": "Input types describe the data expected. Required and type attributes provide basic browser validation.",
-      "explanation": "Input types tell the browser what kind of information a field should receive. The email type checks for an email-like value. number is for numbers. date gives a date picker in many browsers. required tells the browser that a field must be filled in.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "required",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "required makes the field mandatory.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which type should an email field use?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "type=\"text\"",
+        "type=\"email\"",
+        "type=\"mail\""
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Choose the input type that matches the question. Add min and max to limit a number. Add required when the field must not be empty. Browser validation helps the visitor correct simple mistakes, but a server must also validate the submitted data because browser checks can be bypassed.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "type=\"email\"",
+      "hint": "Look at the example that uses type and identify the job it performs.",
+      "explanation": "type=\"email\" checks for a valid email format.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What is the difference between checkboxes and radio buttons?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Checkboxes allow multiple choices, radio buttons allow one choice in a group",
+        "Radio buttons allow multiple choices, checkboxes allow one",
+        "There is no difference"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not use type=\"text\" for every input. Do not trust browser validation as your only protection. Always validate important data on the server too.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Checkboxes allow multiple choices, radio buttons allow one choice in a group",
+      "hint": "Compare what each choice allows the visitor or browser to do.",
+      "explanation": "Checkboxes allow several choices. Radio buttons allow one choice per group.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What does min=\"1\" do on a number input?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Sets the starting value to 1",
+        "Prevents values below 1",
+        "Makes the field read-only"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Prevents values below 1",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "min=\"1\" blocks numbers below 1.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Why is client-side validation not enough on its own?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Browsers do not support it",
+        "Users can bypass browser checks, so the server must validate too",
+        "It is too slow"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Users can bypass browser checks, so the server must validate too",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "Anyone can bypass browser checks, so the server must validate the data.",
       "points": 1
     }
   ]

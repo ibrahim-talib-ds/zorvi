@@ -1,40 +1,33 @@
 {
-  "lesson_slug": "03-04-metadata-titles-and-search-friendly-pages",
+  "lesson_slug": "12-building-page-sections",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Every page should have a useful title. Write a short description that honestly explains the page. Add the viewport meta element so mobile browsers use the device width. Use the character encoding declaration so text is read correctly. Metadata does not replace good page content.",
-      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Beginner lessons for learning HTML and CSS.\">\n  <title>HTML and CSS Lessons</title>\n</head>",
+      "title": "Example 1: Sections with IDs",
+      "explanation": "This example is part of sections with ids. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<section id=\"about\">\n<h2>About</h2>\n<p>I build websites.</p>\n</section>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Every page should have a useful title. Write a short description that honestly explains the page. Add the viewport meta element so mobile browsers use the device width. Use the character encoding declaration so text is read correctly. Metadata does not replace good page content.",
-      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Beginner lessons for learning HTML and CSS.\">\n  <title>HTML and CSS Lessons</title>\n</head>",
+      "title": "Example 2: Linking to Sections",
+      "explanation": "This example is part of linking to sections. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<nav>\n<a href=\"#about\">About</a>\n<a href=\"#posts\">Posts</a>\n</nav>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Every page should have a useful title. Write a short description that honestly explains the page. Add the viewport meta element so mobile browsers use the device width. Use the character encoding declaration so text is read correctly. Metadata does not replace good page content.",
-      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Beginner lessons for learning HTML and CSS.\">\n  <title>HTML and CSS Lessons</title>\n</head>",
+      "title": "Example 3: Special Characters",
+      "explanation": "This example is part of special characters. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<footer>\n<p>&copy; 2026 My Blog</p>\n</footer>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Every page should have a useful title. Write a short description that honestly explains the page. Add the viewport meta element so mobile browsers use the device width. Use the character encoding declaration so text is read correctly. Metadata does not replace good page content.",
-      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Beginner lessons for learning HTML and CSS.\">\n  <title>HTML and CSS Lessons</title>\n</head>",
+      "title": "Example 4: Complete Example",
+      "explanation": "This example is part of complete example. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<body>\n<header><h1>My Blog</h1></header>\n<nav>\n<a href=\"#about\">About</a>\n<a href=\"#posts\">Posts</a>\n</nav>\n<main>\n<section id=\"about\">\n<h2>About</h2>\n<p>I write about coding.</p>\n</section>\n<section id=\"posts\">\n<h2>Latest Posts</h2>\n<article>\n<h3>First Post</h3>\n<p>Hello, world!</p>\n</article>\n</section>\n</main>\n<footer><p>&copy; 2026</p></footer>\n</body>",
       "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Every page should have a useful title. Write a short description that honestly explains the page. Add the viewport meta element so mobile browsers use the device width. Use the character encoding declaration so text is read correctly. Metadata does not replace good page content.",
-      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Beginner lessons for learning HTML and CSS.\">\n  <title>HTML and CSS Lessons</title>\n</head>",
-      "language": "html",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

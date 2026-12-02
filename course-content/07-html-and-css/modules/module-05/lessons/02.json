@@ -1,22 +1,23 @@
 {
-  "lesson_number": 2,
-  "slug": "05-02-css-selectors-and-declarations",
-  "title": "CSS Selectors and Declarations",
-  "description": "A selector chooses which HTML elements to style. A declaration is a property and its value inside curly braces.",
-  "duration_minutes": 45,
+  "lesson_number": 18,
+  "slug": "18-css-selectors",
+  "title": "CSS Selectors",
+  "description": "Select elements by tag, class, and id.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "A selector chooses which HTML elements to style. A declaration is a property and its value inside curly braces.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Select elements by tag, class, and id",
+    "Select elements inside other elements",
+    "Combine selectors to be more specific",
+    "Explain why ids should be unique and classes can be reused"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": "h1 {\n  color: navy;\n  font-size: 2rem;\n}\n.note {\n  background-color: lightyellow;\n}\n#main-title {\n  text-align: center;\n}",
+  "code_example": "p {\nline-height: 1.5;\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: CSS Selectors and Declarations",
-    "instructions": "Write one rule for all h1 elements, one rule for a class named note, and one rule for an element with the ID page-title. Change their colour or alignment.",
-    "expected_answer": "Use h1 { color: navy; }, .note { background-color: lightyellow; }, and #page-title { text-align: center; }."
+    "title": "Practice: CSS Selectors",
+    "instructions": "- Give your navigation links a class called \"menu-link\" and style them bold. - Give one heading the id \"main-title\" and make it a different colour. - Style only the links inside your <nav> using a descendant selector.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

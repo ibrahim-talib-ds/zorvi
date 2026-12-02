@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "07-01-flexbox-main-axis-and-cross-axis",
+  "lesson_slug": "25-introduction-to-flexbox",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which property turns a container into a flex container?",
       "options": [
-        "Flexbox arranges items in one direction at a time: a row or a column. Justify-content works on the main axis; align-items works on the cross axis.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "display: flex",
+        "flex: 1",
+        "layout: flex"
       ],
-      "answer": "Flexbox arranges items in one direction at a time: a row or a column. Justify-content works on the main axis; align-items works on the cross axis.",
-      "explanation": "Flexbox helps arrange items in one direction: a row or a column. It is useful for navigation bars, button groups, and rows of cards.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "display: flex",
+      "hint": "Look at the example that uses property and identify the job it performs.",
+      "explanation": "display: flex turns the container into a flex container.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "What is the default flex-direction?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "column",
+        "row",
+        "wrap"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Put display: flex on the parent element. The direct children become flex items. The main axis follows flex-direction. By default it is a row. justify-content arranges items along the main axis. align-items arranges items across the main axis. gap adds space between items.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "row",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "row is the default direction.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What does gap do?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Adds space between flex items",
+        "Adds space around the container",
+        "Makes items bigger"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "If nothing changes, check that display:flex is on the parent. The child elements are the items being arranged.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Adds space between flex items",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "gap adds space between items.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "How do you stack flex items vertically?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "flex-direction: column;",
+        "display: vertical;",
+        "stack: true;"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "flex-direction: column;",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "flex-direction: column; stacks items vertically.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Is Flexbox one-dimensional or two-dimensional?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "One-dimensional",
+        "Two-dimensional",
+        "Three-dimensional"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "One-dimensional",
+      "hint": "Look at the example that uses Flexbox and identify the job it performs.",
+      "explanation": "Flexbox works in one dimension at a time.",
       "points": 1
     }
   ]

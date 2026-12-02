@@ -2,39 +2,32 @@
   "lesson_slug": "02-the-doctype-and-html-element",
   "examples": [
     {
-      "title": "Step-by-step example",
-      "explanation": "Read the example from top to bottom. First the browser sees the doctype. Then the html element starts. The lang attribute says the page language is English. At the bottom, the html element closes. The opening and closing tags make a container.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n</html>",
+      "title": "Example 1: The Shape of Every HTML Page",
+      "explanation": "This example is part of the shape of every html page. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n</head>\n<body>\n</body>\n</html>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "Read the example from top to bottom. First the browser sees the doctype. Then the html element starts. The lang attribute says the page language is English. At the bottom, the html element closes. The opening and closing tags make a container.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n</html>",
+      "title": "Example 2: The html Element",
+      "explanation": "This example is part of the html element. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "</html>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "Read the example from top to bottom. First the browser sees the doctype. Then the html element starts. The lang attribute says the page language is English. At the bottom, the html element closes. The opening and closing tags make a container.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n</html>",
+      "title": "Example 3: The lang Attribute",
+      "explanation": "This example is part of the lang attribute. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<html lang=\"en\">",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Step-by-step example",
-      "explanation": "Read the example from top to bottom. First the browser sees the doctype. Then the html element starts. The lang attribute says the page language is English. At the bottom, the html element closes. The opening and closing tags make a container.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n</html>",
+      "title": "Example 4: Indentation",
+      "explanation": "This example is part of indentation. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<html lang=\"en\">\n<body>\n<h1>Title</h1>\n</body>\n</html>",
       "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
-    },
-    {
-      "title": "Step-by-step example",
-      "explanation": "Read the example from top to bottom. First the browser sees the doctype. Then the html element starts. The lang attribute says the page language is English. At the bottom, the html element closes. The opening and closing tags make a container.",
-      "code": "<!doctype html>\n<html lang=\"en\">\n</html>",
-      "language": "html",
-      "expected_output": "The page contains the document part described in this lesson."
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     }
   ]
 }

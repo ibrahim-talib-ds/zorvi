@@ -1,22 +1,23 @@
 {
-  "lesson_number": 2,
-  "slug": "06-02-box-sizing-width-and-overflow",
-  "title": "Box Sizing, Width, and Overflow",
-  "description": "With border-box, the declared width includes padding and border. Overflow controls content that does not fit inside its box.",
-  "duration_minutes": 45,
+  "lesson_number": 22,
+  "slug": "22-width-height-and-box-sizing",
+  "title": "Width, Height, and Box Sizing",
+  "description": "Set width and height on block elements.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "With border-box, the declared width includes padding and border. Overflow controls content that does not fit inside its box.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Set width and height on block elements",
+    "Explain content-box and border-box",
+    "Use max-width for flexible layouts",
+    "Apply the common box-sizing reset"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": "* { box-sizing: border-box; }\n.panel {\n  width: 300px;\n  max-width: 100%;\n  overflow: auto;\n}",
+  "code_example": ".card {\nwidth: 300px;\nheight: 200px;\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: Box Sizing, Width, and Overflow",
-    "instructions": "Add a border-box rule for all elements. Create a container that is 90% wide and has a maximum width. Test the page at a narrow browser width.",
-    "expected_answer": "Use * { box-sizing: border-box; }. Then use .container { width: 90%; max-width: 1000px; margin: 0 auto; }."
+    "title": "Practice: Width, Height, and Box Sizing",
+    "instructions": "- Add the * { box-sizing: border-box; } reset to your CSS. - Create a .card with width 300px and padding 20px. Confirm it stays 300px wide in your browser. - Create a .container with width 90% and max-width 800px, and centre it with margin: 0 auto;.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

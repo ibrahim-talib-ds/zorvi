@@ -1,22 +1,23 @@
 {
-  "lesson_number": 2,
-  "slug": "02-02-images-and-accessible-alternative-text",
-  "title": "Images and Accessible Alternative Text",
-  "description": "The img element displays an image. The alt attribute gives a text alternative when the image cannot be seen or loaded.",
-  "duration_minutes": 45,
+  "lesson_number": 6,
+  "slug": "06-text-formatting-elements",
+  "title": "Text Formatting Elements",
+  "description": "Explain the difference between meaning and appearance in HTML.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "The img element displays an image. The alt attribute gives a text alternative when the image cannot be seen or loaded.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Explain the difference between meaning and appearance in HTML",
+    "Use strong and em to mark important and emphasized text",
+    "Use mark, small, del, and ins for specific purposes",
+    "Choose the correct formatting element for a situation"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<img src=\"images/mountain.jpg\" alt=\"Snow-covered mountain above a lake\">",
+  "code_example": "<p>Please <strong>do not</strong> touch the wires.</p>\n<p>I <em>really</em> want to visit Khujand.</p>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Images and Accessible Alternative Text",
-    "instructions": "Add a photograph to an About page. Save it in an images folder. Write useful alt text that tells the visitor what the photograph shows. Then temporarily change the src file name and notice what happens when the image cannot load.",
-    "expected_answer": "Use <img src=\"images/campus.jpg\" alt=\"The main entrance of the university campus\">. Restore the correct file name after testing. If an image is only decorative, use an empty alt value: alt=\"\"."
+    "title": "Practice: Text Formatting Elements",
+    "instructions": "Write a short product description in a new file named product.html: - Make the product name <strong> - Use <em> on one word that should be stressed - Highlight one feature with <mark> - Add a <small> note about shipping",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

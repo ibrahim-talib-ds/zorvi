@@ -1,22 +1,23 @@
 {
-  "lesson_number": 4,
-  "slug": "08-04-build-and-review-a-responsive-website",
-  "title": "Build and Review a Responsive Website",
-  "description": "A complete website combines semantic HTML, consistent CSS, responsive layout, and accessibility checks. Test real content at multiple screen sizes.",
-  "duration_minutes": 45,
+  "lesson_number": 32,
+  "slug": "32-building-a-complete-responsive-website",
+  "title": "Building a Complete Responsive Website",
+  "description": "Plan a website before writing code.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "A complete website combines semantic HTML, consistent CSS, responsive layout, and accessibility checks. Test real content at multiple screen sizes.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Plan a website before writing code",
+    "Organise a project into HTML, CSS, and image folders",
+    "Combine semantic HTML, Flexbox, Grid, and media queries",
+    "Check accessibility and responsiveness before finishing"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<header><h1>My Portfolio</h1></header>\n<main>\n  <section aria-labelledby=\"projects-title\">\n    <h2 id=\"projects-title\">Projects</h2>\n    <article><h3>Project One</h3><p>A short project summary.</p></article>\n  </section>\n</main>\n<footer><p>Contact: hello@example.com</p></footer>",
+  "code_example": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>My Portfolio</title>\n<link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n<header><h1>Ali's Portfolio</h1></header>\n<nav>\n<a href=\"#about\">About</a>\n<a href=\"#work\">Work</a>\n<a href=\"#contact\">Contact</a>\n</nav>\n<main>\n<section id=\"about\">\n<h2>About</h2>\n<p>I build websites.</p>\n</section>\n<section id=\"work\">\n<h2>Work</h2>\n\n<div class=\"grid\">\n<article><h3>Project One</h3><p>A small website.</p></article>\n<article><h3>Project Two</h3><p>A landing page.</p></article>\n<article><h3>Project Three</h3><p>A photo gallery.</p></article>\n</div>\n</section>\n<section id=\"contact\">\n<h2>Contact</h2>\n<a href=\"mailto:ali@example.com\">Email me</a>\n</section>\n</main>\n<footer><p>&copy; 2026 Ali</p></footer>\n</body>\n</html>",
   "exercise": {
     "type": "written",
-    "title": "Practice: Build and Review a Responsive Website",
-    "instructions": "Build a student portfolio with About, Projects, and Contact sections. Add navigation links that move to each section. Style it with CSS and make it work on a phone and desktop.",
-    "expected_answer": "Use semantic HTML and matching section IDs. Use Flexbox or Grid for layout. Add a mobile-first media query. Test all links, images, text contrast, and keyboard focus."
+    "title": "Practice: Building a Complete Responsive Website",
+    "instructions": "Build your own portfolio using this structure. Replace the content with your own information, add at least one image, and add a contact form from Module 4 to the contact section. **Final check:** Open the page on a phone-sized screen, a tablet-sized screen, and a desktop. Each layout should look intentional and readable.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

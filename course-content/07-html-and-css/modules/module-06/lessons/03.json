@@ -1,22 +1,23 @@
 {
-  "lesson_number": 3,
-  "slug": "06-03-display-position-and-visibility",
-  "title": "Display, Position, and Visibility",
-  "description": "Display controls the layout behavior of an element. Position changes how an element is placed. Use these properties only when the layout needs them.",
-  "duration_minutes": 45,
+  "lesson_number": 23,
+  "slug": "23-display-and-position-properties",
+  "title": "Display and Position Properties",
+  "description": "Explain block, inline, inline-block, and none.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Display controls the layout behavior of an element. Position changes how an element is placed. Use these properties only when the layout needs them.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Explain block, inline, inline-block, and none",
+    "Use position values static, relative, absolute, fixed, and sticky",
+    "Offset positioned elements with top, right, bottom, and left",
+    "Choose the right display or position for a layout need"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": ".block { display: block; }\n.inline { display: inline; }\n.badge { display: inline-block; }\n.sticky-note { position: sticky; top: 1rem; }",
+  "code_example": ".badge {\ndisplay: inline-block;\nwidth: 80px;\n}\n\n.hidden {\ndisplay: none;\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: Display, Position, and Visibility",
-    "instructions": "Place two small labels beside each other using inline-block. Then make a notice sticky near the top of a long page. Test how it behaves while scrolling.",
-    "expected_answer": "Use display: inline-block for the labels. For the notice, use position: sticky; top: 1rem; and make sure it has a suitable containing area."
+    "title": "Practice: Display and Position Properties",
+    "instructions": "- Make a navigation bar with display: inline-block links. - Create a \"Back to top\" link fixed in the bottom right corner. - Hide one paragraph using display: none and confirm it disappears.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

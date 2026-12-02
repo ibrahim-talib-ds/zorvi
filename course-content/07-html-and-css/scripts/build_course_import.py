@@ -39,8 +39,11 @@ def main():
                 "practice_questions": questions,
                 "duration_minutes": metadata["duration_minutes"],
             }
-            if len(questions) != 5 or len(examples) != 5:
-                raise SystemExit(f"Expected 5 questions and 5 examples: {metadata['title']}")
+            if len(questions) != 5 or not (1 <= len(examples) <= 5):
+                raise SystemExit(f"Expected 5 questions and 1–5 distinct practical examples: {metadata['title']}")
+            example_codes = [item.get("code", "").strip() for item in examples]
+            if any(not code for code in example_codes) or len(set(example_codes)) != len(example_codes):
+                raise SystemExit(f"Missing or duplicate practical examples: {metadata['title']}")
             if content.count("```") % 2:
                 raise SystemExit(f"Unbalanced Markdown code fences: {metadata['title']}")
             lessons.append(lesson)

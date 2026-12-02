@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "06-01-the-css-box-model",
+  "lesson_slug": "21-understanding-the-css-box-model",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What are the four layers of the box model, from inside out?",
       "options": [
-        "Every element is a box made of content, padding, border, and margin. These parts affect the space an element uses.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "Content, padding, border, margin",
+        "Margin, border, padding, content",
+        "Content, margin, border, padding"
       ],
-      "answer": "Every element is a box made of content, padding, border, and margin. These parts affect the space an element uses.",
-      "explanation": "Every element is displayed as a box. The box has content, padding, border, and margin. Understanding these four parts helps you control spacing and size.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "Content, padding, border, margin",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "From inside out: content, padding, border, margin.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which layer is outside the border?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Padding",
+        "Margin",
+        "Content"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Content is the text, image, or child content. Padding is the space between content and border. Border is the visible edge. Margin is the space outside the border. When a card looks too large, check all four parts instead of changing only its width.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Margin",
+      "hint": "Look at the example that uses border and identify the job it performs.",
+      "explanation": "Margin is outside the border.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which layer sits between the content and the border?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Margin",
+        "Padding",
+        "Outline"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not mix up padding and margin. Remember that the default width calculation may add padding and border outside the content width; box-sizing can make this easier.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Padding",
+      "hint": "Look at the example that uses border and identify the job it performs.",
+      "explanation": "Padding is the space between content and border.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "What is the difference between margin and padding?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Padding is outside the border, margin is inside",
+        "Padding is inside the border, margin is outside",
+        "They are the same"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "Padding is inside the border, margin is outside",
+      "hint": "Compare what each choice allows the visitor or browser to do.",
+      "explanation": "Padding is inside the border. Margin is outside.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "What does padding: 10px 20px; mean?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Top and bottom 10px, left and right 20px",
+        "Top 10px, right 20px only",
+        "All sides 15px"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Top and bottom 10px, left and right 20px",
+      "hint": "Look at the example that uses padding and identify the job it performs.",
+      "explanation": "The first value is top and bottom, the second is left and right.",
       "points": 1
     }
   ]

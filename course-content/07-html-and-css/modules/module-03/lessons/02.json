@@ -1,22 +1,23 @@
 {
-  "lesson_number": 2,
-  "slug": "03-02-sections-articles-and-content-grouping",
-  "title": "Sections, Articles, and Content Grouping",
-  "description": "Use section for a themed group of content. Use article for content that can stand on its own, such as a news story or blog post.",
-  "duration_minutes": 45,
+  "lesson_number": 10,
+  "slug": "10-working-with-file-paths",
+  "title": "Working with File Paths",
+  "description": "Explain what a file path is.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "Use section for a themed group of content. Use article for content that can stand on its own, such as a news story or blog post.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Explain what a file path is",
+    "Use relative paths, including ./ and ../",
+    "Explain when to use an absolute path",
+    "Write correct paths between folders in a project"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<main>\n  <section aria-labelledby=\"news-title\">\n    <h2 id=\"news-title\">Latest News</h2>\n    <article>\n      <h3>New Library Opens</h3>\n      <p>The library opened on Monday.</p>\n    </article>\n  </section>\n</main>",
+  "code_example": "<img src=\"images/logo.png\" alt=\"Logo\">",
   "exercise": {
     "type": "written",
-    "title": "Practice: Sections, Articles, and Content Grouping",
-    "instructions": "Create a Latest News section with two articles. Give each article its own h3 heading and a short paragraph. Add a section heading above both stories.",
-    "expected_answer": "The section heading can be h2. Each story can be an article with an h3 and p. Keep each article focused on one story."
+    "title": "Practice: Working with File Paths",
+    "instructions": "Create a blog folder with a file named post.html inside it. In post.html, add: - A link back to index.html in the root folder - An image from images/cat.jpg in the root folder",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

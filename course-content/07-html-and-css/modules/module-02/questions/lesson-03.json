@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "02-03-ordered-lists-unordered-lists-and-description-lists",
+  "lesson_slug": "07-links-and-navigation",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which element creates a link?",
       "options": [
-        "Use ul for a list where order does not matter, ol for steps, and dl for terms with descriptions.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "<link>",
+        "<a>",
+        "<href>"
       ],
-      "answer": "Use ul for a list where order does not matter, ol for steps, and dl for terms with descriptions.",
-      "explanation": "Lists help visitors scan information. Use an unordered list when the order does not matter, such as a shopping list. Use an ordered list when the order matters, such as instructions. Use a description list for terms and their explanations.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "<a>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<a> is the anchor element used for links.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Which attribute sets the link destination?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "src",
+        "href",
+        "target"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Every list item in ul or ol belongs inside li. For a description list, use dl around the group, dt for the term, and dd for its explanation. Do not put plain text directly inside ul or ol. Keep each item short enough to scan easily.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "href",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "href holds the destination. src is used for images.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "What does target=\"_blank\" do?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Makes the link bold",
+        "Opens the link in a new tab",
+        "Hides the link"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Choose ol only when order matters. Do not forget li around each item. Do not use a list only to create indentation; choose it when the content is genuinely a list.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Opens the link in a new tab",
+      "hint": "Look at the example that uses target and identify the job it performs.",
+      "explanation": "target=\"_blank\" opens the link in a new tab or window.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "Which href creates an email link?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "href=\"email:hello@example.com\"",
+        "href=\"mailto:hello@example.com\"",
+        "href=\"@hello.com\""
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "href=\"mailto:hello@example.com\"",
+      "hint": "Look at the example that uses href and identify the job it performs.",
+      "explanation": "mailto: is the correct protocol for email links.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which href jumps to a section with id=\"contact\" on the same page?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "href=\"contact\"",
+        "href=\"#contact\"",
+        "href=\"/contact.com\""
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "href=\"#contact\"",
+      "hint": "Look at the example that uses href and identify the job it performs.",
+      "explanation": "The # symbol points to an id on the same page.",
       "points": 1
     }
   ]

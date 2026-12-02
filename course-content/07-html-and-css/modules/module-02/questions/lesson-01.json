@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "02-01-links-and-navigation",
+  "lesson_slug": "05-headings-and-paragraphs",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "Which heading level is the most important?",
       "options": [
-        "The a element creates a link. The href attribute tells the browser where the link goes. Use clear link text.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "<h6>",
+        "<h1>",
+        "<h3>"
       ],
-      "answer": "The a element creates a link. The href attribute tells the browser where the link goes. Use clear link text.",
-      "explanation": "A link lets a visitor move from one page to another. HTML uses the a element for links. The most important part is href: it tells the browser the destination. The words between the opening and closing a tags are what the visitor clicks.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "<h1>",
+      "hint": "Remember how the heading numbers are ranked: the smaller number has higher importance.",
+      "explanation": "<h1> is the most important heading. Lower numbers mean more importance.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "How many <h1> elements should a typical page have?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "None",
+        "One",
+        "Ten"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Start with an opening a tag. Put href inside it. Write a clear name between the tags, then close the element. Use a full address for another website. Use a file name for another page in your own project. A nav element can group links that help people move around the site.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "One",
+      "hint": "Think about how many main page titles a typical page needs.",
+      "explanation": "One <h1> per page, as the main title.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which element creates a paragraph?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "<para>",
+        "<p>",
+        "<text>"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Check the destination path. The href belongs inside the opening a tag. Use meaningful link text rather than writing only click here.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "<p>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<p> creates a paragraph.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "Should you choose a heading level based on how big it looks?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "Yes, always",
+        "No, choose by meaning and structure",
+        "Only for mobile pages"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "No, choose by meaning and structure",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Choose by meaning and structure. CSS controls the visual size.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which order is correct in a document outline?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "<h3> before <h2>",
+        "<h2> before <h3>",
+        "The order does not matter"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "<h2> before <h3>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "An h2 section comes before the h3 subsections inside it.",
       "points": 1
     }
   ]

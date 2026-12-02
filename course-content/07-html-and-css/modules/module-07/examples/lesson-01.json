@@ -1,40 +1,19 @@
 {
-  "lesson_slug": "07-01-flexbox-main-axis-and-cross-axis",
+  "lesson_slug": "25-introduction-to-flexbox",
   "examples": [
     {
-      "title": "Worked example",
-      "explanation": "Put display: flex on the parent element. The direct children become flex items. The main axis follows flex-direction. By default it is a row. justify-content arranges items along the main axis. align-items arranges items across the main axis. gap adds space between items.",
-      "code": ".row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "title": "Example 1: Container and Items",
+      "explanation": "This example is part of container and items. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": "<div class=\"nav\">\n<a href=\"#\">Home</a>\n<a href=\"#\">About</a>\n<a href=\"#\">Contact</a>\n</div>\n\n.nav {\ndisplay: flex;\n}",
+      "language": "html",
+      "expected_output": "The browser displays the HTML structure and content shown in this example."
     },
     {
-      "title": "Worked example",
-      "explanation": "Put display: flex on the parent element. The direct children become flex items. The main axis follows flex-direction. By default it is a row. justify-content arranges items along the main axis. align-items arranges items across the main axis. gap adds space between items.",
-      "code": ".row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}",
+      "title": "Example 2: Gap",
+      "explanation": "This example is part of gap. Follow the code from top to bottom and notice how each line contributes to the result.",
+      "code": ".nav {\ndisplay: flex;\nflex-direction: row;\ngap: 16px;\n}",
       "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Put display: flex on the parent element. The direct children become flex items. The main axis follows flex-direction. By default it is a row. justify-content arranges items along the main axis. align-items arranges items across the main axis. gap adds space between items.",
-      "code": ".row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Put display: flex on the parent element. The direct children become flex items. The main axis follows flex-direction. By default it is a row. justify-content arranges items along the main axis. align-items arranges items across the main axis. gap adds space between items.",
-      "code": ".row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
-    },
-    {
-      "title": "Worked example",
-      "explanation": "Put display: flex on the parent element. The direct children become flex items. The main axis follows flex-direction. By default it is a row. justify-content arranges items along the main axis. align-items arranges items across the main axis. gap adds space between items.",
-      "code": ".row {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}",
-      "language": "css",
-      "expected_output": "The browser shows or applies the result explained in the lesson."
+      "expected_output": "The browser applies these CSS styles to the matching elements."
     }
   ]
 }

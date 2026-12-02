@@ -1,22 +1,23 @@
 {
-  "lesson_number": 3,
-  "slug": "05-03-colors-units-and-measurements",
-  "title": "Colors, Units, and Measurements",
-  "description": "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
-  "duration_minutes": 45,
+  "lesson_number": 19,
+  "slug": "19-colors-backgrounds-and-units",
+  "title": "Colors, Backgrounds, and Units",
+  "description": "Write colours in named, hex, RGB, and HSL formats.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "CSS supports named colors, hex colors, RGB, and other formats. Use rem for sizes that should follow the root text size and percentages for flexible widths.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Write colours in named, hex, RGB, and HSL formats",
+    "Set text colour and background colour",
+    "Use px, %, em, rem, vw, and vh units correctly",
+    "Choose rem for scalable font sizes and spacing"
   ],
   "practice_questions_target": 5,
   "code_language": "css",
-  "code_example": "body { color: #263238; }\n.card { width: 80%; padding: 1.5rem; }\nh1 { font-size: 2rem; }\nsmall { font-size: 0.875rem; }",
+  "code_example": "body {\ncolor: #222;\nbackground-color: #f5f5f5;\n}",
   "exercise": {
     "type": "written",
-    "title": "Practice: Colors, Units, and Measurements",
-    "instructions": "Set a readable text colour, a light background, and a container width that can shrink on a small screen. Try changing a font size from px to rem and compare it.",
-    "expected_answer": "Example: body { color: #263238; background: #f5f7fa; }. A container can use width: 90%; max-width: 1100px; margin: 0 auto."
+    "title": "Practice: Colors, Backgrounds, and Units",
+    "instructions": "- Set the body background to a light colour and the text to a dark colour. - Make the header background blue (#0000ff) with white text. - Create a .card class with 80 percent width, 1.5rem padding, and a background colour.",
+    "expected_answer": "Your page should contain the requested elements and work as described in the task."
   }
 }

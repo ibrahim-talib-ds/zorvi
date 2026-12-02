@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "08-04-build-and-review-a-responsive-website",
+  "lesson_slug": "32-building-a-complete-responsive-website",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What should you do before writing code for a project?",
       "options": [
-        "A complete website combines semantic HTML, consistent CSS, responsive layout, and accessibility checks. Test real content at multiple screen sizes.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "Start coding immediately",
+        "Plan the layout, sections, colours, and fonts",
+        "Buy a domain name"
       ],
-      "answer": "A complete website combines semantic HTML, consistent CSS, responsive layout, and accessibility checks. Test real content at multiple screen sizes.",
-      "explanation": "A finished website brings together page structure, content, navigation, CSS, and responsive layout. A project is not finished just because it looks good on one screen.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "Plan the layout, sections, colours, and fonts",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Planning the layout and content first makes the code faster to write.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Should you build for mobile first or desktop first?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Desktop first, always",
+        "Mobile first, then add styles for larger screens",
+        "It does not matter"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Build the HTML first. Add a title, header, navigation, main content, sections, and footer. Make sure links go to the correct page or section. Connect an external stylesheet. Add typography, spacing, and a layout. Finish by testing different widths and keyboard navigation.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Mobile first, then add styles for larger screens",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Mobile first is the recommended approach.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Which folder structure keeps a project organised?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Everything in one folder",
+        "Separate css and images folders",
+        "Files named randomly"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not start with decoration. First make sure the content and links work. Test the narrow layout, fix horizontal overflow, and check the page with the keyboard.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Separate css and images folders",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Separate folders keep HTML, CSS, and images organised.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "Which element in the example holds the primary content?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "<header>",
+        "<main>",
+        "<footer>"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "<main>",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "<main> holds the primary content.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Name a common accessibility check before finishing a site.",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Make all text red",
+        "Give every meaningful image alt text",
+        "Remove all headings"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Give every meaningful image alt text",
+      "hint": "Look at the example that uses Name and identify the job it performs.",
+      "explanation": "Meaningful alt text helps screen reader users.",
       "points": 1
     }
   ]

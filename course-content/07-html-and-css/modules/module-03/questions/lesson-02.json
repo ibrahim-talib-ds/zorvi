@@ -1,74 +1,69 @@
 {
-  "lesson_slug": "03-02-sections-articles-and-content-grouping",
+  "lesson_slug": "10-working-with-file-paths",
   "questions": [
     {
       "type": "multiple_choice",
-      "prompt": "Which statement best describes the topic in this lesson?",
+      "prompt": "What does ../ mean in a path?",
       "options": [
-        "Use section for a themed group of content. Use article for content that can stand on its own, such as a news story or blog post.",
-        "It is used only to change the browser tab.",
-        "It replaces all other HTML and CSS elements.",
-        "It is not used when building a website."
+        "The current folder",
+        "One folder up",
+        "The website root"
       ],
-      "answer": "Use section for a themed group of content. Use article for content that can stand on its own, such as a news story or blog post.",
-      "explanation": "Use section to group content about one topic. Use article for a piece of content that can make sense on its own, such as a news story, blog post, or forum post. Both help organise a long page.",
-      "hint": "Think about the real job this element or CSS rule performs.",
+      "answer": "One folder up",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "../ moves one folder up.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "Which approach should you follow when writing this code?",
+      "prompt": "Is images/logo.png a relative or absolute path?",
       "options": [
-        "Follow the steps and keep the elements or rules in the correct place.",
-        "Put the code anywhere in the document.",
-        "Remove the opening and closing structure.",
-        "Change many unrelated things at once."
+        "Relative",
+        "Absolute",
+        "Neither"
       ],
-      "answer": "Follow the steps and keep the elements or rules in the correct place.",
-      "explanation": "Give a section a heading so visitors know what the group is about. An article can sit inside a section. For example, a Latest News section can contain several separate articles. If a piece of content could be shared by itself and still make sense, article may be a good choice.",
-      "hint": "Look at the order and the parent element in the example.",
+      "answer": "Relative",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "It is relative because it starts from the current file's folder.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What is a useful first check when the example does not work?",
+      "prompt": "Why might Logo.png fail when the file is named logo.png?",
       "options": [
-        "Check spelling, matching names, syntax, and file paths.",
-        "Delete the whole project.",
-        "Ignore the browser and continue.",
-        "Add unrelated code."
+        "Images cannot have capital letters",
+        "Some servers treat file names as case-sensitive",
+        "The file is too big"
       ],
-      "answer": "Check spelling, matching names, syntax, and file paths.",
-      "explanation": "Do not wrap every paragraph in article. Do not create a section without a clear topic. Use a normal div only when no semantic element fits.",
-      "hint": "Start by checking the exact characters you typed.",
+      "answer": "Some servers treat file names as case-sensitive",
+      "hint": "Think about the problem this feature is designed to prevent or solve.",
+      "explanation": "Some web servers distinguish between uppercase and lowercase letters.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "How should you test your work?",
+      "prompt": "From blog/post.html, how do you reach style.css in the root folder?",
       "options": [
-        "Save the file and check the result in a browser at more than one screen size when relevant.",
-        "Assume the code works because it looks familiar.",
-        "Only read the file name.",
-        "Do not refresh the browser."
+        "style.css",
+        "../style.css",
+        "blog/style.css"
       ],
-      "answer": "Save the file and check the result in a browser at more than one screen size when relevant.",
-      "explanation": "A browser check shows the result. Testing more than one width helps find layout problems early.",
-      "hint": "Think about where the visitor sees the result.",
+      "answer": "../style.css",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "From blog/, go up one folder with ../ and then find style.css.",
       "points": 1
     },
     {
       "type": "multiple_choice",
-      "prompt": "What shows that you understand this lesson?",
+      "prompt": "Which slash should HTML paths use?",
       "options": [
-        "You can make the example with your own content and explain the result.",
-        "You can repeat the title from memory.",
-        "You copied the example without testing it.",
-        "You skipped the practice."
+        "Backslash \\",
+        "Forward slash /",
+        "Either works on all servers"
       ],
-      "answer": "You can make the example with your own content and explain the result.",
-      "explanation": "Independent practice is stronger evidence of understanding than copying.",
-      "hint": "Choose the option that requires you to use the skill yourself.",
+      "answer": "Forward slash /",
+      "hint": "Review the matching example in the lesson and focus on the purpose of the feature being described.",
+      "explanation": "Use forward slashes in HTML paths.",
       "points": 1
     }
   ]

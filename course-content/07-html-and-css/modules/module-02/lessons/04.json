@@ -1,22 +1,23 @@
 {
-  "lesson_number": 4,
-  "slug": "02-04-file-paths-folders-and-page-links",
-  "title": "File Paths, Folders, and Page Links",
-  "description": "A path tells the browser where a file is. Relative paths start from the current file; absolute URLs include a full address.",
-  "duration_minutes": 45,
+  "lesson_number": 8,
+  "slug": "08-images-and-alternative-text",
+  "title": "Images and Alternative Text",
+  "description": "Display an image with the img element.",
+  "duration_minutes": 30,
   "free_preview_candidate": false,
   "learning_objectives": [
-    "A path tells the browser where a file is. Relative paths start from the current file; absolute URLs include a full address.",
-    "Read and explain the worked example.",
-    "Complete the practice task and check the result."
+    "Display an image with the img element",
+    "Explain the src, alt, width, and height attributes",
+    "Write useful alt text for informative and decorative images",
+    "Organize image files in a project folder"
   ],
   "practice_questions_target": 5,
   "code_language": "html",
-  "code_example": "<!-- Project files: index.html and images/logo.png -->\n<img src=\"images/logo.png\" alt=\"Site logo\">\n<a href=\"pages/about.html\">About us</a>",
+  "code_example": "<img src=\"images/cat.jpg\" alt=\"An orange cat sleeping on a sofa\">",
   "exercise": {
     "type": "written",
-    "title": "Practice: File Paths, Folders, and Page Links",
-    "instructions": "Create a project with index.html, an images folder containing logo.png, and a pages folder containing about.html. Add the logo to index.html and link to pages/about.html.",
-    "expected_answer": "Use src=\"images/logo.png\" for the image and href=\"pages/about.html\" for the page link. The folder and file names must match exactly."
+    "title": "Practice: Images and Alternative Text",
+    "instructions": "Create an images folder in your project. Add any photo you have, then add it to index.html with: - A descriptive alt text - A width and height value - A second image with alt=\"\", to practise decorative images **Check:** The image appears in the browser. Turn off image loading or rename the file to see the alt text.",
+    "expected_answer": "The image appears in the browser. Turn off image loading or rename the file to see the alt"
   }
 }
