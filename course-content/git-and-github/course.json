@@ -17,7 +17,7 @@
   "duration_weeks": 4,
   "status": "draft",
   "curriculum_version": 1,
-  "authoring_status": "module_01_authored_local_validation_pending",
+  "authoring_status": "module_01_authored_validated",
   "assessment_policy": {
     "lesson_questions": 5,
     "module_assessment_questions": 10,
