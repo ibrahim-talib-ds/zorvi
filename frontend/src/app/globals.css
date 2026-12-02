@@ -1092,3 +1092,92 @@ html.light .practice-workspace-body textarea:not(.practice-workspace-code-input)
 html.light .practice-workspace-preview {
   border-color: #D6CCBD !important;
 }
+
+/* ===== Authenticated app sidebar: balanced light theme =====
+   Keep the deep navy treatment in dark mode. In light mode, use the same
+   warm paper palette as the app canvas, with ink text and violet selection. */
+html.light aside[aria-label="Application sidebar"],
+html.light [role="dialog"][aria-label="Application navigation"] {
+  background: #FFFEFA !important;
+  background-image: none !important;
+  border: 1px solid #D9D0C1 !important;
+  color: #29241F !important;
+  box-shadow: 0 14px 36px rgba(67, 53, 31, 0.10) !important;
+}
+html.light aside[aria-label="Application sidebar"] .border-white\/5,
+html.light [role="dialog"][aria-label="Application navigation"] .border-white\/5 {
+  border-color: #E8E0D4 !important;
+}
+html.light aside[aria-label="Application sidebar"] .text-white,
+html.light [role="dialog"][aria-label="Application navigation"] .text-white {
+  color: #29241F !important;
+}
+html.light aside[aria-label="Application sidebar"] .text-\[\#929CBD\],
+html.light [role="dialog"][aria-label="Application navigation"] .text-\[\#929CBD\] {
+  color: #62594D !important;
+}
+html.light aside[aria-label="Application sidebar"] .text-\[\#7A8199\],
+html.light [role="dialog"][aria-label="Application navigation"] .text-\[\#7A8199\] {
+  color: #746A5D !important;
+}
+html.light #app-sidebar-nav a:not([aria-current="page"]) {
+  color: #494238 !important;
+}
+html.light #app-sidebar-nav a:not([aria-current="page"]):hover,
+html.light #app-sidebar-nav a:not([aria-current="page"]):focus-visible {
+  color: #35245F !important;
+  background: #F0EBF8 !important;
+}
+html.light #app-sidebar-nav a[aria-current="page"] {
+  color: #4C2C9B !important;
+  background: #EEE7FA !important;
+  box-shadow: inset 3px 0 0 #6541C8, 0 0 0 1px rgba(101, 65, 200, 0.10) !important;
+}
+html.light #app-sidebar-nav a[aria-current="page"] svg {
+  color: #6541C8 !important;
+}
+html.light aside[aria-label="Application sidebar"] [class*="bg-white/15"] {
+  background: #C9B9E5 !important;
+}
+html.light aside[aria-label="Application sidebar"] .bg-gradient-to-br.from-\[\#7559E8\],
+html.light [role="dialog"][aria-label="Application navigation"] .bg-gradient-to-br.from-\[\#7559E8\] {
+  color: #FFFFFF !important;
+}
+html.light aside[aria-label="Application sidebar"] a[href="/pricing"],
+html.light [role="dialog"][aria-label="Application navigation"] a[href="/pricing"] {
+  background: linear-gradient(135deg, #F2ECFC 0%, #F8F3E9 100%) !important;
+  border-color: #D8C9F0 !important;
+}
+html.light aside[aria-label="Application sidebar"] a[href="/pricing"] .text-white,
+html.light [role="dialog"][aria-label="Application navigation"] a[href="/pricing"] .text-white {
+  color: #3D2B65 !important;
+}
+html.light aside[aria-label="Application sidebar"] a[href="/pricing"] .text-\[\#929CBD\],
+html.light [role="dialog"][aria-label="Application navigation"] a[href="/pricing"] .text-\[\#929CBD\] {
+  color: #625777 !important;
+}
+html.light aside[aria-label="Application sidebar"] [role="menu"],
+html.light [role="dialog"][aria-label="Application navigation"] [role="menu"] {
+  background: #FFFEFA !important;
+  border-color: #D9D0C1 !important;
+  box-shadow: 0 12px 28px rgba(67, 53, 31, 0.14) !important;
+}
+html.light aside[aria-label="Application sidebar"] [role="menu"] button,
+html.light [role="dialog"][aria-label="Application navigation"] [role="menu"] button {
+  color: #403A34 !important;
+}
+html.light aside[aria-label="Application sidebar"] [role="menu"] button:hover,
+html.light [role="dialog"][aria-label="Application navigation"] [role="menu"] button:hover {
+  background: #F0EBF8 !important;
+}
+html.light aside[aria-label="Application sidebar"] button[aria-haspopup="menu"]:hover,
+html.light [role="dialog"][aria-label="Application navigation"] button[aria-haspopup="menu"]:hover {
+  background: #F3EFE7 !important;
+}
+html.light [role="dialog"][aria-label="Application navigation"] > button[aria-label="Close navigation"] {
+  color: #62594D !important;
+}
+html.light [role="dialog"][aria-label="Application navigation"] > button[aria-label="Close navigation"]:hover {
+  background: #F0EBE8 !important;
+  color: #29241F !important;
+}
