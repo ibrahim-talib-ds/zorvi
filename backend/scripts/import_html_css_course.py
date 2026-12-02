@@ -116,7 +116,11 @@ def main():
         if existing is None:
             existing = next((m for m in (course.get("modules") or []) if m.get("sort_order") == index), None)
         existing_list = (existing or {}).get("lessons") or []
-        existing_lessons = unique(existing_list, "lesson")
+        # Titles can temporarily duplicate after an interrupted/older title-first import.
+        # Position is authoritative; keep the first title entry only as a fallback.
+        existing_lessons = {}
+        for existing_lesson in existing_list:
+            existing_lessons.setdefault(key(existing_lesson.get("title", "")), existing_lesson)
         lessons = []
         for lesson_index, lesson in enumerate(spec["lessons"], start=1):
             # Match by position first. Some new titles intentionally reuse an old
