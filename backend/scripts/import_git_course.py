@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 COURSE_ROOT = ROOT / "course-content" / "06-git-and-github"
 MANIFEST = COURSE_ROOT / "build" / "course-import.json"
 
