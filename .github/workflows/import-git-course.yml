@@ -1,0 +1,38 @@
+name: Import Git and GitHub course into ibrant
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "course-content/06-git-and-github/**"
+      - "backend/scripts/import_git_course.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ibrant-git-course-import
+  cancel-in-progress: false
+
+jobs:
+  import-course:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate and build course manifest
+        run: python course-content/06-git-and-github/scripts/build_module_import.py
+
+      - name: Import, verify, and publish course
+        env:
+          IBRANT_API_BASE: https://ibrant-api.onrender.com/api/v1
+          IBRANT_ADMIN_TOKEN: ${{ secrets.IBRANT_ADMIN_TOKEN }}
+        run: python backend/scripts/import_git_course.py --apply --create-course --publish
