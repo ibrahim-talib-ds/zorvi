@@ -121,13 +121,25 @@ def main():
         existing_lessons = {}
         for existing_lesson in existing_list:
             existing_lessons.setdefault(key(existing_lesson.get("title", "")), existing_lesson)
+        duplicate_titles = {}
+        for item in existing_list:
+            duplicate_titles.setdefault(key(item.get("title", "")), []).append(item)
+        for title_key, items in duplicate_titles.items():
+            if len(items) > 1:
+                print(f"WARNING duplicate existing lesson title in {spec['title']}: {title_key}")
+                for item in items:
+                    print(f"  existing id={item.get('id')} sort_order={item.get('sort_order')} created_at={item.get('created_at')} title={item.get('title')}")
+        if len(existing_list) != 4:
+            print(f"WARNING existing lesson record count in {spec['title']}: {len(existing_list)}")
+            for item in existing_list:
+                print(f"  existing id={item.get('id')} sort_order={item.get('sort_order')} created_at={item.get('created_at')} title={item.get('title')}")
         lessons = []
         for lesson_index, lesson in enumerate(spec["lessons"], start=1):
             # Match by position first. Some new titles intentionally reuse an old
             # title from a different position (for example, Links and Navigation
             # moved from lesson 1 to lesson 3). Title-first matching can patch the
             # same database row twice and leave another lesson unchanged.
-            match = next((item for item in existing_list if item.get("sort_order") == lesson_index), None)
+            match = next((item for item in existing_list if str(item.get("sort_order", "")) == str(lesson_index)), None)
             if match is None:
                 match = existing_lessons.get(key(lesson["title"]))
             lessons.append((lesson_index, lesson, match))
@@ -197,7 +209,7 @@ def main():
         if len(actual_lessons) != len(lessons):
             failures.append(f"Wrong lesson count in {spec['title']}: expected {len(lessons)}, found {len(actual_lessons)}")
         for lesson_index, lesson_spec, _ in lessons:
-            saved = next((item for item in actual_lessons if item.get("sort_order") == lesson_index), None)
+            saved = next((item for item in actual_lessons if str(item.get("sort_order", "")) == str(lesson_index)), None)
             if saved is None:
                 saved = next((item for item in actual_lessons if key(item.get("title", "")) == key(lesson_spec["title"])), None)
             if saved is None:
