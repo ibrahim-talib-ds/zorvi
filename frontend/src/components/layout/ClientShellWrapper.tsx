@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { HomepageHeader, HomepageFooter } from "@/components/home/HomepageShell";
 
 export function ClientShellWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -13,12 +14,24 @@ export function ClientShellWrapper({ children }: { children: React.ReactNode }) 
     pathname?.startsWith("/build") ||
     pathname?.startsWith("/playground");
 
-  // Authenticated layouts provide their own AppShell.
   if (isAuthenticatedArea) {
     return <>{children}</>;
   }
 
-  // Public pages retain the public header and footer.
+  // The homepage has its own marketing shell. All other public routes retain
+  // the established site-wide header and footer.
+  if (pathname === "/") {
+    return (
+      <>
+        <HomepageHeader />
+        <main id="main-content" className="min-h-screen flex-1">
+          {children}
+        </main>
+        <HomepageFooter />
+      </>
+    );
+  }
+
   return (
     <>
       <Header />
