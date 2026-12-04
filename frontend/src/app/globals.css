@@ -1372,3 +1372,42 @@ html.light main iframe { color-scheme: dark; }
     height: 280px;
   }
 }
+
+/* Compact language tiles inspired by W3Schools' technology grid. */
+.ibrant-language-grid, .ih-language-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ibrant-language-card, .ih-language-card {
+  display: flex; min-width: 0; min-height: 112px; align-items: center;
+  justify-content: center; flex-direction: column; gap: 10px; padding: 14px 10px;
+  border: 1px solid var(--bg-border, rgba(255,255,255,.08)); border-radius: 13px;
+  background: var(--bg-surface, rgba(255,255,255,.03)); color: var(--text-primary, #F8F8FC);
+  text-align: center; text-decoration: none;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+.ibrant-language-card:hover, .ih-language-card:hover {
+  transform: translateY(-2px); border-color: #7559E8; background: rgba(117,89,232,.09);
+}
+.ibrant-language-logo {
+  position: relative; display: grid; width: 42px; height: 42px; flex: 0 0 42px;
+  place-items: center; color: #A78BFA; font-size: 20px; font-weight: 800;
+}
+.ibrant-language-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ibrant-language-name, .ih-language-card > span:last-child {
+  max-width: 100%; overflow: hidden; color: var(--text-primary, #F8F8FC);
+  font-size: 13px; font-weight: 700; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap;
+}
+.ih-language-card { min-height: 108px; border-color: var(--ih-border); background: var(--ih-surface); }
+.ih-language-card > span:last-child { color: var(--ih-text); }
+.ih-language-skeleton > span { width: 42px; height: 42px; border-radius: 10px; background: var(--ih-surface-2); }
+.ih-language-skeleton > i { width: 70px; height: 10px; border-radius: 5px; background: var(--ih-surface-2); }
+@media (min-width: 641px) and (max-width: 1024px) {
+  .ibrant-language-grid, .ih-language-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 640px) {
+  .ibrant-language-grid, .ih-language-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ibrant-language-card, .ih-language-card { min-height: 100px; }
+  .ibrant-language-name, .ih-language-card > span:last-child { font-size: 12px; }
+}

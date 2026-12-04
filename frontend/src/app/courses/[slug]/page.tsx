@@ -7,6 +7,8 @@ import { cookies } from "next/headers";
 import { getCourseLevelLabel } from "@/lib/courses/course-level";
 
 import { API_BASE } from "@/lib/api/client";
+
+const PUBLIC_COURSES_API_BASE = "https://ibrant-api.onrender.com/api/v1";
 export const dynamic = "force-dynamic";
 
 interface PageProps {
@@ -101,7 +103,7 @@ async function fetchEnrollmentProgress(slug: string): Promise<MyCourseProgress |
 
 async function fetchCourse(slug: string): Promise<CourseDetail | null> {
   try {
-    const res = await fetch(`${API_BASE}/courses/${slug}`, { cache: "no-store" });
+    const res = await fetch(`${PUBLIC_COURSES_API_BASE}/courses/${slug}`, { cache: "no-store" });
     if (!res.ok) return null;
     return await res.json();
   } catch {
