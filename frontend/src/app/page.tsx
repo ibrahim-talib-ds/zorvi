@@ -119,8 +119,12 @@ function fmtCompact(n: number): string {
   return String(n);
 }
 async function fetchList(endpoint: string): Promise<Item[]> {
-  const res = await fetch(`${API_BASE}${endpoint}?limit=100`, {
+  const url = endpoint === COURSES_ENDPOINT
+    ? "/api/public-courses"
+    : `${API_BASE}${endpoint}?limit=100`;
+  const res = await fetch(url, {
     headers: { "Content-Type": "application/json" },
+    cache: "no-store",
   });
   if (!res.ok) throw new Error(`${endpoint} failed (${res.status})`);
   return extractList(await res.json());

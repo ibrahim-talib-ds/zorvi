@@ -5,10 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/design-system/cn";
 import { useCoursesFilter } from "@/lib/context/CoursesFilterContext";
 import { canonicalTechnology, normalizeTechnology, TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
-import { API_BASE } from "@/lib/api/client";
 import { TechnologyLogo } from "@/components/courses/TechnologyLogo";
 
-interface TechCount { name: string; count?: number }
+interface PublicCourseTechnology { technologies?: unknown }
 
 
 export function TechnologyStrip() {
@@ -17,20 +16,19 @@ export function TechnologyStrip() {
 
   useEffect(() => {
     let alive = true;
-    fetch(`${API_BASE}/courses/technologies`, { cache: "no-store" })
-      .then((res) => { if (!res.ok) throw new Error("Could not load technology counts"); return res.json(); })
-      .then((data: TechCount[]) => {
+    fetch("/api/public-courses", { cache: "no-store" })
+      .then((res) => { if (!res.ok) throw new Error("Could not load published courses"); return res.json(); })
+      .then((payload: unknown) => {
         if (!alive) return;
+        const data = Array.isArray(payload) ? payload as PublicCourseTechnology[] : [];
         const dynamicNames = new Map<string, string>();
-        if (Array.isArray(data)) {
-          for (const item of data) {
-            if (!item || typeof item.name !== "string") continue;
-            const name = canonicalTechnology(item.name);
+        for (const course of data) {
+          const tags = Array.isArray(course?.technologies) ? course.technologies : [];
+          for (const tag of tags) {
+            if (typeof tag !== "string") continue;
+            const name = canonicalTechnology(tag);
             const key = normalizeTechnology(name);
-            if (!key) continue;
-            if (!TECHNOLOGY_CATALOG.some((catalogName) => normalizeTechnology(catalogName) === key)) {
-              dynamicNames.set(key, name);
-            }
+            if (key && !TECHNOLOGY_CATALOG.some((catalogName) => normalizeTechnology(catalogName) === key)) dynamicNames.set(key, name);
           }
         }
         setCourseTechnologies([...dynamicNames.values()]);
