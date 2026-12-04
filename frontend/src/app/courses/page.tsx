@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertCircle, RefreshCw, Search } from "lucide-react";
 import { TechnologyLogo } from "@/components/courses/TechnologyLogo";
+import { useCoursesFilter } from "@/lib/context/CoursesFilterContext";
+import { normalizeTechnology } from "@/lib/courses/technology-catalog";
 
 type Course = Record<string, unknown>;
 type LoadState = "loading" | "ready" | "error";
@@ -66,6 +68,7 @@ export default function AcademyPage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [status, setStatus] = useState<LoadState>("loading");
   const [query, setQuery] = useState("");
+  const { activeTech } = useCoursesFilter();
 
   const refresh = useCallback(async () => {
     setStatus("loading");
@@ -83,14 +86,16 @@ export default function AcademyPage() {
 
   const visibleCourses = useMemo(() => {
     const term = query.trim().toLowerCase();
-    if (!term) return courses;
     return courses.filter((course) => {
+      const technologies = Array.isArray(course.technologies) ? course.technologies.filter((item): item is string => typeof item === "string") : [];
+      if (activeTech && !technologies.some((technology) => normalizeTechnology(technology) === normalizeTechnology(activeTech))) return false;
+      if (!term) return true;
       const name = courseName(course).toLowerCase();
       const title = (textValue(course.title) || textValue(course.name)).toLowerCase();
       const description = (textValue(course.short_description) || textValue(course.description)).toLowerCase();
       return name.includes(term) || title.includes(term) || description.includes(term);
     });
-  }, [courses, query]);
+  }, [courses, query, activeTech]);
 
   return (
     <main className="mx-auto min-h-[calc(100vh-72px)] w-full max-w-7xl px-4 py-7 sm:px-6 sm:py-9">

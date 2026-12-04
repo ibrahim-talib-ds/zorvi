@@ -14,6 +14,7 @@ import { AppSidebarCore } from "./AppSidebar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import type { SidebarVariant } from "./navigation.types";
+import { TechnologyStrip } from "@/components/courses/TechnologyStrip";
 
 export function AppShell({
   variant = "student",
@@ -40,6 +41,7 @@ function Shell({ variant, children }: { variant: SidebarVariant; children: React
       <AppSidebarCore variant={variant} standaloneMobile={false} />
 
       <main className="flex-1 rounded-[18px] bg-bg-surface px-3 pb-3 pt-[88px] transition-[padding] duration-200 sm:px-4 sm:pb-4 md:pl-[calc(var(--sb-w)+32px)] motion-reduce:transition-none">
+        {variant === "student" && <div className="-mx-3 -mt-4 mb-5 border-b border-white/5 bg-[#0B0F1D]/95 px-3 sm:-mx-4 sm:px-4"><TechnologyStrip /></div>}
         {children}
       </main>
 

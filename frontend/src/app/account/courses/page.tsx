@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { Loader2, PlayCircle, BookOpen, CheckCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
-import { TechnologyStrip } from "@/components/courses/TechnologyStrip";
-import { CoursesFilterProvider, useCoursesFilter } from "@/lib/context/CoursesFilterContext";
+import { TechnologyLogo } from "@/components/courses/TechnologyLogo";
+import { useCoursesFilter } from "@/lib/context/CoursesFilterContext";
 import { cn } from "@/lib/design-system/cn";
 import { normalizeTechnology } from "@/lib/courses/technology-catalog";
 
@@ -132,10 +132,6 @@ function AccountCoursesContent() {
         </Link>
       </div>
 
-      <div className="sticky top-[72px] z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 bg-[#0B0F1D]/95 backdrop-blur-md border-y border-white/5">
-        <TechnologyStrip />
-      </div>
-
       <div className="flex items-center gap-2">
         {[
           { key: "all", label: `All (${courses.length})` },
@@ -186,19 +182,11 @@ function AccountCoursesContent() {
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {filteredCourses.map((c) => (
             <div key={c.id} className="group rounded-2xl border border-white/5 bg-white/[0.02] overflow-hidden hover:border-white/10 transition">
-              <div className="aspect-[16/9] bg-gradient-to-br from-[#171B33] to-[#0B0F1D] relative flex items-center justify-center">
-                {c.course_thumbnail ? (
-                  <img src={c.course_thumbnail} alt={c.course_title} className="w-full h-full object-contain p-4" />
-                ) : (
-                  <span className="text-7xl font-extrabold text-[#7559E8]/20 group-hover:text-[#7559E8]/30 transition-colors duration-500">
-                    {c.course_title.substring(0, 2).toUpperCase()}
-                  </span>
-                )}
+              <div className="flex min-h-[112px] flex-col items-center justify-center gap-2 border-b border-white/5 bg-white/[0.015] px-3 py-4">
+                <TechnologyLogo name={c.course_technologies[0] || c.course_title} />
+                <h3 className="max-w-full truncate text-center text-sm font-bold text-white group-hover:text-[#A78BFA] transition">{c.course_technologies[0] || c.course_title}</h3>
               </div>
-              <div className="p-6">
-                <h3 className="font-display text-xl font-bold text-white mb-2 group-hover:text-[#A78BFA] transition">
-                  {c.course_title}
-                </h3>
+              <div className="p-4">
                 <p className="text-xs text-[#7A8199] mb-4">
                   Enrolled {new Date(c.enrolled_at).toLocaleDateString()}
                 </p>
@@ -239,9 +227,5 @@ function AccountCoursesContent() {
 }
 
 export default function AccountCoursesPage() {
-  return (
-    <CoursesFilterProvider>
-      <AccountCoursesContent />
-    </CoursesFilterProvider>
-  );
+  return <AccountCoursesContent />;
 }

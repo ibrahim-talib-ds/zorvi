@@ -30,6 +30,9 @@ import {
   Zap,
 } from "lucide-react";
 import { API_BASE } from "@/lib/api/client";
+import { TechnologyLogo } from "@/components/courses/TechnologyLogo";
+import { useCoursesFilter } from "@/lib/context/CoursesFilterContext";
+import { normalizeTechnology } from "@/lib/courses/technology-catalog";
 
 // ============================================================================
 // CONFIG (apply script auto-detects these from your old page/components)
@@ -453,6 +456,7 @@ const WHY_CARDS = [
 ];
 
 export default function HomePage() {
+  const { activeTech } = useCoursesFilter();
   const [projects, setProjects] = useState<Item[]>([]);
   const [courses, setCourses] = useState<Item[]>([]);
   const [projectsState, setProjectsState] = useState<Sec>("loading");
@@ -590,10 +594,23 @@ export default function HomePage() {
         ) : courses.length === 0 ? (
           <EmptyStrip label="No courses published yet — check back soon." />
         ) : (
-          <div className="ibrant-compact-grid">
-            {[...courses].sort((a, b) => Number(isFeatured(b)) - Number(isFeatured(a))).slice(0, 6).map((c) => (
-              <ItemCard key={str(c.id) || titleOf(c)} x={c} href={`${COURSES_BASE}/${str(c.slug) || str(c.course_slug) || str(c.id) || ""}`} ctaLabel="View Course" />
-            ))}
+          <div className="ibrant-language-grid">
+            {(() => {
+              const seen = new Set<string>();
+              return [...courses].sort((a, b) => Number(isFeatured(b)) - Number(isFeatured(a))).filter((course) => {
+                const techs = Array.isArray(course.technologies) ? course.technologies.filter((value): value is string => typeof value === "string" && value.trim().length > 0) : [];
+                if (activeTech && !techs.some((technology) => normalizeTechnology(technology) === normalizeTechnology(activeTech))) return false;
+                const name = techs[0] || titleOf(course);
+                const key = name.trim().toLowerCase();
+                if (!key || seen.has(key)) return false;
+                seen.add(key);
+                return true;
+              }).map((course) => {
+                const techs = Array.isArray(course.technologies) ? course.technologies.filter((value): value is string => typeof value === "string" && value.trim().length > 0) : [];
+                const name = techs[0] || titleOf(course);
+                return <Link key={str(course.id) || titleOf(course)} href={`${COURSES_BASE}/${str(course.slug) || str(course.course_slug) || str(course.id) || ""}`} className="ibrant-language-card" title={titleOf(course)} aria-label={`Open ${name} course`}><TechnologyLogo name={name} /><span className="ibrant-language-name">{name}</span></Link>;
+              });
+            })()}
           </div>
         )}
       </SectionShell>

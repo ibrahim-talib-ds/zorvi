@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { TechnologyStrip } from "@/components/courses/TechnologyStrip";
 
 export function ClientShellWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -22,7 +23,10 @@ export function ClientShellWrapper({ children }: { children: React.ReactNode }) 
   return (
     <>
       <Header />
-      <main className="min-h-screen flex-1 pt-[72px]">
+      <div className="sticky top-[72px] z-30 border-b border-white/5 bg-[#0B0F1D]/95 px-4 backdrop-blur-md sm:px-6">
+        <div className="mx-auto max-w-7xl"><TechnologyStrip /></div>
+      </div>
+      <main className="min-h-screen flex-1">
         {children}
       </main>
       <Footer />

@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { useAuth, fetchWithAuth } from "@/lib/auth/AuthContext";
 import { API_BASE } from "@/lib/api/client";
+import { TechnologyLogo } from "@/components/courses/TechnologyLogo";
 
 // ============================================================================
 // types (mirror the real API shapes your current page already uses)
@@ -47,6 +48,7 @@ interface EnrolledCourse {
   completed_lessons: number;
   total_lessons: number;
   next_lesson_id: string | null;
+  technologies?: string[];
 }
 interface Order {
   id: string;
@@ -286,6 +288,7 @@ export default function AccountDashboardPage() {
         completed_lessons: Number(c.completed_lessons || 0),
         progress_percent: Number(c.progress_percent ?? c.percent_complete ?? 0),
         next_lesson_id: typeof c.next_lesson_id === "string" ? c.next_lesson_id : null,
+        technologies: Array.isArray(c.technologies) ? c.technologies.filter((value): value is string => typeof value === "string") : Array.isArray(c.course_technologies) ? c.course_technologies.filter((value): value is string => typeof value === "string") : [],
       }));
       setCourses(mapped);
       setCoursesState("ready");
@@ -472,7 +475,6 @@ export default function AccountDashboardPage() {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {courses.slice(0, 6).map((c) => {
                 const pct = Math.min(Math.max(Math.round(c.progress_percent), 0), 100);
-                const initial = (c.course_title || "?").trim().charAt(0).toUpperCase();
                 return (
                   <Link
                     key={c.id || c.course_slug}
@@ -483,10 +485,10 @@ export default function AccountDashboardPage() {
                       : "/account/courses"}
                     className="group rounded-xl border border-white/5 bg-white/[0.03] p-3 transition hover:border-[#7559E8]/40 hover:bg-[#7559E8]/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7559E8]"
                   >
-                    <div className="flex h-24 items-center justify-center rounded-xl border border-white/5 bg-gradient-to-br from-[#1B2347] to-[#10162E]">
-                      <span className="font-display text-3xl font-extrabold text-[#A78BFA]/60">{initial}</span>
+                    <div className="flex min-h-[104px] flex-col items-center justify-center gap-2 rounded-xl border border-white/5 bg-gradient-to-br from-[#1B2347] to-[#10162E] px-2 py-3">
+                      <TechnologyLogo name={c.technologies?.[0] || c.course_title} />
+                      <p className="max-w-full truncate text-sm font-semibold text-white">{c.technologies?.[0] || c.course_title}</p>
                     </div>
-                    <p className="mt-3 truncate text-sm font-semibold text-white">{c.course_title}</p>
                     <div className="mt-2 flex items-center gap-2">
                       <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
                         <div

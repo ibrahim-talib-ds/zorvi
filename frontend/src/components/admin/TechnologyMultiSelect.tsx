@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { canonicalTechnology, normalizeTechnology, TECHNOLOGY_CATALOG } from "@/lib/courses/technology-catalog";
+import { TechnologyLogo } from "@/components/courses/TechnologyLogo";
 
 interface TechnologyMultiSelectProps {
   value: string[];
@@ -75,6 +76,7 @@ export default function TechnologyMultiSelect({
                     onChange={() => toggle(technology)}
                     className="h-4 w-4 shrink-0 accent-[#8B70FF]"
                   />
+                  <TechnologyLogo name={technology} size={22} />
                   <span className="truncate">{technology}</span>
                 </label>
               );
