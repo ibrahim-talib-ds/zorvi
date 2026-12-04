@@ -18,17 +18,13 @@ import {
   ArrowRight,
   BarChart3,
   BookOpen,
-  Clock,
   GraduationCap,
   Home,
   LayoutGrid,
-  PlayCircle,
   RefreshCw,
   Search,
   ShoppingBag,
   Sprout,
-  Star,
-  Users,
   Zap,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
@@ -36,6 +32,7 @@ import { API_BASE } from "@/lib/api/client";
 import { getCourseLevelLabel } from "@/lib/courses/course-level";
 import { useCoursesFilter } from "@/lib/context/CoursesFilterContext";
 import { normalizeTechnology } from "@/lib/courses/technology-catalog";
+import { TechnologyLogo } from "@/components/courses/TechnologyLogo";
 
 // ============================================================================
 // CONFIG (apply script auto-detects these from your old page)
@@ -105,19 +102,8 @@ function ratingOf(c: Course): { rating: number; reviews: number | null } {
 function studentsOf(c: Course): number | null {
   return firstNum(c, ["students_count", "enrolled_count", "enrollments", "total_students", "students"]);
 }
-function lessonsOf(c: Course): number | null {
-  return firstNum(c, ["lessons_count", "total_lessons", "lessons", "modules_count"]);
-}
-function durationOf(c: Course): string {
-  const weeks = firstNum(c, ["duration_weeks", "weeks"]);
-  if (weeks !== null && weeks > 0) return `${weeks} weeks`;
-  return firstStr(c, ["duration", "duration_label"]);
-}
 function createdAtOf(c: Course): string {
   return firstStr(c, ["created_at", "published_at"]) || "";
-}
-function isFeatured(c: Course): boolean {
-  return c.featured === true || c.is_featured === true;
 }
 function coverOf(c: Course): string {
   return firstStr(c, ["cover_image_url", "image_url", "thumbnail_url", "cover_url", "preview_url"]);
@@ -129,22 +115,12 @@ function priceOf(c: Course): { cents: number | null; originalCents: number | nul
   if (originalCents !== null && cents !== null && originalCents <= cents) originalCents = null;
   return { cents, originalCents };
 }
-function fmtMoney(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`;
-}
 function fmtCompact(n: number): string {
   if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
   return String(n);
 }
 function courseHref(c: Course): string {
   return `${COURSE_BASE}/${str(c.slug) || str(c.course_slug) || str(c.id) || ""}`;
-}
-function difficultyStyle(d: string): string {
-  const l = d.toLowerCase();
-  if (l.includes("begin") || l === "easy") return "bg-[#22C58B]/15 text-[#22C58B] border-[#22C58B]/30";
-  if (l.includes("inter") || l === "medium") return "bg-[#F5A623]/15 text-[#F5A623] border-[#F5A623]/30";
-  if (l.includes("adv") || l === "hard") return "bg-[#F05D70]/15 text-[#F05D70] border-[#F05D70]/30";
-  return "bg-white/5 text-[#929CBD] border-white/10";
 }
 function difficultyIcon(d: string): ReactNode {
   const l = d.toLowerCase();
@@ -184,12 +160,9 @@ function ErrorBox({ onRetry }: { onRetry: () => void }) {
 }
 function CardSkeleton() {
   return (
-    <div className="ibrant-compact-card animate-pulse rounded-2xl border border-white/5 bg-white/[0.03] p-3" aria-busy="true">
-      <div className="aspect-[16/10] rounded-xl bg-white/[0.04]" />
-      <div className="mt-4 h-4 w-3/4 rounded bg-white/[0.04]" />
-      <div className="mt-2 h-3 w-full rounded bg-white/[0.04]" />
-      <div className="mt-1 h-3 w-2/3 rounded bg-white/[0.04]" />
-      <div className="mt-4 h-9 rounded-lg bg-white/[0.04]" />
+    <div className="ibrant-language-card animate-pulse" aria-busy="true">
+      <span className="ibrant-language-logo" />
+      <span className="h-3 w-20 rounded bg-white/[0.08]" />
     </div>
   );
 }
@@ -337,117 +310,16 @@ function Hero({ query, onQuery, onSubmit }: { query: string; onQuery: (v: string
 // course card
 // ============================================================================
 function CourseCard({ c }: { c: Course }) {
-  const title = titleOf(c);
-  const desc = descOf(c);
-  const instructor = instructorOf(c);
-  const difficulty = difficultyOf(c);
-  const { rating, reviews } = ratingOf(c);
-  const students = studentsOf(c);
-  const lessons = lessonsOf(c);
-  const duration = durationOf(c);
-  const { cents, originalCents } = priceOf(c);
-  const cover = coverOf(c);
-  const discount = originalCents !== null && cents !== null ? Math.round((1 - cents / originalCents) * 100) : null;
-  const initial = title.trim().charAt(0).toUpperCase();
-
+  const technologies = Array.isArray(c.technologies)
+    ? c.technologies.filter((value): value is string => typeof value === "string" && value.trim().length > 0)
+    : [];
+  const language = technologies[0] || titleOf(c);
   return (
-    <div className="ibrant-compact-card group flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-white/[0.03] transition hover:border-[#7559E8]/40 hover:bg-white/[0.05]">
-      <div className="relative aspect-[16/10] w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#1B2347] to-[#10162E]">
-        <span className="font-display text-3xl font-extrabold text-[#A78BFA]/50">{initial}</span>
-        {cover && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={cover}
-            alt={title}
-            className="absolute inset-0 h-full w-full object-cover"
-            onError={(e) => {
-              (e.target as HTMLImageElement).style.display = "none";
-            }}
-          />
-        )}
-        {isFeatured(c) && (
-          <span className="absolute left-3 top-3 rounded-lg bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-2 py-0.5 text-[10px] font-bold text-white shadow-lg">
-            ⭐ Featured
-          </span>
-        )}
-        {discount !== null && discount > 0 && (
-          <span className="absolute left-3 top-3 rounded-lg bg-[#F05D70] px-2 py-0.5 text-[10px] font-bold text-white shadow-lg">
-            {discount}% OFF
-          </span>
-        )}
-        {difficulty && (
-          <span className={`absolute right-3 top-3 flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold ${difficultyStyle(difficulty)}`}>
-            {difficultyIcon(difficulty)}
-            {difficulty}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col p-3">
-        <h3 className="truncate text-sm font-bold text-white sm:text-base">{title}</h3>
-        {desc && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#929CBD]">{desc}</p>}
-
-        <div className="mt-2 flex items-center gap-2">
-          {instructor && (
-            <>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#7559E8] to-[#8B70FF] text-[10px] font-bold text-white">
-                {instructor.charAt(0).toUpperCase()}
-              </span>
-              <span className="truncate text-xs text-[#B7BDD0]">{instructor}</span>
-            </>
-          )}
-          {rating > 0 && (
-            <span className="ml-auto flex flex-shrink-0 items-center gap-1 text-xs text-[#B7BDD0]">
-              <Star size={12} className="text-[#F5A623]" fill="#F5A623" />
-              <span className="font-bold text-white">{rating.toFixed(1)}</span>
-              {reviews !== null && <span className="text-[#7A8199]">({fmtCompact(reviews)})</span>}
-            </span>
-          )}
-        </div>
-
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#7A8199]">
-          {students !== null && (
-            <span className="flex items-center gap-1">
-              <Users size={12} /> {fmtCompact(students)} students
-            </span>
-          )}
-          {lessons !== null && (
-            <span className="flex items-center gap-1">
-              <PlayCircle size={12} /> {fmtCompact(lessons)} lessons
-            </span>
-          )}
-          {duration && (
-            <span className="flex items-center gap-1">
-              <Clock size={12} /> {duration}
-            </span>
-          )}
-          {students === null && lessons === null && !duration && categoryOf(c) && (
-            <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[#929CBD]">
-              {categoryOf(c)}
-            </span>
-          )}
-          <span className="ml-auto text-right">
-            {cents !== null ? (
-              <>
-                {originalCents !== null && <span className="mr-1.5 text-xs text-[#7A8199] line-through">{fmtMoney(originalCents)}</span>}
-                <span className={`font-display text-lg font-extrabold ${cents === 0 ? "text-[#22C58B]" : "text-white"}`}>
-                  {cents === 0 ? "Free" : fmtMoney(cents)}
-                </span>
-              </>
-            ) : (
-              <span className="text-sm font-semibold text-[#22C58B]">Free access</span>
-            )}
-          </span>
-        </div>
-
-        <Link
-          href={courseHref(c)}
-          className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#7559E8] to-[#8B70FF] px-3 py-1.5 text-xs font-semibold text-white shadow-lg shadow-[#7559E8]/20 transition hover:brightness-110"
-        >
-          View Course <ArrowRight size={14} />
-        </Link>
-      </div>
-    </div>
+    <Link href={courseHref(c)} aria-label={"Open " + language + " course: " + titleOf(c)}
+      title={titleOf(c)} className="ibrant-language-card">
+      <TechnologyLogo name={language} />
+      <span className="ibrant-language-name">{language}</span>
+    </Link>
   );
 }
 
@@ -624,7 +496,7 @@ export default function AcademyPage() {
           )}
         </p>
 
-        <div className="ibrant-compact-grid">
+        <div className="ibrant-language-grid">
           {state === "loading" &&
             Array.from({ length: 8 }).map((_, i) => <CardSkeleton key={i} />)}
           {state === "error" && (

@@ -1,7 +1,5 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
-
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -11,6 +9,7 @@ import {
 } from "lucide-react";
 import { API_BASE } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { TechnologyLogo } from "@/components/courses/TechnologyLogo";
 
 type Course = {
   id: string;
@@ -52,23 +51,12 @@ const experiences = [
 ];
 
 function CourseCard({ course }: { course: Course }) {
-  const image = course.cover_image_url || course.thumbnail_url;
+  const language = course.technologies?.find((technology) => technology.trim().length > 0) || course.title;
   return (
-    <Link href={"/courses/" + course.slug} className="ih-course-card">
-      <div className="ih-course-art">
-        {image ? <img src={image} alt="" loading="lazy" /> : <div className="ih-course-placeholder"><GraduationCap size={30} /></div>}
-        {course.is_featured && <span className="ih-featured-label">Featured</span>}
-      </div>
-      <div className="ih-course-content">
-        <div className="ih-course-meta">
-          {course.difficulty && <span>{course.difficulty}</span>}
-          {typeof course.estimated_hours === "number" && course.estimated_hours > 0 && <span>{course.estimated_hours} hours</span>}
-        </div>
-        <h3>{course.title}</h3>
-        <p>{course.short_description || "Explore the course overview, topics, and learning details."}</p>
-        {course.technologies?.length ? <div className="ih-course-tags">{course.technologies.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div> : null}
-        <span className="ih-course-link">View course <ArrowUpRight size={15} /></span>
-      </div>
+    <Link href={"/courses/" + course.slug} className="ih-language-card" title={course.title}
+      aria-label={"Open " + language + " course: " + course.title}>
+      <TechnologyLogo name={language} />
+      <span>{language}</span>
     </Link>
   );
 }
@@ -193,9 +181,9 @@ export function Homepage() {
           </div>
           <div className="ih-course-heading"><div><span className="ih-kicker">THE COURSE CATALOGUE</span><h3>Start with a course.</h3></div><p>Published courses from the live ibrant catalogue.</p></div>
           {coursesLoading ? (
-            <div className="ih-course-grid">{[1, 2, 3].map((n) => <div className="ih-course-skeleton" key={n}><span /><i /><b /></div>)}</div>
+            <div className="ih-language-grid">{[1, 2, 3].map((n) => <div className="ih-language-card ih-language-skeleton" key={n}><span /><i /></div>)}</div>
           ) : courses.length ? (
-            <div className="ih-course-grid">{courses.map((course) => <CourseCard key={course.id} course={course} />)}</div>
+            <div className="ih-language-grid">{courses.map((course) => <CourseCard key={course.id} course={course} />)}</div>
           ) : (
             <div className="ih-empty-courses"><div><BookOpen size={22} /><b>Explore the full Academy</b><span>Browse available courses and see the latest published learning experiences.</span></div><Link href="/courses" className="ih-button ih-button-primary">Browse courses <ArrowRight size={16} /></Link></div>
           )}
