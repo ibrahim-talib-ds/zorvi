@@ -1373,6 +1373,14 @@ html.light main iframe { color-scheme: dark; }
   }
 }
 
+/* Tablet catalogues: keep course and project cards in three equal columns. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .ibrant-compact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
 
 /* --------------------------------------------------------------------------
    ibrant homepage v2 — semantic theme tokens and responsive product layout
@@ -1723,6 +1731,11 @@ html.light .ih-glow-two { background: rgba(86,143,201,.10); }
   .ih-footer-links { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 14px; }
   .ih-footer-bottom { flex-direction: column; gap: 7px; }
 }
+/* Tablet homepage catalogue: three cards across; phone layout stays stacked. */
+@media (min-width: 641px) and (max-width: 820px) {
+  .ih-course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ih-home *, .ih-home *::before, .ih-home *::after, .ih-header *, .ih-header *::before, .ih-header *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
